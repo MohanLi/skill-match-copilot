@@ -1,0 +1,10 @@
+{
+  "approach": "repro_e4",
+  "column": "knowledge",
+  "seed": 43,
+  "split": "dev",
+  "n": 3174,
+  "latency_ms_per_sentence": 4.08,
+  "model_dir": "/content/runs/final/repro_e4_knowledge_seed43",
+  "device": "cuda"
+}

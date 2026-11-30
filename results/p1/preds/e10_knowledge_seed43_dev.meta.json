@@ -1,0 +1,10 @@
+{
+  "approach": "e10",
+  "column": "knowledge",
+  "seed": 43,
+  "split": "dev",
+  "n": 3174,
+  "latency_ms_per_sentence": 3.99,
+  "model_dir": "/content/runs/final/e10_knowledge_seed43",
+  "device": "cuda"
+}

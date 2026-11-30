@@ -1,0 +1,99 @@
+{
+  "column": "skill",
+  "labels": [
+    "O",
+    "B-SKILL",
+    "I-SKILL"
+  ],
+  "seed": 42,
+  "base_model": "jjzha/jobbert-base-cased",
+  "device": "cuda",
+  "epochs": 10.0,
+  "lr": 5e-05,
+  "batch_size": 16,
+  "max_length": 128,
+  "n_train": 4800,
+  "n_dev": 3174,
+  "subsample": 0,
+  "train_time_s": 472.1,
+  "dev_best": {
+    "eval_precision": 0.5286,
+    "eval_recall": 0.5785,
+    "eval_f1": 0.5524
+  },
+  "dev_history": [
+    {
+      "eval_precision": 0.3628,
+      "eval_recall": 0.4262,
+      "eval_f1": 0.3919,
+      "epoch": 1.0,
+      "epoch_time_s": 43.7
+    },
+    {
+      "eval_precision": 0.4426,
+      "eval_recall": 0.4579,
+      "eval_f1": 0.4502,
+      "epoch": 2.0,
+      "epoch_time_s": 42.5
+    },
+    {
+      "eval_precision": 0.4751,
+      "eval_recall": 0.5252,
+      "eval_f1": 0.4989,
+      "epoch": 3.0,
+      "epoch_time_s": 43.4
+    },
+    {
+      "eval_precision": 0.4717,
+      "eval_recall": 0.5692,
+      "eval_f1": 0.5159,
+      "epoch": 4.0,
+      "epoch_time_s": 42.9
+    },
+    {
+      "eval_precision": 0.4702,
+      "eval_recall": 0.5458,
+      "eval_f1": 0.5052,
+      "epoch": 5.0,
+      "epoch_time_s": 43.7
+    },
+    {
+      "eval_precision": 0.5148,
+      "eval_recall": 0.5869,
+      "eval_f1": 0.5485,
+      "epoch": 6.0,
+      "epoch_time_s": 42.4
+    },
+    {
+      "eval_precision": 0.5346,
+      "eval_recall": 0.5561,
+      "eval_f1": 0.5451,
+      "epoch": 7.0,
+      "epoch_time_s": 43.3
+    },
+    {
+      "eval_precision": 0.5286,
+      "eval_recall": 0.5785,
+      "eval_f1": 0.5524,
+      "epoch": 8.0,
+      "epoch_time_s": 42.4
+    },
+    {
+      "eval_precision": 0.5208,
+      "eval_recall": 0.5495,
+      "eval_f1": 0.5348,
+      "epoch": 9.0,
+      "epoch_time_s": 42.9
+    },
+    {
+      "eval_precision": 0.5228,
+      "eval_recall": 0.5794,
+      "eval_f1": 0.5496,
+      "epoch": 10.0,
+      "epoch_time_s": 42.6
+    }
+  ],
+  "best_epoch": 8,
+  "git_commit": "dd9dc9e",
+  "finished_utc": "2026-11-30T21:50:06Z"
+}
