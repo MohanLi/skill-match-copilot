@@ -56,6 +56,16 @@ def test_pilot_io_guard_in_fresh_process(name,tmp_path):
     assert proc.returncode!=0 and "Official evaluation data are sealed" in proc.stderr
 
 
+def test_guard_allows_sklearn_validation_module_and_seqeval_import(tmp_path):
+    cache = tmp_path / "sklearn" / "utils" / "__pycache__" / "validation.cpython-313.pyc"
+    cache.parent.mkdir(parents=True)
+    cache.write_bytes(b"fixture")
+    code = ("from src.p1_extract.pilot_data import install_guard; install_guard(); "
+            f"assert open({str(cache)!r}, 'rb').read() == b'fixture'; "
+            "from seqeval.metrics import f1_score; assert f1_score([['B-X']], [['B-X']]) == 1")
+    subprocess.run([sys.executable, "-B", "-c", code], check=True)
+
+
 def test_no_posting_or_sid_crosses_split():
     # Independent of an optional local copy of the original data.
     rows=[dict(source=s,idx=i,sid=f"train-{k}",tokens=[str(i)],tags_skill=["O"],tags_knowledge=["O"])

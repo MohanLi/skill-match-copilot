@@ -28,9 +28,10 @@ def require_allowed(path):
         parts = [s.lower() for s in candidate.parts]
         name = candidate.name.lower()
         result_parts = set(parts[parts.index("results")+1:]) if "results" in parts else set()
-        sealed_name = (name.split(".")[0] in {"dev", "validation", "test"} or
-                       (candidate.suffix.lower() in {".json", ".jsonl", ".npz", ".csv", ".conll"} and
-                        any(mark in name for mark in ("_dev", "_test"))))
+        data_extensions = {".json", ".jsonl", ".npz", ".csv", ".conll", ".txt", ".parquet", ".arrow"}
+        is_data = any(s.lower() in data_extensions for s in candidate.suffixes)
+        sealed_name = is_data and (name.split(".")[0] in {"dev", "validation", "test"} or
+                                   any(mark in name for mark in ("_dev", "_test")))
         if sealed_name or result_parts & {"dev_logits", "test_logits", "final", "train_study"}:
             raise ValueError(f"Official evaluation data are sealed in the pilot: {candidate}")
 
