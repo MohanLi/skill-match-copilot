@@ -1,0 +1,1885 @@
+{
+  "categories": [
+    "DevOps",
+    "Marketing",
+    "JavaScript",
+    ".NET",
+    "Node.js",
+    "Java",
+    "Other",
+    "QA Automation",
+    "PHP",
+    "QA"
+  ],
+  "related": {
+    "DevOps": [
+      "Other",
+      "Java"
+    ],
+    "Marketing": [
+      "Other",
+      "Java"
+    ],
+    "JavaScript": [
+      "Node.js",
+      "PHP"
+    ],
+    ".NET": [
+      "Other",
+      "JavaScript"
+    ],
+    "Node.js": [
+      "JavaScript",
+      "Java"
+    ],
+    "Java": [
+      "Other",
+      "Node.js"
+    ],
+    "Other": [
+      "Marketing",
+      "Java"
+    ],
+    "QA Automation": [
+      "QA",
+      "Other"
+    ],
+    "PHP": [
+      "JavaScript",
+      "Other"
+    ],
+    "QA": [
+      "QA Automation",
+      "Other"
+    ]
+  },
+  "natural_seed": 42,
+  "natural_original_cv_overlap": 30,
+  "natural_original_pair_rows_matching": 300,
+  "natural_keeps_locked_pools": true,
+  "new_seed": 42,
+  "min_cv_chars": 300,
+  "unique_jobs": 925,
+  "cv_chars": {
+    "count": 100.0,
+    "mean": 1983.01,
+    "std": 1360.5888467865668,
+    "min": 324.0,
+    "25%": 947.75,
+    "50%": 1639.5,
+    "75%": 2517.75,
+    "max": 8500.0
+  },
+  "job_text_chars": {
+    "count": 925.0,
+    "mean": 1774.5081081081082,
+    "std": 929.9181952042071,
+    "min": 340.0,
+    "25%": 1107.0,
+    "50%": 1632.0,
+    "75%": 2202.0,
+    "max": 7371.0
+  },
+  "cvs": [
+    {
+      "cv_id": "djinni-cv-28678",
+      "category": "DevOps",
+      "cohort": "original",
+      "cv_chars": 2016,
+      "pool": [
+        "djinni-job-1715",
+        "djinni-job-50601",
+        "djinni-job-50356",
+        "djinni-job-4647",
+        "djinni-job-104660",
+        "djinni-job-29246",
+        "djinni-job-93578",
+        "djinni-job-66586",
+        "djinni-job-68432",
+        "djinni-job-110831"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-28988",
+      "category": "DevOps",
+      "cohort": "original",
+      "cv_chars": 2138,
+      "pool": [
+        "djinni-job-25235",
+        "djinni-job-5259",
+        "djinni-job-69930",
+        "djinni-job-87038",
+        "djinni-job-130668",
+        "djinni-job-68383",
+        "djinni-job-67884",
+        "djinni-job-26163",
+        "djinni-job-85842",
+        "djinni-job-129582"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27425",
+      "category": "DevOps",
+      "cohort": "original",
+      "cv_chars": 643,
+      "pool": [
+        "djinni-job-36138",
+        "djinni-job-120888",
+        "djinni-job-117580",
+        "djinni-job-104002",
+        "djinni-job-36253",
+        "djinni-job-26476",
+        "djinni-job-77954",
+        "djinni-job-118180",
+        "djinni-job-25470",
+        "djinni-job-121973"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-30477",
+      "category": "Marketing",
+      "cohort": "original",
+      "cv_chars": 2687,
+      "pool": [
+        "djinni-job-127688",
+        "djinni-job-1006",
+        "djinni-job-137681",
+        "djinni-job-45525",
+        "djinni-job-45248",
+        "djinni-job-50094",
+        "djinni-job-16520",
+        "djinni-job-15880",
+        "djinni-job-134827",
+        "djinni-job-129946"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-109824",
+      "category": "Marketing",
+      "cohort": "original",
+      "cv_chars": 2661,
+      "pool": [
+        "djinni-job-54244",
+        "djinni-job-129860",
+        "djinni-job-24362",
+        "djinni-job-56284",
+        "djinni-job-129112",
+        "djinni-job-48739",
+        "djinni-job-137681",
+        "djinni-job-1563",
+        "djinni-job-76054",
+        "djinni-job-135560"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-124531",
+      "category": "Marketing",
+      "cohort": "original",
+      "cv_chars": 3396,
+      "pool": [
+        "djinni-job-16484",
+        "djinni-job-129819",
+        "djinni-job-56961",
+        "djinni-job-116442",
+        "djinni-job-133023",
+        "djinni-job-127009",
+        "djinni-job-27217",
+        "djinni-job-61114",
+        "djinni-job-141380",
+        "djinni-job-42304"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-81405",
+      "category": "JavaScript",
+      "cohort": "original",
+      "cv_chars": 826,
+      "pool": [
+        "djinni-job-53559",
+        "djinni-job-197",
+        "djinni-job-8857",
+        "djinni-job-76004",
+        "djinni-job-38800",
+        "djinni-job-34253",
+        "djinni-job-117572",
+        "djinni-job-63562",
+        "djinni-job-30792",
+        "djinni-job-141305"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-79928",
+      "category": "JavaScript",
+      "cohort": "original",
+      "cv_chars": 1314,
+      "pool": [
+        "djinni-job-59954",
+        "djinni-job-76794",
+        "djinni-job-100876",
+        "djinni-job-15218",
+        "djinni-job-69680",
+        "djinni-job-36121",
+        "djinni-job-114725",
+        "djinni-job-37981",
+        "djinni-job-85156",
+        "djinni-job-113271"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-47119",
+      "category": "JavaScript",
+      "cohort": "original",
+      "cv_chars": 967,
+      "pool": [
+        "djinni-job-71827",
+        "djinni-job-36747",
+        "djinni-job-111855",
+        "djinni-job-54336",
+        "djinni-job-27839",
+        "djinni-job-120942",
+        "djinni-job-26435",
+        "djinni-job-72565",
+        "djinni-job-70281",
+        "djinni-job-99239"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-7960",
+      "category": ".NET",
+      "cohort": "original",
+      "cv_chars": 4623,
+      "pool": [
+        "djinni-job-55454",
+        "djinni-job-29457",
+        "djinni-job-114811",
+        "djinni-job-70281",
+        "djinni-job-85156",
+        "djinni-job-96375",
+        "djinni-job-38288",
+        "djinni-job-71824",
+        "djinni-job-106688",
+        "djinni-job-137489"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-164185",
+      "category": ".NET",
+      "cohort": "original",
+      "cv_chars": 2024,
+      "pool": [
+        "djinni-job-24375",
+        "djinni-job-132449",
+        "djinni-job-27751",
+        "djinni-job-108361",
+        "djinni-job-29919",
+        "djinni-job-7108",
+        "djinni-job-16104",
+        "djinni-job-13879",
+        "djinni-job-59423",
+        "djinni-job-96494"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-48345",
+      "category": ".NET",
+      "cohort": "original",
+      "cv_chars": 712,
+      "pool": [
+        "djinni-job-112652",
+        "djinni-job-67866",
+        "djinni-job-132833",
+        "djinni-job-65658",
+        "djinni-job-41819",
+        "djinni-job-87718",
+        "djinni-job-66019",
+        "djinni-job-68037",
+        "djinni-job-120916",
+        "djinni-job-75678"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-119381",
+      "category": "Node.js",
+      "cohort": "original",
+      "cv_chars": 1312,
+      "pool": [
+        "djinni-job-52163",
+        "djinni-job-67616",
+        "djinni-job-95520",
+        "djinni-job-36044",
+        "djinni-job-135164",
+        "djinni-job-36458",
+        "djinni-job-111951",
+        "djinni-job-36350",
+        "djinni-job-35602",
+        "djinni-job-74370"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-120581",
+      "category": "Node.js",
+      "cohort": "original",
+      "cv_chars": 404,
+      "pool": [
+        "djinni-job-25661",
+        "djinni-job-121396",
+        "djinni-job-3763",
+        "djinni-job-101071",
+        "djinni-job-50191",
+        "djinni-job-37376",
+        "djinni-job-82859",
+        "djinni-job-62301",
+        "djinni-job-69206",
+        "djinni-job-49735"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-119860",
+      "category": "Node.js",
+      "cohort": "original",
+      "cv_chars": 1834,
+      "pool": [
+        "djinni-job-14990",
+        "djinni-job-100595",
+        "djinni-job-9332",
+        "djinni-job-120989",
+        "djinni-job-8899",
+        "djinni-job-141599",
+        "djinni-job-57340",
+        "djinni-job-126943",
+        "djinni-job-26274",
+        "djinni-job-59309"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-70150",
+      "category": "Java",
+      "cohort": "original",
+      "cv_chars": 5218,
+      "pool": [
+        "djinni-job-50565",
+        "djinni-job-18963",
+        "djinni-job-66461",
+        "djinni-job-50265",
+        "djinni-job-70198",
+        "djinni-job-77772",
+        "djinni-job-84953",
+        "djinni-job-74443",
+        "djinni-job-50728",
+        "djinni-job-99041"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-71744",
+      "category": "Java",
+      "cohort": "original",
+      "cv_chars": 951,
+      "pool": [
+        "djinni-job-117422",
+        "djinni-job-69318",
+        "djinni-job-50251",
+        "djinni-job-136508",
+        "djinni-job-79173",
+        "djinni-job-70348",
+        "djinni-job-21636",
+        "djinni-job-70198",
+        "djinni-job-120246",
+        "djinni-job-6096"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-84559",
+      "category": "Java",
+      "cohort": "original",
+      "cv_chars": 929,
+      "pool": [
+        "djinni-job-16971",
+        "djinni-job-108933",
+        "djinni-job-50601",
+        "djinni-job-71812",
+        "djinni-job-64810",
+        "djinni-job-79044",
+        "djinni-job-49592",
+        "djinni-job-120730",
+        "djinni-job-86533",
+        "djinni-job-55666"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-57041",
+      "category": "Other",
+      "cohort": "original",
+      "cv_chars": 651,
+      "pool": [
+        "djinni-job-77371",
+        "djinni-job-114354",
+        "djinni-job-10445",
+        "djinni-job-50431",
+        "djinni-job-91415",
+        "djinni-job-66305",
+        "djinni-job-86115",
+        "djinni-job-136919",
+        "djinni-job-90872",
+        "djinni-job-1058"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-161393",
+      "category": "Other",
+      "cohort": "original",
+      "cv_chars": 2298,
+      "pool": [
+        "djinni-job-119225",
+        "djinni-job-131076",
+        "djinni-job-122854",
+        "djinni-job-130430",
+        "djinni-job-9663",
+        "djinni-job-27427",
+        "djinni-job-130016",
+        "djinni-job-103756",
+        "djinni-job-73564",
+        "djinni-job-29329"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-9058",
+      "category": "Other",
+      "cohort": "original",
+      "cv_chars": 2320,
+      "pool": [
+        "djinni-job-118582",
+        "djinni-job-128853",
+        "djinni-job-610",
+        "djinni-job-111613",
+        "djinni-job-14594",
+        "djinni-job-14768",
+        "djinni-job-87220",
+        "djinni-job-79968",
+        "djinni-job-38702",
+        "djinni-job-116292"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-77004",
+      "category": "QA Automation",
+      "cohort": "original",
+      "cv_chars": 1206,
+      "pool": [
+        "djinni-job-67211",
+        "djinni-job-106293",
+        "djinni-job-93014",
+        "djinni-job-106385",
+        "djinni-job-141514",
+        "djinni-job-101218",
+        "djinni-job-5653",
+        "djinni-job-34047",
+        "djinni-job-141194",
+        "djinni-job-70097"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-6976",
+      "category": "QA Automation",
+      "cohort": "original",
+      "cv_chars": 1349,
+      "pool": [
+        "djinni-job-14810",
+        "djinni-job-77482",
+        "djinni-job-75659",
+        "djinni-job-48961",
+        "djinni-job-51175",
+        "djinni-job-54635",
+        "djinni-job-124060",
+        "djinni-job-97634",
+        "djinni-job-111811",
+        "djinni-job-130965"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-143738",
+      "category": "QA Automation",
+      "cohort": "original",
+      "cv_chars": 1081,
+      "pool": [
+        "djinni-job-31297",
+        "djinni-job-110369",
+        "djinni-job-22287",
+        "djinni-job-129198",
+        "djinni-job-125358",
+        "djinni-job-4808",
+        "djinni-job-56946",
+        "djinni-job-127662",
+        "djinni-job-105889",
+        "djinni-job-68689"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-87548",
+      "category": "PHP",
+      "cohort": "original",
+      "cv_chars": 2341,
+      "pool": [
+        "djinni-job-122215",
+        "djinni-job-30547",
+        "djinni-job-117864",
+        "djinni-job-36986",
+        "djinni-job-8815",
+        "djinni-job-16779",
+        "djinni-job-55448",
+        "djinni-job-114737",
+        "djinni-job-112738",
+        "djinni-job-87928"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-188695",
+      "category": "PHP",
+      "cohort": "original",
+      "cv_chars": 938,
+      "pool": [
+        "djinni-job-14732",
+        "djinni-job-74469",
+        "djinni-job-86429",
+        "djinni-job-138014",
+        "djinni-job-82421",
+        "djinni-job-63575",
+        "djinni-job-45516",
+        "djinni-job-17382",
+        "djinni-job-37420",
+        "djinni-job-34238"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-48346",
+      "category": "PHP",
+      "cohort": "original",
+      "cv_chars": 3500,
+      "pool": [
+        "djinni-job-15970",
+        "djinni-job-19321",
+        "djinni-job-9091",
+        "djinni-job-118619",
+        "djinni-job-121965",
+        "djinni-job-71109",
+        "djinni-job-87956",
+        "djinni-job-130199",
+        "djinni-job-141359",
+        "djinni-job-17020"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-90969",
+      "category": "QA",
+      "cohort": "original",
+      "cv_chars": 841,
+      "pool": [
+        "djinni-job-64153",
+        "djinni-job-70028",
+        "djinni-job-57241",
+        "djinni-job-41837",
+        "djinni-job-62606",
+        "djinni-job-15787",
+        "djinni-job-97413",
+        "djinni-job-105998",
+        "djinni-job-37127",
+        "djinni-job-137994"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-105449",
+      "category": "QA",
+      "cohort": "original",
+      "cv_chars": 895,
+      "pool": [
+        "djinni-job-133260",
+        "djinni-job-57266",
+        "djinni-job-82781",
+        "djinni-job-114944",
+        "djinni-job-76159",
+        "djinni-job-18067",
+        "djinni-job-86493",
+        "djinni-job-120284",
+        "djinni-job-103928",
+        "djinni-job-22609"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-145696",
+      "category": "QA",
+      "cohort": "original",
+      "cv_chars": 1352,
+      "pool": [
+        "djinni-job-30238",
+        "djinni-job-23613",
+        "djinni-job-132263",
+        "djinni-job-114309",
+        "djinni-job-119223",
+        "djinni-job-75682",
+        "djinni-job-72739",
+        "djinni-job-64453",
+        "djinni-job-105950",
+        "djinni-job-89053"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27319",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 2111,
+      "pool": [
+        "djinni-job-102733",
+        "djinni-job-25470",
+        "djinni-job-135117",
+        "djinni-job-83335",
+        "djinni-job-78017",
+        "djinni-job-79366",
+        "djinni-job-110899",
+        "djinni-job-64406",
+        "djinni-job-26213",
+        "djinni-job-14589"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-29651",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 3302,
+      "pool": [
+        "djinni-job-106527",
+        "djinni-job-1287",
+        "djinni-job-68553",
+        "djinni-job-53878",
+        "djinni-job-69206",
+        "djinni-job-17816",
+        "djinni-job-102417",
+        "djinni-job-79614",
+        "djinni-job-110265",
+        "djinni-job-23342"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27282",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 937,
+      "pool": [
+        "djinni-job-71868",
+        "djinni-job-24213",
+        "djinni-job-15041",
+        "djinni-job-103881",
+        "djinni-job-110278",
+        "djinni-job-78011",
+        "djinni-job-32274",
+        "djinni-job-6985",
+        "djinni-job-51300",
+        "djinni-job-63565"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27935",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 931,
+      "pool": [
+        "djinni-job-110678",
+        "djinni-job-41044",
+        "djinni-job-130341",
+        "djinni-job-29925",
+        "djinni-job-37579",
+        "djinni-job-7177",
+        "djinni-job-25159",
+        "djinni-job-23406",
+        "djinni-job-110363",
+        "djinni-job-74318"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27186",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 1919,
+      "pool": [
+        "djinni-job-108863",
+        "djinni-job-110301",
+        "djinni-job-26085",
+        "djinni-job-23539",
+        "djinni-job-22820",
+        "djinni-job-25309",
+        "djinni-job-67486",
+        "djinni-job-30202",
+        "djinni-job-29908",
+        "djinni-job-9859"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-29380",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 1352,
+      "pool": [
+        "djinni-job-23526",
+        "djinni-job-50502",
+        "djinni-job-129962",
+        "djinni-job-41596",
+        "djinni-job-83617",
+        "djinni-job-25545",
+        "djinni-job-25038",
+        "djinni-job-85353",
+        "djinni-job-23579",
+        "djinni-job-35838"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-27018",
+      "category": "DevOps",
+      "cohort": "new",
+      "cv_chars": 659,
+      "pool": [
+        "djinni-job-39087",
+        "djinni-job-5619",
+        "djinni-job-129642",
+        "djinni-job-50153",
+        "djinni-job-134175",
+        "djinni-job-17222",
+        "djinni-job-25993",
+        "djinni-job-41281",
+        "djinni-job-25586",
+        "djinni-job-59869"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-109156",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 2396,
+      "pool": [
+        "djinni-job-40155",
+        "djinni-job-89074",
+        "djinni-job-24803",
+        "djinni-job-17483",
+        "djinni-job-15296",
+        "djinni-job-1448",
+        "djinni-job-65163",
+        "djinni-job-116611",
+        "djinni-job-110598",
+        "djinni-job-10129"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-57865",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 8500,
+      "pool": [
+        "djinni-job-49166",
+        "djinni-job-1695",
+        "djinni-job-9192",
+        "djinni-job-130147",
+        "djinni-job-129962",
+        "djinni-job-83686",
+        "djinni-job-28290",
+        "djinni-job-136912",
+        "djinni-job-5015",
+        "djinni-job-9787"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-108973",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 836,
+      "pool": [
+        "djinni-job-44213",
+        "djinni-job-84162",
+        "djinni-job-127376",
+        "djinni-job-16546",
+        "djinni-job-26213",
+        "djinni-job-115457",
+        "djinni-job-34847",
+        "djinni-job-65461",
+        "djinni-job-20375",
+        "djinni-job-50518"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-108327",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 3063,
+      "pool": [
+        "djinni-job-36249",
+        "djinni-job-4137",
+        "djinni-job-70196",
+        "djinni-job-28372",
+        "djinni-job-41360",
+        "djinni-job-126271",
+        "djinni-job-85115",
+        "djinni-job-28836",
+        "djinni-job-49669",
+        "djinni-job-98124"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-107746",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 1501,
+      "pool": [
+        "djinni-job-113667",
+        "djinni-job-23574",
+        "djinni-job-36363",
+        "djinni-job-5885",
+        "djinni-job-86533",
+        "djinni-job-79265",
+        "djinni-job-18025",
+        "djinni-job-29201",
+        "djinni-job-65728",
+        "djinni-job-130016"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-170462",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 1861,
+      "pool": [
+        "djinni-job-50214",
+        "djinni-job-135986",
+        "djinni-job-57656",
+        "djinni-job-132301",
+        "djinni-job-15621",
+        "djinni-job-17686",
+        "djinni-job-4198",
+        "djinni-job-27385",
+        "djinni-job-15622",
+        "djinni-job-126251"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-109218",
+      "category": "Marketing",
+      "cohort": "new",
+      "cv_chars": 2166,
+      "pool": [
+        "djinni-job-41329",
+        "djinni-job-22609",
+        "djinni-job-1740",
+        "djinni-job-119331",
+        "djinni-job-50802",
+        "djinni-job-34517",
+        "djinni-job-95184",
+        "djinni-job-57745",
+        "djinni-job-27090",
+        "djinni-job-31045"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-38223",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 926,
+      "pool": [
+        "djinni-job-69884",
+        "djinni-job-81561",
+        "djinni-job-112730",
+        "djinni-job-39282",
+        "djinni-job-77772",
+        "djinni-job-54451",
+        "djinni-job-74308",
+        "djinni-job-85512",
+        "djinni-job-51177",
+        "djinni-job-83862"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-192263",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 1525,
+      "pool": [
+        "djinni-job-125159",
+        "djinni-job-126943",
+        "djinni-job-97762",
+        "djinni-job-136474",
+        "djinni-job-64179",
+        "djinni-job-113465",
+        "djinni-job-117931",
+        "djinni-job-7418",
+        "djinni-job-76348",
+        "djinni-job-133230"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-52955",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 1799,
+      "pool": [
+        "djinni-job-58817",
+        "djinni-job-38498",
+        "djinni-job-72565",
+        "djinni-job-101818",
+        "djinni-job-32171",
+        "djinni-job-103928",
+        "djinni-job-78495",
+        "djinni-job-141227",
+        "djinni-job-121663",
+        "djinni-job-53528"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-34976",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 2650,
+      "pool": [
+        "djinni-job-51213",
+        "djinni-job-102508",
+        "djinni-job-74232",
+        "djinni-job-98137",
+        "djinni-job-80556",
+        "djinni-job-45314",
+        "djinni-job-3844",
+        "djinni-job-85801",
+        "djinni-job-37163",
+        "djinni-job-29792"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-40795",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 2306,
+      "pool": [
+        "djinni-job-643",
+        "djinni-job-76796",
+        "djinni-job-61220",
+        "djinni-job-74454",
+        "djinni-job-108388",
+        "djinni-job-28785",
+        "djinni-job-129281",
+        "djinni-job-110566",
+        "djinni-job-74455",
+        "djinni-job-113397"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-154599",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 1291,
+      "pool": [
+        "djinni-job-59300",
+        "djinni-job-84045",
+        "djinni-job-128652",
+        "djinni-job-36363",
+        "djinni-job-86054",
+        "djinni-job-120888",
+        "djinni-job-118311",
+        "djinni-job-83353",
+        "djinni-job-112214",
+        "djinni-job-33468"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-36576",
+      "category": "JavaScript",
+      "cohort": "new",
+      "cv_chars": 2087,
+      "pool": [
+        "djinni-job-99114",
+        "djinni-job-4186",
+        "djinni-job-87292",
+        "djinni-job-73306",
+        "djinni-job-99056",
+        "djinni-job-135243",
+        "djinni-job-36121",
+        "djinni-job-55221",
+        "djinni-job-56005",
+        "djinni-job-73697"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-112689",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 3776,
+      "pool": [
+        "djinni-job-48829",
+        "djinni-job-105727",
+        "djinni-job-84890",
+        "djinni-job-51108",
+        "djinni-job-132827",
+        "djinni-job-126594",
+        "djinni-job-132209",
+        "djinni-job-61823",
+        "djinni-job-77485",
+        "djinni-job-141549"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-50871",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 854,
+      "pool": [
+        "djinni-job-96126",
+        "djinni-job-132467",
+        "djinni-job-38229",
+        "djinni-job-140823",
+        "djinni-job-72968",
+        "djinni-job-72861",
+        "djinni-job-12768",
+        "djinni-job-36557",
+        "djinni-job-112979",
+        "djinni-job-126004"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-112757",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 1549,
+      "pool": [
+        "djinni-job-6063",
+        "djinni-job-38482",
+        "djinni-job-111613",
+        "djinni-job-105962",
+        "djinni-job-68706",
+        "djinni-job-62229",
+        "djinni-job-62567",
+        "djinni-job-54464",
+        "djinni-job-73208",
+        "djinni-job-73406"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-189600",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 2608,
+      "pool": [
+        "djinni-job-9354",
+        "djinni-job-8812",
+        "djinni-job-84578",
+        "djinni-job-106597",
+        "djinni-job-62368",
+        "djinni-job-107316",
+        "djinni-job-48925",
+        "djinni-job-55809",
+        "djinni-job-37619",
+        "djinni-job-53559"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-87022",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 1680,
+      "pool": [
+        "djinni-job-15757",
+        "djinni-job-84759",
+        "djinni-job-114557",
+        "djinni-job-38027",
+        "djinni-job-131455",
+        "djinni-job-21495",
+        "djinni-job-111013",
+        "djinni-job-84519",
+        "djinni-job-56033",
+        "djinni-job-72982"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-116943",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 1014,
+      "pool": [
+        "djinni-job-113615",
+        "djinni-job-121992",
+        "djinni-job-84707",
+        "djinni-job-34561",
+        "djinni-job-128099",
+        "djinni-job-124791",
+        "djinni-job-84652",
+        "djinni-job-72136",
+        "djinni-job-42459",
+        "djinni-job-8093"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-118555",
+      "category": ".NET",
+      "cohort": "new",
+      "cv_chars": 2636,
+      "pool": [
+        "djinni-job-23858",
+        "djinni-job-113615",
+        "djinni-job-110440",
+        "djinni-job-72391",
+        "djinni-job-99052",
+        "djinni-job-99780",
+        "djinni-job-2137",
+        "djinni-job-36986",
+        "djinni-job-137768",
+        "djinni-job-98780"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-113085",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 2378,
+      "pool": [
+        "djinni-job-73671",
+        "djinni-job-116565",
+        "djinni-job-129695",
+        "djinni-job-66525",
+        "djinni-job-85010",
+        "djinni-job-126988",
+        "djinni-job-35704",
+        "djinni-job-71374",
+        "djinni-job-128589",
+        "djinni-job-131907"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-166133",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 3926,
+      "pool": [
+        "djinni-job-134780",
+        "djinni-job-36299",
+        "djinni-job-54517",
+        "djinni-job-33468",
+        "djinni-job-67534",
+        "djinni-job-77602",
+        "djinni-job-22274",
+        "djinni-job-85968",
+        "djinni-job-138100",
+        "djinni-job-14762"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-119653",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 1098,
+      "pool": [
+        "djinni-job-70153",
+        "djinni-job-79716",
+        "djinni-job-50904",
+        "djinni-job-111124",
+        "djinni-job-69006",
+        "djinni-job-113340",
+        "djinni-job-78956",
+        "djinni-job-87331",
+        "djinni-job-127787",
+        "djinni-job-8606"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-83395",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 2607,
+      "pool": [
+        "djinni-job-113491",
+        "djinni-job-34291",
+        "djinni-job-102608",
+        "djinni-job-84161",
+        "djinni-job-54258",
+        "djinni-job-37982",
+        "djinni-job-1772",
+        "djinni-job-71900",
+        "djinni-job-36751",
+        "djinni-job-5015"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-8675",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 3869,
+      "pool": [
+        "djinni-job-5259",
+        "djinni-job-45369",
+        "djinni-job-38789",
+        "djinni-job-28158",
+        "djinni-job-135115",
+        "djinni-job-23584",
+        "djinni-job-37427",
+        "djinni-job-51300",
+        "djinni-job-39147",
+        "djinni-job-45450"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-119717",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 2511,
+      "pool": [
+        "djinni-job-8852",
+        "djinni-job-3723",
+        "djinni-job-84373",
+        "djinni-job-108522",
+        "djinni-job-98882",
+        "djinni-job-66412",
+        "djinni-job-51399",
+        "djinni-job-124791",
+        "djinni-job-62301",
+        "djinni-job-8857"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-177462",
+      "category": "Node.js",
+      "cohort": "new",
+      "cv_chars": 1158,
+      "pool": [
+        "djinni-job-100825",
+        "djinni-job-76176",
+        "djinni-job-8458",
+        "djinni-job-34088",
+        "djinni-job-5529",
+        "djinni-job-8308",
+        "djinni-job-79733",
+        "djinni-job-79836",
+        "djinni-job-119723",
+        "djinni-job-17641"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-84322",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 1038,
+      "pool": [
+        "djinni-job-37163",
+        "djinni-job-110925",
+        "djinni-job-51869",
+        "djinni-job-25686",
+        "djinni-job-114309",
+        "djinni-job-30804",
+        "djinni-job-132797",
+        "djinni-job-49724",
+        "djinni-job-62548",
+        "djinni-job-8632"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-85069",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 969,
+      "pool": [
+        "djinni-job-24469",
+        "djinni-job-23406",
+        "djinni-job-128264",
+        "djinni-job-50484",
+        "djinni-job-51912",
+        "djinni-job-42818",
+        "djinni-job-106734",
+        "djinni-job-111536",
+        "djinni-job-126738",
+        "djinni-job-37425"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-70718",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 1494,
+      "pool": [
+        "djinni-job-49843",
+        "djinni-job-22567",
+        "djinni-job-116976",
+        "djinni-job-49889",
+        "djinni-job-49660",
+        "djinni-job-111135",
+        "djinni-job-15962",
+        "djinni-job-73427",
+        "djinni-job-66831",
+        "djinni-job-70522"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-70018",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 1158,
+      "pool": [
+        "djinni-job-26676",
+        "djinni-job-49914",
+        "djinni-job-106903",
+        "djinni-job-140096",
+        "djinni-job-52039",
+        "djinni-job-81598",
+        "djinni-job-23431",
+        "djinni-job-61244",
+        "djinni-job-40209",
+        "djinni-job-35760"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-112150",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 3536,
+      "pool": [
+        "djinni-job-66162",
+        "djinni-job-63869",
+        "djinni-job-113706",
+        "djinni-job-48758",
+        "djinni-job-136702",
+        "djinni-job-119566",
+        "djinni-job-127777",
+        "djinni-job-72677",
+        "djinni-job-116637",
+        "djinni-job-137572"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-70286",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 5981,
+      "pool": [
+        "djinni-job-120668",
+        "djinni-job-130471",
+        "djinni-job-50472",
+        "djinni-job-61762",
+        "djinni-job-56802",
+        "djinni-job-106508",
+        "djinni-job-50121",
+        "djinni-job-48701",
+        "djinni-job-116808",
+        "djinni-job-118485"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-84315",
+      "category": "Java",
+      "cohort": "new",
+      "cv_chars": 324,
+      "pool": [
+        "djinni-job-49166",
+        "djinni-job-116377",
+        "djinni-job-82524",
+        "djinni-job-114194",
+        "djinni-job-127430",
+        "djinni-job-37127",
+        "djinni-job-49885",
+        "djinni-job-68816",
+        "djinni-job-78346",
+        "djinni-job-71137"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-57687",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 3999,
+      "pool": [
+        "djinni-job-17094",
+        "djinni-job-17584",
+        "djinni-job-100825",
+        "djinni-job-24753",
+        "djinni-job-12465",
+        "djinni-job-52102",
+        "djinni-job-5015",
+        "djinni-job-13237",
+        "djinni-job-57189",
+        "djinni-job-45204"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-55390",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 1962,
+      "pool": [
+        "djinni-job-86533",
+        "djinni-job-126525",
+        "djinni-job-122018",
+        "djinni-job-39710",
+        "djinni-job-16758",
+        "djinni-job-116140",
+        "djinni-job-54766",
+        "djinni-job-25768",
+        "djinni-job-30273",
+        "djinni-job-106451"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-235",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 1922,
+      "pool": [
+        "djinni-job-140004",
+        "djinni-job-26724",
+        "djinni-job-7621",
+        "djinni-job-725",
+        "djinni-job-140206",
+        "djinni-job-141313",
+        "djinni-job-61180",
+        "djinni-job-134958",
+        "djinni-job-137681",
+        "djinni-job-97448"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-6195",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 4698,
+      "pool": [
+        "djinni-job-16520",
+        "djinni-job-129583",
+        "djinni-job-17207",
+        "djinni-job-87193",
+        "djinni-job-40155",
+        "djinni-job-54367",
+        "djinni-job-129860",
+        "djinni-job-76828",
+        "djinni-job-15814",
+        "djinni-job-36138"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-16449",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 4357,
+      "pool": [
+        "djinni-job-8937",
+        "djinni-job-50772",
+        "djinni-job-1458",
+        "djinni-job-137510",
+        "djinni-job-140459",
+        "djinni-job-40418",
+        "djinni-job-103757",
+        "djinni-job-117422",
+        "djinni-job-67120",
+        "djinni-job-86570"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-188707",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 847,
+      "pool": [
+        "djinni-job-44319",
+        "djinni-job-10262",
+        "djinni-job-6238",
+        "djinni-job-90755",
+        "djinni-job-116152",
+        "djinni-job-129399",
+        "djinni-job-133408",
+        "djinni-job-25586",
+        "djinni-job-117618",
+        "djinni-job-66586"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-116984",
+      "category": "Other",
+      "cohort": "new",
+      "cv_chars": 586,
+      "pool": [
+        "djinni-job-106505",
+        "djinni-job-107188",
+        "djinni-job-55440",
+        "djinni-job-53117",
+        "djinni-job-102733",
+        "djinni-job-27363",
+        "djinni-job-62662",
+        "djinni-job-128659",
+        "djinni-job-21399",
+        "djinni-job-12525"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-77045",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 1224,
+      "pool": [
+        "djinni-job-133103",
+        "djinni-job-95684",
+        "djinni-job-123931",
+        "djinni-job-64589",
+        "djinni-job-53697",
+        "djinni-job-57036",
+        "djinni-job-31853",
+        "djinni-job-64902",
+        "djinni-job-127668",
+        "djinni-job-105972"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-153323",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 2538,
+      "pool": [
+        "djinni-job-15814",
+        "djinni-job-18263",
+        "djinni-job-72902",
+        "djinni-job-97103",
+        "djinni-job-123989",
+        "djinni-job-96746",
+        "djinni-job-95625",
+        "djinni-job-133126",
+        "djinni-job-97471",
+        "djinni-job-31567"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-7188",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 1599,
+      "pool": [
+        "djinni-job-71144",
+        "djinni-job-99423",
+        "djinni-job-67260",
+        "djinni-job-4501",
+        "djinni-job-76173",
+        "djinni-job-106351",
+        "djinni-job-137051",
+        "djinni-job-113805",
+        "djinni-job-124517",
+        "djinni-job-136702"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-91669",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 888,
+      "pool": [
+        "djinni-job-134899",
+        "djinni-job-52874",
+        "djinni-job-6127",
+        "djinni-job-64162",
+        "djinni-job-4806",
+        "djinni-job-6374",
+        "djinni-job-5408",
+        "djinni-job-5082",
+        "djinni-job-135495",
+        "djinni-job-57228"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-94940",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 2369,
+      "pool": [
+        "djinni-job-54757",
+        "djinni-job-6127",
+        "djinni-job-110622",
+        "djinni-job-141313",
+        "djinni-job-141131",
+        "djinni-job-56931",
+        "djinni-job-98067",
+        "djinni-job-73090",
+        "djinni-job-119718",
+        "djinni-job-119756"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-174103",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 1070,
+      "pool": [
+        "djinni-job-7352",
+        "djinni-job-62964",
+        "djinni-job-124408",
+        "djinni-job-73897",
+        "djinni-job-95520",
+        "djinni-job-5763",
+        "djinni-job-6964",
+        "djinni-job-130965",
+        "djinni-job-83298",
+        "djinni-job-106293"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-148251",
+      "category": "QA Automation",
+      "cohort": "new",
+      "cv_chars": 1750,
+      "pool": [
+        "djinni-job-131967",
+        "djinni-job-4560",
+        "djinni-job-79684",
+        "djinni-job-80349",
+        "djinni-job-107140",
+        "djinni-job-63994",
+        "djinni-job-6256",
+        "djinni-job-88015",
+        "djinni-job-765",
+        "djinni-job-123931"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-186829",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 2352,
+      "pool": [
+        "djinni-job-127429",
+        "djinni-job-86316",
+        "djinni-job-15997",
+        "djinni-job-70413",
+        "djinni-job-121834",
+        "djinni-job-74455",
+        "djinni-job-74111",
+        "djinni-job-96826",
+        "djinni-job-1058",
+        "djinni-job-72565"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-122100",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 3927,
+      "pool": [
+        "djinni-job-121181",
+        "djinni-job-122191",
+        "djinni-job-88037",
+        "djinni-job-81836",
+        "djinni-job-87833",
+        "djinni-job-44945",
+        "djinni-job-30994",
+        "djinni-job-7808",
+        "djinni-job-59869",
+        "djinni-job-119399"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-123946",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 904,
+      "pool": [
+        "djinni-job-122342",
+        "djinni-job-12525",
+        "djinni-job-32121",
+        "djinni-job-38774",
+        "djinni-job-87927",
+        "djinni-job-76205",
+        "djinni-job-118969",
+        "djinni-job-13437",
+        "djinni-job-89664",
+        "djinni-job-63477"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-122149",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 679,
+      "pool": [
+        "djinni-job-129289",
+        "djinni-job-69270",
+        "djinni-job-10493",
+        "djinni-job-37403",
+        "djinni-job-125981",
+        "djinni-job-122205",
+        "djinni-job-126446",
+        "djinni-job-124110",
+        "djinni-job-70421",
+        "djinni-job-138155"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-51108",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 3950,
+      "pool": [
+        "djinni-job-82841",
+        "djinni-job-122176",
+        "djinni-job-112330",
+        "djinni-job-140044",
+        "djinni-job-38826",
+        "djinni-job-65333",
+        "djinni-job-50264",
+        "djinni-job-136474",
+        "djinni-job-117441",
+        "djinni-job-88307"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-172738",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 3889,
+      "pool": [
+        "djinni-job-8093",
+        "djinni-job-121307",
+        "djinni-job-128589",
+        "djinni-job-34165",
+        "djinni-job-59570",
+        "djinni-job-121758",
+        "djinni-job-36382",
+        "djinni-job-5015",
+        "djinni-job-74544",
+        "djinni-job-77438"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-123943",
+      "category": "PHP",
+      "cohort": "new",
+      "cv_chars": 349,
+      "pool": [
+        "djinni-job-38868",
+        "djinni-job-52295",
+        "djinni-job-73928",
+        "djinni-job-49889",
+        "djinni-job-9440",
+        "djinni-job-68767",
+        "djinni-job-116209",
+        "djinni-job-111332",
+        "djinni-job-59890",
+        "djinni-job-78576"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-151379",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 1970,
+      "pool": [
+        "djinni-job-96768",
+        "djinni-job-98139",
+        "djinni-job-57041",
+        "djinni-job-28367",
+        "djinni-job-5844",
+        "djinni-job-111893",
+        "djinni-job-125922",
+        "djinni-job-116351",
+        "djinni-job-17159",
+        "djinni-job-64237"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-94517",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 1320,
+      "pool": [
+        "djinni-job-96681",
+        "djinni-job-72290",
+        "djinni-job-68717",
+        "djinni-job-133270",
+        "djinni-job-45525",
+        "djinni-job-64351",
+        "djinni-job-103762",
+        "djinni-job-6528",
+        "djinni-job-113436",
+        "djinni-job-119283"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-95086",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 2245,
+      "pool": [
+        "djinni-job-64300",
+        "djinni-job-97157",
+        "djinni-job-7418",
+        "djinni-job-77458",
+        "djinni-job-118983",
+        "djinni-job-50606",
+        "djinni-job-87041",
+        "djinni-job-64890",
+        "djinni-job-64636",
+        "djinni-job-129583"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-148439",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 469,
+      "pool": [
+        "djinni-job-118983",
+        "djinni-job-120989",
+        "djinni-job-6531",
+        "djinni-job-80416",
+        "djinni-job-5218",
+        "djinni-job-72510",
+        "djinni-job-98073",
+        "djinni-job-29975",
+        "djinni-job-25448",
+        "djinni-job-64248"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-151583",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 613,
+      "pool": [
+        "djinni-job-80416",
+        "djinni-job-69708",
+        "djinni-job-73583",
+        "djinni-job-4525",
+        "djinni-job-39419",
+        "djinni-job-86584",
+        "djinni-job-77226",
+        "djinni-job-97785",
+        "djinni-job-119215",
+        "djinni-job-57257"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-95826",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 675,
+      "pool": [
+        "djinni-job-65091",
+        "djinni-job-119778",
+        "djinni-job-96124",
+        "djinni-job-54794",
+        "djinni-job-77226",
+        "djinni-job-104568",
+        "djinni-job-55329",
+        "djinni-job-137103",
+        "djinni-job-54876",
+        "djinni-job-63645"
+      ]
+    },
+    {
+      "cv_id": "djinni-cv-193181",
+      "category": "QA",
+      "cohort": "new",
+      "cv_chars": 1441,
+      "pool": [
+        "djinni-job-28873",
+        "djinni-job-124217",
+        "djinni-job-75866",
+        "djinni-job-85115",
+        "djinni-job-39035",
+        "djinni-job-54794",
+        "djinni-job-17159",
+        "djinni-job-62388",
+        "djinni-job-71066",
+        "djinni-job-16547"
+      ]
+    }
+  ]
+}

@@ -209,16 +209,17 @@ def thinking_kwargs(model_id: str, mode: str = "disabled") -> dict[str, Any]:
 class LLMClient:
     FAMILIES = ("haiku", "sonnet", "opus")
 
-    def __init__(self, task: str = "misc", cache: bool = True, dry_run: bool = False):
+    def __init__(self, task: str = "misc", cache: bool = True, dry_run: bool = False, *,
+                 cache_dir: Path | None = None, log_path: Path | None = None):
         load_env()
         cfg = models_cfg()["llm"]
         self.cfg = cfg
         self.task = task
         self.use_cache = cache
         self.dry_run = dry_run
-        self.cache_dir = ROOT / cfg.get("cache_dir", ".cache/llm")
+        self.cache_dir = cache_dir if cache_dir is not None else ROOT / cfg.get("cache_dir", ".cache/llm")
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.log_path = cfg.get("log_path", "logs/llm_calls.jsonl")
+        self.log_path = log_path if log_path is not None else cfg.get("log_path", "logs/llm_calls.jsonl")
         self.budget = float(cfg.get("budget_usd", 25.0))
         self.prices = cfg.get("prices_per_mtok", {})
         self._client = None
@@ -294,6 +295,9 @@ class LLMClient:
         return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
     # -------------------------------------------------------------------- calls
+    def _send(self, kwargs):
+        return self.client.messages.create(**kwargs)
+
     def chat(
         self,
         messages: list[dict[str, Any]],
@@ -338,13 +342,13 @@ class LLMClient:
         if tool_choice:
             kwargs["tool_choice"] = tool_choice
         t0 = time.perf_counter()
-        resp = self.client.messages.create(**kwargs)
+        resp = self._send(kwargs)
         content = [b.model_dump() for b in resp.content]
         text = "".join(b.get("text", "") for b in content if b.get("type") == "text")
         if resp.stop_reason == "max_tokens" and not text.strip() and not any(b.get("type") == "tool_use" for b in content):
             # thinking blocks (models that cannot switch thinking off) ate the output budget: retry once with 3x the budget
             kwargs["max_tokens"] = max_tokens * 3
-            resp = self.client.messages.create(**kwargs)
+            resp = self._send(kwargs)
             content = [b.model_dump() for b in resp.content]
             text = "".join(b.get("text", "") for b in content if b.get("type") == "text")
         latency = (time.perf_counter() - t0) * 1000

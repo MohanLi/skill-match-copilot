@@ -34,6 +34,24 @@ def related_categories(index: JobIndex, jobs: pd.DataFrame, cats: list[str], n_r
     return out
 
 
+def sample_cvs(cvs, cats, n_cvs, seed):
+    min_chars = data_cfg()["datasets"]["djinni_cvs"]["min_cv_chars"]
+    cvs = cvs[(cvs["n_chars"] >= min_chars) & (cvs["category"].isin(cats))]
+    per_cat = n_cvs // len(cats)
+    return pd.concat([cvs[cvs["category"] == c].sample(n=per_cat, random_state=seed)
+                      for c in cats]).reset_index(drop=True)
+
+
+def sample_pool(jobs, related, category, cv_id, seed):
+    same = jobs[jobs["category"] == category]["job_id"].tolist()
+    rel = jobs[jobs["category"].isin(related[category])]["job_id"].tolist()
+    other = jobs[~jobs["category"].isin([category] + related[category])]["job_id"].tolist()
+    rng = random.Random(f"{seed}-{cv_id}")
+    pool = [(j, "same") for j in rng.sample(same, 4)] + [(j, "related") for j in rng.sample(rel, 3)] + [(j, "random") for j in rng.sample(other, 3)]
+    rng.shuffle(pool)
+    return pool
+
+
 def main() -> None:
     cfg = models_cfg()["p3_agent"]
     ap = argparse.ArgumentParser()
@@ -41,7 +59,6 @@ def main() -> None:
     ap.add_argument("--n-cvs", type=int, default=cfg["n_cvs"])
     ap.add_argument("--jobs-per-cv", type=int, default=cfg["jobs_per_cv"])
     args = ap.parse_args()
-    rng = random.Random(args.seed)
 
     jobs = pd.read_parquet(ROOT / "data" / "processed" / "djinni_jobs.parquet")
     cats = jobs["category"].value_counts().head(cfg["n_categories"]).index.tolist()
@@ -51,21 +68,13 @@ def main() -> None:
     print("related:", related)
 
     cvs, _ = djinni.load_cvs()
-    min_chars = data_cfg()["datasets"]["djinni_cvs"]["min_cv_chars"]
-    cvs = cvs[(cvs["n_chars"] >= min_chars) & (cvs["category"].isin(cats))]
-    per_cat = args.n_cvs // len(cats)
-    chosen = pd.concat([cvs[cvs["category"] == c].sample(n=per_cat, random_state=args.seed) for c in cats]).reset_index(drop=True)
+    chosen = sample_cvs(cvs, cats, args.n_cvs, args.seed)
 
     job_texts = {r["job_id"]: r for _, r in jobs.iterrows()}
     pairs, texts = [], []
     for ci, cv in chosen.iterrows():
         c = cv["category"]
-        same = jobs[jobs["category"] == c]["job_id"].tolist()
-        rel = jobs[jobs["category"].isin(related[c])]["job_id"].tolist()
-        other = jobs[~jobs["category"].isin([c] + related[c])]["job_id"].tolist()
-        r = random.Random(f"{args.seed}-{cv['cv_id']}")
-        pool = [(j, "same") for j in r.sample(same, 4)] + [(j, "related") for j in r.sample(rel, 3)] + [(j, "random") for j in r.sample(other, 3)]
-        r.shuffle(pool)
+        pool = sample_pool(jobs, related, c, cv["cv_id"], args.seed)
         full = index.get_many([j for j, _ in pool])
         full_by = {j["job_id"]: j for j in full}
         for k, (jid, relation) in enumerate(pool):

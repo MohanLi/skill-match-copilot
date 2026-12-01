@@ -64,8 +64,8 @@ def _place(job: dict[str, Any]) -> dict[str, Any]:
 
 
 class ToolBox:
-    def __init__(self, index_name: str = "djinni_jobs", pool_ids: list[str] | None = None, extractor: SkillExtractor | None = None, normalizer=None, snippet_chars: int = 300, job_text_chars: int = 3500):
-        self.index = JobIndex(index_name)
+    def __init__(self, index_name: str = "djinni_jobs", pool_ids: list[str] | None = None, extractor: SkillExtractor | None = None, normalizer=None, snippet_chars: int = 300, job_text_chars: int = 3500, *, index=None):
+        self.index = index if index is not None else JobIndex(index_name)
         self.pool_ids = list(pool_ids) if pool_ids else None
         self._extractor = extractor
         self._normalizer = normalizer

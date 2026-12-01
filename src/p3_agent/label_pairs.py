@@ -30,6 +30,18 @@ def rate(client: LLMClient, prompt, model_role: str, row: dict) -> dict:
         return {"pair_id": row["pair_id"], "label": None, "rationale": f"ERROR {str(e)[:150]}", "model": model_role, "cost_usd": 0.0}
 
 
+def adjudicate_pair(client, prompt, pid, cv_text, job_text, a, b):
+    try:
+        obj, res = client.complete_json(prompt, model="label_primary", max_tokens=500, cv_text=cv_text, job_text=job_text,
+                                        label_a=int(a["label"]), rationale_a=a["rationale"],
+                                        label_b=int(b["label"]), rationale_b=b["rationale"])
+        return {"pair_id": pid, "label": int(obj.get("label")), "rationale": str(obj.get("rationale", ""))[:600],
+                "agree_with": obj.get("agree_with"), "cost_usd": res.cost_usd}
+    except Exception as e:  # noqa: BLE001
+        return {"pair_id": pid, "label": int(a["label"]), "rationale": f"adjudication failed ({str(e)[:80]}); primary rater kept",
+                "agree_with": "A", "cost_usd": 0.0}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
@@ -73,13 +85,7 @@ def main() -> None:
     disagree = both[la != lb]
 
     def adjudicate(pid: str) -> dict:
-        r = both.loc[pid]
-        try:
-            obj, res = client.complete_json(adj_prompt, model="label_primary", max_tokens=500, cv_text=tx.loc[pid, "cv_text"], job_text=tx.loc[pid, "job_text"],
-                                            label_a=int(r["label_a"]), rationale_a=r["rationale_a"], label_b=int(r["label_b"]), rationale_b=r["rationale_b"])
-            return {"pair_id": pid, "label": int(obj.get("label")), "rationale": str(obj.get("rationale", ""))[:600], "agree_with": obj.get("agree_with"), "cost_usd": res.cost_usd}
-        except Exception as e:  # noqa: BLE001
-            return {"pair_id": pid, "label": int(r["label_a"]), "rationale": f"adjudication failed ({str(e)[:80]}); primary rater kept", "agree_with": "A", "cost_usd": 0.0}
+        return adjudicate_pair(client, adj_prompt, pid, tx.at[pid, "cv_text"], tx.at[pid, "job_text"], a.loc[pid], b.loc[pid])
 
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         adj = list(ex.map(adjudicate, disagree.index.tolist()))

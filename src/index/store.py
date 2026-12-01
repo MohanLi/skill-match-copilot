@@ -15,17 +15,18 @@ from ..utils.config import ROOT
 CHROMA_DIR = ROOT / "chroma"
 
 
-def _client():
+def _client(directory=None):
     import chromadb
 
-    CHROMA_DIR.mkdir(parents=True, exist_ok=True)
-    return chromadb.PersistentClient(path=str(CHROMA_DIR))
+    path = CHROMA_DIR if directory is None else Path(directory)
+    path.mkdir(parents=True, exist_ok=True)
+    return chromadb.PersistentClient(path=str(path))
 
 
 class JobIndex:
-    def __init__(self, name: str, embed_fn=None):
+    def __init__(self, name: str, embed_fn=None, *, directory=None):
         self.name = name
-        self.client = _client()
+        self.client = _client() if directory is None else _client(directory)
         self.col = self.client.get_or_create_collection(name, metadata={"hnsw:space": "cosine"})
         self._embed = embed_fn
 
