@@ -1,0 +1,10 @@
+{
+  "completed_new_pairs": 100,
+  "label_usd_per_pair": 0.02622654,
+  "labels_usd": 2.622654,
+  "verified_usd_per_cv": 0.010439,
+  "historical_multi_usd_per_cv": 0.0042,
+  "forecast_total_usd": 21.599548,
+  "exposure_usd": 2.643532,
+  "pass_budget": true
+}
