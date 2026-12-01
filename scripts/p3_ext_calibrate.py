@@ -64,7 +64,9 @@ def labels(pairs, cvs, jobs):
         print("label complete", row.pair_id, flush=True)
 
 
-def old_tools():
+def variant_tools(variant):
+    if variant not in ("OLD", "NEW"):
+        raise ValueError("Unknown variant")
     assets = ROOT/"models/p3_ext/assets"
     encoder = assets/"ConTeXT-Skill-Extraction-base"
     if not (encoder/"model.safetensors").is_file() or not (ROOT/"data/raw/esco/1.1.0/en/skills_en.csv").is_file():
@@ -72,16 +74,16 @@ def old_tools():
     normalizer = Normalizer(str(encoder))
     if normalizer.threshold != 0.64 or len(normalizer.vocab) != 13891:
         raise ValueError("Unexpected ESCO configuration")
-    extractor = SkillExtractor(*(str(ROOT/"models/p3_ext/OLD"/c) for c in ("skill", "knowledge")),
-                               windowing="legacy", decoder="argmax_repair")
+    extractor = SkillExtractor(*(str(ROOT/"models/p3_ext"/variant/c) for c in ("skill", "knowledge")),
+                               windowing="legacy", decoder="argmax_repair" if variant == "OLD" else "viterbi")
     embedder = TextEmbedder(str(assets/"all-MiniLM-L6-v2"))
-    index = JobIndex("old_seed42", embed_fn=embedder.embed, directory=PRIVATE/"index")
+    index = JobIndex(f"{variant.lower()}_seed42", embed_fn=embedder.embed, directory=PRIVATE/"index")
     return extractor, normalizer, index
 
 
 def old_calibration(pairs, cvs, jobs, prepare):
     ids = json.loads((ROOT/"data/labels/pairs_meta.json").read_bytes())["cv_ids"][:2]
-    extractor, normalizer, index = old_tools()
+    extractor, normalizer, index = variant_tools("OLD")
     for cv in ids:
         pool = pairs[pairs.cv_id == cv].sort_values("pool_position").job_id.tolist()
         if len(pool) != 10:
