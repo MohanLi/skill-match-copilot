@@ -9,7 +9,7 @@ from ..utils.llm import LLMClient
 
 PRIVATE = ROOT / ".cache/p3_ext"
 PHASE_ONE = 500_000
-TOTAL = 25_000_000
+TOTAL = 30_000_000
 
 
 class CalibrationStop(SystemExit):
