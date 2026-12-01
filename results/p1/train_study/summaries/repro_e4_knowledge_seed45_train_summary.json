@@ -1,0 +1,57 @@
+{
+  "column": "knowledge",
+  "labels": [
+    "O",
+    "B-KNOW",
+    "I-KNOW"
+  ],
+  "seed": 45,
+  "base_model": "jjzha/jobbert-base-cased",
+  "device": "cuda",
+  "epochs": 4.0,
+  "lr": 3e-05,
+  "batch_size": 16,
+  "max_length": 128,
+  "n_train": 4800,
+  "n_dev": 3174,
+  "subsample": 0,
+  "train_time_s": 199.9,
+  "dev_best": {
+    "eval_precision": 0.5757,
+    "eval_recall": 0.6679,
+    "eval_f1": 0.6184
+  },
+  "dev_history": [
+    {
+      "eval_precision": 0.5289,
+      "eval_recall": 0.6121,
+      "eval_f1": 0.5674,
+      "epoch": 1.0,
+      "epoch_time_s": 44.1
+    },
+    {
+      "eval_precision": 0.5462,
+      "eval_recall": 0.6276,
+      "eval_f1": 0.5841,
+      "epoch": 2.0,
+      "epoch_time_s": 42.6
+    },
+    {
+      "eval_precision": 0.5757,
+      "eval_recall": 0.6679,
+      "eval_f1": 0.6184,
+      "epoch": 3.0,
+      "epoch_time_s": 43.4
+    },
+    {
+      "eval_precision": 0.5639,
+      "eval_recall": 0.6578,
+      "eval_f1": 0.6073,
+      "epoch": 4.0,
+      "epoch_time_s": 43.0
+    }
+  ],
+  "best_epoch": 3,
+  "git_commit": "dd9dc9e",
+  "finished_utc": "2026-11-30T23:47:23Z"
+}

@@ -1,0 +1,10 @@
+{
+  "approach": "repro_e4",
+  "column": "skill",
+  "seed": 46,
+  "split": "dev",
+  "n": 3174,
+  "latency_ms_per_sentence": 4.05,
+  "model_dir": "/content/runs/seeds5/repro_e4_skill_seed46",
+  "device": "cuda"
+}
