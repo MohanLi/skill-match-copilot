@@ -1,0 +1,905 @@
+{
+  "runs": [
+    {
+      "input": "e10_knowledge_seed42_dev_logits.npz",
+      "reference": "e10_knowledge_seed42_dev.jsonl",
+      "column": "knowledge",
+      "seed": 42,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.6001655629139073,
+        "R": 0.6633119853613907,
+        "F1": 0.6301607996523251
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 60,
+      "illegal_sentences": 54,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6978609625668449,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.6001655629139073,
+            "R": 0.6633119853613907,
+            "F1": 0.6301607996523251
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.6176720475785896,
+            "R": 0.6651418115279049,
+            "F1": 0.6405286343612335
+          },
+          "delta": {
+            "P": 0.017506484664682298,
+            "R": 0.0018298261665141702,
+            "F1": 0.010367834708908452
+          },
+          "changed_from_reference": 43,
+          "changed_from_argmax_repair": 43
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5348460291734197,
+          "viterbi_f1": 0.5518394648829431,
+          "delta_f1": 0.016993435709523386
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.665083135391924,
+          "viterbi_f1": 0.6722488038277512,
+          "delta_f1": 0.007165668435827222
+        }
+      }
+    },
+    {
+      "input": "e10_knowledge_seed43_dev_logits.npz",
+      "reference": "e10_knowledge_seed43_dev.jsonl",
+      "column": "knowledge",
+      "seed": 43,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.589344262295082,
+        "R": 0.6578225068618482,
+        "F1": 0.6217034154777346
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 65,
+      "illegal_sentences": 57,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6851768920734438,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.589344262295082,
+            "R": 0.6578225068618482,
+            "F1": 0.6217034154777346
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5998322147651006,
+            "R": 0.6541628545288197,
+            "F1": 0.6258205689277899
+          },
+          "delta": {
+            "P": 0.010487952470018658,
+            "R": -0.0036596523330284514,
+            "F1": 0.004117153450055366
+          },
+          "changed_from_reference": 42,
+          "changed_from_argmax_repair": 42
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5303514376996805,
+          "viterbi_f1": 0.531810766721044,
+          "delta_f1": 0.0014593290213634758
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.6556016597510373,
+          "viterbi_f1": 0.6602870813397129,
+          "delta_f1": 0.004685421588675576
+        }
+      }
+    },
+    {
+      "input": "e10_knowledge_seed44_dev_logits.npz",
+      "reference": "e10_knowledge_seed44_dev.jsonl",
+      "column": "knowledge",
+      "seed": 44,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.6077768385460693,
+        "R": 0.6578225068618482,
+        "F1": 0.6318101933216169
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 61,
+      "illegal_sentences": 56,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.7022900763358778,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.6077768385460693,
+            "R": 0.6578225068618482,
+            "F1": 0.6318101933216169
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.6198275862068966,
+            "R": 0.6578225068618482,
+            "F1": 0.638260097647581
+          },
+          "delta": {
+            "P": 0.012050747660827255,
+            "R": 0.0,
+            "F1": 0.00644990432596404
+          },
+          "changed_from_reference": 40,
+          "changed_from_argmax_repair": 40
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5433333333333333,
+          "viterbi_f1": 0.5534804753820034,
+          "delta_f1": 0.010147142048670066
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.6634844868735084,
+          "viterbi_f1": 0.6682692307692307,
+          "delta_f1": 0.004784743895722365
+        }
+      }
+    },
+    {
+      "input": "e10_knowledge_seed45_dev_logits.npz",
+      "reference": "e10_knowledge_seed45_dev.jsonl",
+      "column": "knowledge",
+      "seed": 45,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.6028309741881765,
+        "R": 0.6623970722781336,
+        "F1": 0.6312118570183086
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 56,
+      "illegal_sentences": 48,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6886708296164139,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.6028309741881765,
+            "R": 0.6623970722781336,
+            "F1": 0.6312118570183086
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.6147959183673469,
+            "R": 0.6614821591948765,
+            "F1": 0.6372851476421331
+          },
+          "delta": {
+            "P": 0.011964944179170378,
+            "R": -0.0009149130832570851,
+            "F1": 0.0060732906238244455
+          },
+          "changed_from_reference": 37,
+          "changed_from_argmax_repair": 37
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.551948051948052,
+          "viterbi_f1": 0.562396006655574,
+          "delta_f1": 0.010447954707522022
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.6603098927294399,
+          "viterbi_f1": 0.6642685851318945,
+          "delta_f1": 0.003958692402454611
+        }
+      }
+    },
+    {
+      "input": "e10_knowledge_seed46_dev_logits.npz",
+      "reference": "e10_knowledge_seed46_dev.jsonl",
+      "column": "knowledge",
+      "seed": 46,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.5617892342683851,
+        "R": 0.6779505946935042,
+        "F1": 0.6144278606965174
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 57,
+      "illegal_sentences": 50,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.660676080445015,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.5617892342683851,
+            "R": 0.6779505946935042,
+            "F1": 0.6144278606965174
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5733024691358025,
+            "R": 0.6797804208600183,
+            "F1": 0.6220175805776476
+          },
+          "delta": {
+            "P": 0.011513234867417399,
+            "R": 0.0018298261665141702,
+            "F1": 0.007589719881130108
+          },
+          "changed_from_reference": 38,
+          "changed_from_argmax_repair": 38
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5363636363636364,
+          "viterbi_f1": 0.5462962962962963,
+          "delta_f1": 0.009932659932659904
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.6438356164383562,
+          "viterbi_f1": 0.6502010338885698,
+          "delta_f1": 0.006365417450213573
+        }
+      }
+    },
+    {
+      "input": "e10_skill_seed42_dev_logits.npz",
+      "reference": "e10_skill_seed42_dev.jsonl",
+      "column": "skill",
+      "seed": 42,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.5273504273504274,
+        "R": 0.5766355140186916,
+        "F1": 0.5508928571428572
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 122,
+      "illegal_sentences": 106,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6729411764705883,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.5273504273504274,
+            "R": 0.5766355140186916,
+            "F1": 0.5508928571428572
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5691056910569106,
+            "R": 0.5887850467289719,
+            "F1": 0.5787781350482315
+          },
+          "delta": {
+            "P": 0.04175526370648319,
+            "R": 0.012149532710280297,
+            "F1": 0.027885277905374317
+          },
+          "changed_from_reference": 91,
+          "changed_from_argmax_repair": 91
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5482142857142858,
+          "viterbi_f1": 0.5788018433179724,
+          "delta_f1": 0.030587557603686588
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.5535714285714286,
+          "viterbi_f1": 0.5787545787545788,
+          "delta_f1": 0.025183150183150205
+        }
+      }
+    },
+    {
+      "input": "e10_skill_seed43_dev_logits.npz",
+      "reference": "e10_skill_seed43_dev.jsonl",
+      "column": "skill",
+      "seed": 43,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.5079899074852817,
+        "R": 0.5644859813084112,
+        "F1": 0.5347498893315626
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 150,
+      "illegal_sentences": 126,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6753975678203928,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.5079899074852817,
+            "R": 0.5644859813084112,
+            "F1": 0.5347498893315626
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5519421860885275,
+            "R": 0.5710280373831775,
+            "F1": 0.5613229214515388
+          },
+          "delta": {
+            "P": 0.0439522786032458,
+            "R": 0.0065420560747663226,
+            "F1": 0.026573032119976192
+          },
+          "changed_from_reference": 107,
+          "changed_from_argmax_repair": 107
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5243578387953941,
+          "viterbi_f1": 0.5558633425669437,
+          "delta_f1": 0.03150550377154959
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.5451327433628319,
+          "viterbi_f1": 0.56672760511883,
+          "delta_f1": 0.021594861755998118
+        }
+      }
+    },
+    {
+      "input": "e10_skill_seed44_dev_logits.npz",
+      "reference": "e10_skill_seed44_dev.jsonl",
+      "column": "skill",
+      "seed": 44,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.5131022823330516,
+        "R": 0.5672897196261683,
+        "F1": 0.5388371060807812
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 140,
+      "illegal_sentences": 116,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6836158192090396,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.5131022823330516,
+            "R": 0.5672897196261683,
+            "F1": 0.5388371060807812
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.56,
+            "R": 0.5757009345794393,
+            "F1": 0.567741935483871
+          },
+          "delta": {
+            "P": 0.0468977176669485,
+            "R": 0.008411214953271018,
+            "F1": 0.028904829403089805
+          },
+          "changed_from_reference": 97,
+          "changed_from_argmax_repair": 97
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5159010600706714,
+          "viterbi_f1": 0.5531914893617021,
+          "delta_f1": 0.03729042929103077
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.5619982158786797,
+          "viterbi_f1": 0.5821854912764004,
+          "delta_f1": 0.020187275397720694
+        }
+      }
+    },
+    {
+      "input": "e10_skill_seed45_dev_logits.npz",
+      "reference": "e10_skill_seed45_dev.jsonl",
+      "column": "skill",
+      "seed": 45,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.491579791499599,
+        "R": 0.5728971962616822,
+        "F1": 0.5291324989210185
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 144,
+      "illegal_sentences": 121,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6685133887349953,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.491579791499599,
+            "R": 0.5728971962616822,
+            "F1": 0.5291324989210185
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5384615384615384,
+            "R": 0.5757009345794393,
+            "F1": 0.5564588979223125
+          },
+          "delta": {
+            "P": 0.04688174696193942,
+            "R": 0.002803738317757043,
+            "F1": 0.027326399001293966
+          },
+          "changed_from_reference": 109,
+          "changed_from_argmax_repair": 109
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5155172413793103,
+          "viterbi_f1": 0.5462794918330308,
+          "delta_f1": 0.030762250453720497
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.5427830596369922,
+          "viterbi_f1": 0.5665467625899281,
+          "delta_f1": 0.02376370295293584
+        }
+      }
+    },
+    {
+      "input": "e10_skill_seed46_dev_logits.npz",
+      "reference": "e10_skill_seed46_dev.jsonl",
+      "column": "skill",
+      "seed": 46,
+      "windowing": "legacy",
+      "baseline": {
+        "P": 0.506514657980456,
+        "R": 0.5813084112149532,
+        "F1": 0.5413402959094865
+      },
+      "sentences": 3174,
+      "words": 40057,
+      "illegal_transitions": 156,
+      "illegal_sentences": 138,
+      "uncovered_words": 43,
+      "uncovered_gold_words": 0,
+      "gold_spans_touching_uncovered": 0,
+      "illegal_sentence_oracle_f1": 0.6915974145891043,
+      "decoders": {
+        "argmax_repair": {
+          "metrics": {
+            "P": 0.506514657980456,
+            "R": 0.5813084112149532,
+            "F1": 0.5413402959094865
+          },
+          "delta": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "changed_from_reference": 0,
+          "changed_from_argmax_repair": 0
+        },
+        "viterbi": {
+          "metrics": {
+            "P": 0.5579964850615114,
+            "R": 0.5934579439252337,
+            "F1": 0.5751811594202898
+          },
+          "delta": {
+            "P": 0.05148182708105542,
+            "R": 0.012149532710280408,
+            "F1": 0.03384086351080329
+          },
+          "changed_from_reference": 119,
+          "changed_from_argmax_repair": 119
+        }
+      },
+      "by_source": {
+        "house": {
+          "n": 1018,
+          "argmax_repair_f1": 0.5360281195079086,
+          "viterbi_f1": 0.5677655677655677,
+          "delta_f1": 0.03173744825765912
+        },
+        "tech": {
+          "n": 2156,
+          "argmax_repair_f1": 0.5465517241379311,
+          "viterbi_f1": 0.5824372759856631,
+          "delta_f1": 0.03588555184773201
+        }
+      }
+    }
+  ],
+  "groups": {
+    "e10|knowledge|legacy|argmax_repair": {
+      "metrics": {
+        "P": {
+          "mean": 0.5923813744423241,
+          "sample_std": 0.01838417206863158
+        },
+        "R": {
+          "mean": 0.663860933211345,
+          "sample_std": 0.008274780643802385
+        },
+        "F1": {
+          "mean": 0.6258628252333005,
+          "sample_std": 0.00759136048073276
+        }
+      },
+      "delta": {
+        "P": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        },
+        "R": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        },
+        "F1": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        }
+      }
+    },
+    "e10|knowledge|legacy|viterbi": {
+      "metrics": {
+        "P": {
+          "mean": 0.6050860472107472,
+          "sample_std": 0.019415203873029013
+        },
+        "R": {
+          "mean": 0.6636779505946935,
+          "sample_std": 0.009887836110599315
+        },
+        "F1": {
+          "mean": 0.632782405831277,
+          "sample_std": 0.008286019606841997
+        }
+      },
+      "delta": {
+        "P": {
+          "mean": 0.012704672768423197,
+          "sample_std": 0.0027552489484831298
+        },
+        "R": {
+          "mean": -0.0001829826166514392,
+          "sample_std": 0.0022781152054874455
+        },
+        "F1": {
+          "mean": 0.006919580597976482,
+          "sample_std": 0.0022983659147659628
+        }
+      }
+    },
+    "e10|skill|legacy|argmax_repair": {
+      "metrics": {
+        "P": {
+          "mean": 0.5093074133297631,
+          "sample_std": 0.012881724123216608
+        },
+        "R": {
+          "mean": 0.5725233644859813,
+          "sample_std": 0.006823069999418303
+        },
+        "F1": {
+          "mean": 0.5389905294771412,
+          "sample_std": 0.008098983580933722
+        }
+      },
+      "delta": {
+        "P": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        },
+        "R": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        },
+        "F1": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        }
+      }
+    },
+    "e10|skill|legacy|viterbi": {
+      "metrics": {
+        "P": {
+          "mean": 0.5555011801336976,
+          "sample_std": 0.01134200678078145
+        },
+        "R": {
+          "mean": 0.5809345794392523,
+          "sample_std": 0.00963569078039776
+        },
+        "F1": {
+          "mean": 0.5678966098652487,
+          "sample_std": 0.009294229534261048
+        }
+      },
+      "delta": {
+        "P": {
+          "mean": 0.046193766803934465,
+          "sample_std": 0.00366254775087378
+        },
+        "R": {
+          "mean": 0.008411214953271018,
+          "sample_std": 0.003965084754317071
+        },
+        "F1": {
+          "mean": 0.028906080388107512,
+          "sample_std": 0.002886720944559612
+        }
+      }
+    }
+  },
+  "regression": {
+    "e10_knowledge_seed42_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_knowledge_seed43_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_knowledge_seed44_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_knowledge_seed45_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_knowledge_seed46_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_skill_seed42_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_skill_seed43_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_skill_seed44_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_skill_seed45_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "e10_skill_seed46_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "repro_e4_knowledge_seed42_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    },
+    "repro_e4_skill_seed42_dev_logits.npz": {
+      "different_sentences": 0,
+      "byte_identical_to_git_blob": true
+    }
+  },
+  "shared_uncovered": {
+    "words": 43,
+    "sentences": 11
+  },
+  "decision": {
+    "rule": "For each column, mean paired dev delta F1 > 0 and at least 4/5 deltas >= 0.",
+    "skill": {
+      "positive": 5,
+      "nonnegative": 5,
+      "seeds": 5,
+      "passes": true
+    },
+    "knowledge": {
+      "positive": 5,
+      "nonnegative": 5,
+      "seeds": 5,
+      "passes": true
+    },
+    "selected": "viterbi",
+    "configuration": {
+      "tag": "e10",
+      "windowing": "legacy",
+      "decoder": "viterbi"
+    }
+  },
+  "by_source": {
+    "knowledge": {
+      "house": {
+        "argmax_repair_f1": {
+          "mean": 0.5393684977036244,
+          "sample_std": 0.008437333568033738
+        },
+        "viterbi_f1": {
+          "mean": 0.5491646019875721,
+          "sample_std": 0.011294185452596998
+        },
+        "delta_f1": {
+          "mean": 0.009796104283947771,
+          "sample_std": 0.005519741510265361
+        }
+      },
+      "tech": {
+        "argmax_repair_f1": {
+          "mean": 0.6576629582368532,
+          "sample_std": 0.008535218502595069
+        },
+        "viterbi_f1": {
+          "mean": 0.6630549469914319,
+          "sample_std": 0.00845684395475099
+        },
+        "delta_f1": {
+          "mean": 0.005391988754578669,
+          "sample_std": 0.001324370128467804
+        }
+      }
+    },
+    "skill": {
+      "house": {
+        "argmax_repair_f1": {
+          "mean": 0.528003709093514,
+          "sample_std": 0.0140404498629977
+        },
+        "viterbi_f1": {
+          "mean": 0.5603803469690434,
+          "sample_std": 0.012891956135329572
+        },
+        "delta_f1": {
+          "mean": 0.032376637875529315,
+          "sample_std": 0.0027892579226631567
+        }
+      },
+      "tech": {
+        "argmax_repair_f1": {
+          "mean": 0.5500074343175727,
+          "sample_std": 0.007816281592979875
+        },
+        "viterbi_f1": {
+          "mean": 0.5753303427450801,
+          "sample_std": 0.008068229804755701
+        },
+        "delta_f1": {
+          "mean": 0.025322908427507375,
+          "sample_std": 0.006210739664146325
+        }
+      }
+    }
+  },
+  "source_zip_sha256": "2ea7227ba97622370608966e414920a9501d07744cdbce19560d5d6e71eea7b3",
+  "split": "dev"
+}
