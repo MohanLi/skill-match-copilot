@@ -1,6 +1,8 @@
 """Prepare each frozen document, resume by document, then compare extraction only."""
 
 import json
+import os
+import sqlite3
 import time
 
 import numpy as np
@@ -32,10 +34,36 @@ def extract(text, extractor, normalizer, is_job):
     return {"phrases": phrases, "esco": esco, "counts": counts, "singles": singles}
 
 
+def original_vectors(old, job_ids):
+    """Use the vectors submitted to OLD. Chroma can renormalize a vector returned by get()."""
+    archive = PRIVATE / "original_search_vectors.npz"
+    if not archive.exists():
+        # The pinned Chroma build retains the original MiniLM float32 inputs in its
+        # insertion queue for the 925-job pool. Open it read-only, including calibration.
+        uri = (PRIVATE / "index" / "chroma.sqlite3").resolve().as_uri() + "?mode=ro"
+        with sqlite3.connect(uri, uri=True) as db:
+            rows = db.execute(
+                "SELECT id, vector, encoding FROM embeddings_queue WHERE topic=? "
+                "AND vector IS NOT NULL ORDER BY seq_id",
+                (f"persistent://default/default/{old.col.id}",),
+            )
+            vectors = {jid: np.frombuffer(raw, dtype="<f4") for jid, raw, enc in rows if enc == "FLOAT32"}
+        if set(vectors) != set(job_ids) or any(v.shape != (384,) for v in vectors.values()):
+            raise ValueError("Missing original MiniLM input vectors; cannot certify identical search inputs")
+        tmp = archive.with_suffix(".tmp.npz")
+        np.savez_compressed(tmp, **vectors)
+        os.replace(tmp, archive)
+    with np.load(archive, allow_pickle=False) as saved:
+        if set(saved.files) != set(job_ids):
+            raise ValueError("Input vector archive does not match frozen jobs")
+        return {k: saved[k] for k in saved.files}
+
+
 def prepare(variant, jobs, cvs):
     extractor, normalizer, index = variant_tools(variant)
     torch.set_num_threads(4)
     old = index if variant == "OLD" else JobIndex("old_seed42", directory=PRIVATE / "index")
+    inputs = original_vectors(old, jobs.index) if variant == "NEW" else {}
     existing = set(index.all_ids())
     for kind, frame in [("job", jobs), ("cv", cvs)]:
         for i, (doc_id, row) in enumerate(frame.iterrows(), 1):
@@ -63,14 +91,18 @@ def prepare(variant, jobs, cvs):
                     if index.get(doc_id) != doc:
                         raise ValueError(f"Existing index metadata differs for {variant}/{doc_id}")
                 else:
-                    vec = (
-                        index.embed([f"{doc['title']}. {text[:1500]}"])
-                        if variant == "OLD"
-                        else old.col.get(ids=[doc_id], include=["embeddings"])["embeddings"]
-                    )
+                    vec = index.embed([f"{doc['title']}. {text[:1500]}"]) if variant == "OLD" else [inputs[doc_id]]
                     index.upsert([doc], vec)
             if i % 50 == 0 or i == len(frame):
                 print(variant, kind, i, "/", len(frame), flush=True)
+    if variant == "NEW" and existing:
+        # Resume a partially built collection without touching OLD or either arm's metadata.
+        ids = list(existing)
+        ref, target = (idx.col.get(ids=ids, include=["embeddings"]) for idx in (old, index))
+        by_id = dict(zip(ref["ids"], ref["embeddings"]))
+        differing = [k for k, v in zip(target["ids"], target["embeddings"]) if not np.array_equal(v, by_id[k])]
+        if differing:
+            index.col.update(ids=differing, embeddings=[inputs[k] for k in differing])
     return index
 
 
@@ -80,6 +112,13 @@ def main():
     assert len(jobs) == 925 and len(cvs) == 100
     t = time.monotonic()
     indexes = [prepare(v, jobs, cvs) for v in ("OLD", "NEW")]
+    if indexes[0].all_ids() != indexes[1].all_ids():
+        raise ValueError("Different global job insertion order")
+    pools = json.loads((ROOT / "data/labels_ext/pairs_meta.json").read_bytes())["cvs"]
+    for cv in pools:
+        old_ids, new_ids = [idx.col.get(ids=cv["pool"], include=[])["ids"] for idx in indexes]
+        if old_ids != new_ids or set(old_ids) != set(cv["pool"]):
+            raise ValueError("Different fixed-pool job order")
     for chunk in np.array_split(jobs.index.to_numpy(), 10):
         results = [idx.col.get(ids=chunk.tolist(), include=["embeddings"]) for idx in indexes]
         if results[0]["ids"] != results[1]["ids"] or not np.array_equal(
@@ -115,7 +154,16 @@ def main():
                 n = int(group[f"{v}_{c}_spans"].sum())
                 one = int(group[f"{v}_{c}_single"].sum())
                 summary[kind][f"{v}_{c}"] = {"spans": n, "single_word": one, "share": one / n if n else None}
-    save(OUT / "offline.json", {"groups": summary, "invocation_seconds": round(time.monotonic() - t, 1)})
+    first_feature = min(p.stat().st_mtime for p in (PRIVATE / "features").glob("*/*.json"))
+    save(
+        OUT / "offline.json",
+        {
+            "groups": summary,
+            "invocation_seconds": round(time.monotonic() - t, 1),
+            "first_feature_to_completed_audit_seconds": round(time.time() - first_feature, 1),
+            "verified_identical_job_vectors": len(jobs),
+        },
+    )
 
 
 if __name__ == "__main__":
