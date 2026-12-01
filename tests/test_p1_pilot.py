@@ -14,6 +14,27 @@ def legal(seq):
     return seq[0] != 2 and all(not (a == 0 and b == 2) for a, b in zip(seq,seq[1:]))
 
 
+def test_redirected_pilot_log_exposes_text_stream_methods(tmp_path, monkeypatch):
+    from contextlib import redirect_stdout
+    from io import StringIO
+
+    from scripts.p1_pilot import Tee
+
+    log = StringIO()
+    path = tmp_path / "terminal.txt"
+    with path.open("w", encoding="utf-8", newline="\n") as terminal:
+        monkeypatch.setattr(terminal, "isatty", lambda: True)
+        with redirect_stdout(Tee(terminal, log)):
+            assert sys.stdout.isatty() is False
+            assert sys.stdout.fileno() == terminal.fileno()
+            assert sys.stdout.encoding == terminal.encoding
+            assert sys.stdout.writable()
+            assert sys.stdout.write("loading") == 7
+            sys.stdout.writelines([" model", "\n"])
+            print("ready", flush=True)
+            assert path.read_text(encoding="utf-8") == log.getvalue() == "loading model\nready\n"
+
+
 @pytest.mark.parametrize("seed", [11, 92, 251])
 def test_crf_matches_brute_force_and_padded_gold(seed):
     rng=torch.Generator().manual_seed(seed)

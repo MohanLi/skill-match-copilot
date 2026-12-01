@@ -119,9 +119,22 @@ def write_val(output, rows, tags, manifest):
 class Tee:
     def __init__(self, terminal, log):
         self.terminal, self.log = terminal, log
+
+    def isatty(self):
+        # The log is plain text even when the terminal is interactive.
+        return False
+
+    def __getattr__(self, name):
+        return getattr(self.terminal, name)
+
     def write(self, text):
         self.log.write(text)
         return self.terminal.write(text)
+
+    def writelines(self, lines):
+        for line in lines:
+            self.write(line)
+
     def flush(self):
         self.log.flush()
         self.terminal.flush()

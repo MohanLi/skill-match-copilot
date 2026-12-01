@@ -89,3 +89,21 @@ one warmup on the first 16 sentences, then three timed passes over all 200.
 Report median wall time including tokenization and word decoding for both
 columns, excluding model loading, disk I/O and scoring. A runs its two encoders
 sequentially. These CPU measurements describe the Colab machine.
+
+## 运行记录 · Browser Colab, before the B retry
+
+A completed on the code from `29cc57e`. Its all-val scores were already
+visible when this entry was made (skill F1 0.5649, knowledge F1 0.6564).
+On B's first launch, Transformers called `sys.stdout.isatty()` while loading
+the encoder in `AutoModel.from_pretrained`. The pilot's redirected stream
+(`Tee`) lacked that method and raised `AttributeError` before the first
+training batch. The attempt produced no checkpoint or val output.
+
+B will use the commit containing this entry and the logging fix. The only
+runtime code difference from A is the `Tee` wrapper. B's model and training
+configuration remain as frozen in `b3b04b1`; the split, seed and decision
+rule also remain fixed. This infrastructure failure did not trigger the
+protocol's numerical recovery. Keep A's original outputs. Before launching
+B once more, rename both `pilot_outputs/B` and `pilot_weights/B` to
+`B_attempt1_infra` under their respective parents. If the original Colab
+runtime has expired, recover A and the first B log from the Drive backup.
