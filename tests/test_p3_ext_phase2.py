@@ -4,6 +4,17 @@ from types import SimpleNamespace
 from src.p3_agent.ext_budget import CalibrationStop, ExperimentClient, Ledger
 
 
+def test_distinguishes_billing_quota_from_temporary_rate_limits():
+    from src.p3_agent.ext_budget import safe_error
+
+    class ProviderError(Exception):
+        status_code = 429
+
+    assert safe_error(ProviderError("You have exceeded your current quota")).startswith("billing/quota")
+    assert safe_error(ProviderError("Monthly spending limit reached")).startswith("billing/quota")
+    assert safe_error(ProviderError("Per minute request quota exceeded")) == "ProviderError (HTTP 429)"
+
+
 def test_atomic_reservations_include_other_workers_and_phase_one(tmp_path, monkeypatch):
     from src.p3_agent import ext_budget
 

@@ -27,8 +27,12 @@ def safe_error(exc):
     status = getattr(exc, "status_code", None)
     if status in (401, 403):
         return f"authentication/permission (HTTP {status})"
-    if status == 402 or any(
-        word in str(exc).lower()
+    message = str(exc).lower()
+    hard_quota = "quota" in message and not any(
+        unit in message for unit in ("per minute", "per second", "per hour", "requests/min", "tokens/min")
+    )
+    if status == 402 or hard_quota or any(
+        word in message
         for word in (
             "credit balance",
             "insufficient_quota",
@@ -36,7 +40,10 @@ def safe_error(exc):
             "spending limit",
             "purchase credits",
             "billing_error",
-            "quota exceeded",
+            "monthly usage",
+            "monthly limit",
+            "insufficient credit",
+            "out of credit",
         )
     ):
         return f"billing/quota (HTTP {status})"
