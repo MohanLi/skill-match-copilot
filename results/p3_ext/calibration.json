@@ -1,0 +1,61 @@
+{
+  "measured": {
+    "OLD/djinni-cv-28678": {
+      "calls": 10,
+      "input_tokens": 67820,
+      "output_tokens": 8214,
+      "usd": 0.010894,
+      "message_seconds": 30.469,
+      "wall_seconds": 38.3996
+    },
+    "OLD/djinni-cv-28988": {
+      "calls": 8,
+      "input_tokens": 64823,
+      "output_tokens": 6994,
+      "usd": 0.009984,
+      "message_seconds": 25.627,
+      "wall_seconds": 37.418099999999995
+    },
+    "adjudicate": {
+      "calls": 3,
+      "input_tokens": 6043,
+      "output_tokens": 1162,
+      "usd": 0.047412,
+      "message_seconds": 11.28
+    },
+    "label_primary": {
+      "calls": 10,
+      "input_tokens": 18746,
+      "output_tokens": 4473,
+      "usd": 0.164444,
+      "message_seconds": 40.404
+    },
+    "label_second": {
+      "calls": 10,
+      "input_tokens": 18736,
+      "output_tokens": 4711,
+      "usd": 0.084582,
+      "message_seconds": 34.734
+    }
+  },
+  "completed_pairs": 10,
+  "adjudications": 2,
+  "phase1_usd": 0.317316,
+  "phase1_cap_usd": 0.5,
+  "provider_usage_cost_basis": "USD at published tariffs, rounded up per physical request to integer microdollars",
+  "first_response_utc": "2026-12-01T20:30:28.198610+00:00",
+  "usd_per_completed_pair": 0.0296438,
+  "usd_per_old_verified": 0.010439,
+  "historical_multi_usd": 0.0042,
+  "label_command_seconds": 106.4,
+  "old_verified_mean_wall_seconds": 37.909,
+  "phase2_counts": {
+    "pairs": 690,
+    "single_verified": 228,
+    "multi": 200
+  },
+  "phase2_expected_usd": 23.6743,
+  "expected_total_usd": 23.9916,
+  "phase2_estimated_serial_label_and_agent_hours": 6.05,
+  "phase2_job_preparation_hours_indicative": 1.78
+}
