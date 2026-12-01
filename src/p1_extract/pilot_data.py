@@ -16,6 +16,9 @@ from ..utils.config import ROOT
 DATA = ROOT / "data/raw/github/SkillSpan/data/json/train.json"
 MANIFEST = ROOT / "results/p1/pilot/split.json"
 SHA = "5e884c3426087d14fc437d328eb72132082edbfe1e776292ae0e6e9b36c1e1f6"
+# First 96 lines of the pinned JSONL. All 96 belong to the frozen fit split.
+SMOKE_BYTES = 25193
+SMOKE_SHA = "9d02528bb70f18f6cad15ad0bca30463724b81415800732f6206ead815d54c7e"
 MANIFEST_SHA = "484a862363bf059a540ba69086bb7e2d982907ec4b3336acdbe6f71c112ee919"
 REVISION = "2ccf3de5b5af7a5409b8dd814fb1315dd6e0ae1b"
 COLUMNS = ("skill", "knowledge")
@@ -56,6 +59,20 @@ def load_train():
     if hashlib.sha256(raw).hexdigest() != SHA:
         raise ValueError(f"Expected pinned official train JSON at {DATA}")
     return [dict(json.loads(line), sid=f"train-{i}", split="train") for i, line in enumerate(raw.splitlines())]
+
+
+def load_smoke_fit(manifest):
+    sids = [f"train-{i}" for i in range(96)]
+    if not set(sids).issubset(manifest["sids"]["fit"]):
+        raise ValueError("Smoke can access fit sids only")
+    require_allowed(DATA)
+    with DATA.open("rb", buffering=0) as stream:
+        raw = stream.read(SMOKE_BYTES)
+    if hashlib.sha256(raw).hexdigest() != SMOKE_SHA:
+        raise ValueError("Expected the pinned 96-row smoke prefix")
+    rows = [dict(json.loads(line), sid=sid, split="train")
+            for sid, line in zip(sids, raw.splitlines(), strict=True)]
+    return [r for i, r in enumerate(rows) if i % 3 != 2], rows[2::3]
 
 
 def make_split(rows):

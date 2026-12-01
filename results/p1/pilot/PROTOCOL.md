@@ -107,3 +107,42 @@ protocol's numerical recovery. Keep A's original outputs. Before launching
 B once more, rename both `pilot_outputs/B` and `pilot_weights/B` to
 `B_attempt1_infra` under their respective parents. If the original Colab
 runtime has expired, recover A and the first B log from the Drive backup.
+
+## 运行记录 · B attempt 2, before the next B launch
+
+Attempt 2 ran on a replacement Colab T4 after the original runtime expired,
+using the code from `1419a6f` and the same Python, PyTorch, Transformers and
+seqeval versions as A. The operator reports a UTC start of
+`2026-12-01T14:02:07.739046+00:00` from the first line of
+`pilot_outputs/B/run.log` (1,675 bytes, SHA-256 prefix `0f5ce08263e042c5`).
+The reported log mtime was 14:02:34 UTC, about 26 seconds after the start;
+the process exit time was not independently measured. Preserve the original
+bytes under `B_attempt2_infra/run.log`.
+A's scores were already known; its four files had yet to be restored on this
+runtime.
+
+The encoder loaded, then the first batch stopped at `scaler.unscale_(opt)`
+in `fit_model` with `ValueError: Attempting to unscale FP16 gradients.`
+The operator checked all 198 encoder parameter tensors: Transformers 5.22.1
+loaded the pinned checkpoint in FP16 by default and in FP32 with an explicit
+dtype. No optimizer update, checkpoint, es score or val output occurred.
+This exception did not trigger the numerical recovery. Preserve both
+`pilot_outputs/B` and `pilot_weights/B` as `B_attempt2_infra` under their
+respective parents before starting the next run.
+
+B now requests FP32 encoder weights explicitly and checks every floating
+parameter of the encoder, heads and CRFs before training. The initial path
+still uses FP16 autocast and the scaler; the recovery still uses FP32 and
+norm-1 clipping. Model structure, formal training settings, split and gate
+remain those fixed in `b3b04b1`.
+
+First run a separate engineering smoke check. The first 96 train sids are all
+in frozen fit. Verify membership before opening train, then read and hash
+only their byte prefix. Reserve every third row (32) for checkpoint selection,
+GPU prediction and CPU timing; use the other 64 for updates. The check never loads
+es or val sentences. Both smoke attempts use the formal training loop. After
+the initial AMP pass has updated, scored, reloaded its best checkpoint and
+predicted, inject one labelled smoke-only trigger to exercise fresh FP32
+recovery and clipping. Each pass must complete at least two optimizer steps.
+Smoke outputs have separate names and directories and do not enter the A/B
+comparison. After smoke passes, launch formal B once at seed 42.

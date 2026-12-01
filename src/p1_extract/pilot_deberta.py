@@ -103,13 +103,22 @@ class Divergence(RuntimeError):
     pass
 
 
+def load_fp32_tagger(model_name, revision):
+    encoder = AutoModel.from_pretrained(model_name, revision=revision, dtype=torch.float32)
+    model = DualTagger(encoder)
+    for name, parameter in model.named_parameters():
+        if parameter.is_floating_point() and parameter.dtype != torch.float32:
+            raise TypeError(f"B requires FP32 parameters before training: {name} has {parameter.dtype}")
+    return model
+
+
 def fit_model(fit, es, checkpoint: Path, recovery: bool):
     set_seed(42)
     started = time.monotonic()
     tok = AutoTokenizer.from_pretrained(MODEL, revision=REV, use_fast=True)
     if not tok.is_fast:
         raise ValueError("B requires first-subtoken word IDs from a fast tokenizer")
-    model = DualTagger(AutoModel.from_pretrained(MODEL, revision=REV)).cuda()
+    model = load_fp32_tagger(MODEL, REV).cuda()
     items = encode_fit(tok, fit)
     steps = 5 * math.ceil(len(items)/32)
     groups = [{"params": [p for p in model.parameters() if (p.ndim > 1) == decay],
@@ -120,6 +129,7 @@ def fit_model(fit, es, checkpoint: Path, recovery: bool):
     rng = random.Random(42)
     targets = {c: [record_labels(r, c) for r in es] for c in COLUMNS}
     history, best, best_epoch = [], -1., None
+    optimizer_steps = 0
     for epoch in range(1, 6):
         t0 = time.monotonic()
         order = list(range(len(items)))
@@ -150,6 +160,7 @@ def fit_model(fit, es, checkpoint: Path, recovery: bool):
                 if before <= 1:
                     raise Divergence(f"Gradient overflow persisted after scaler recovery at epoch {epoch}")
             else:
+                optimizer_steps += 1
                 scheduler.step()
             loss_total += value * len(batch)
             seen += len(batch)
@@ -167,6 +178,7 @@ def fit_model(fit, es, checkpoint: Path, recovery: bool):
             best, best_epoch = criterion, epoch
             torch.save(model.state_dict(), checkpoint)
     model.load_state_dict(torch.load(checkpoint, weights_only=True, map_location="cpu"))
-    return model.eval(), tok, dict(es_history=history, best_epoch=best_epoch, train_time_s=time.monotonic()-started,
+    return model.eval(), tok, dict(es_history=history, best_epoch=best_epoch, optimizer_steps=optimizer_steps,
+                                   train_time_s=time.monotonic()-started,
                                    peak_cuda_bytes=torch.cuda.max_memory_allocated(),
                                    parameters=sum(p.numel() for p in model.parameters()))
