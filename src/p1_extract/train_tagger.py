@@ -31,6 +31,8 @@ def set_seed(seed: int) -> None:
 
 
 def prediction_splits(value: str) -> tuple[str, ...]:
+    if not value.strip():
+        return ()
     splits = tuple(part.strip() for part in value.split(","))
     if not set(splits) <= {"dev", "test"} or len(set(splits)) != len(splits):
         raise argparse.ArgumentTypeError("use dev, test or dev,test without repetitions")
@@ -58,7 +60,21 @@ def main() -> None:
     ap.add_argument("--tag", default="tagger", help="name prefix for prediction files")
     ap.add_argument("--pred-splits", type=prediction_splits, default="dev,test",
                     help="comma-separated splits to export (default: dev,test)")
+    ap.add_argument("--pilot-split", type=Path, help="read fit/es sid lists from the frozen train-only pilot split")
     args = ap.parse_args()
+    pilot_rows = None
+    if args.pilot_split is not None:
+        from .pilot_data import install_guard, load_train, read_manifest, select_rows
+        from ..data.skillspan import record_labels
+
+        install_guard()
+        if (not args.out or args.column not in ("skill", "knowledge") or args.seed != 42 or
+                args.subsample or args.pred_splits or Path(args.out).exists()):
+            ap.error("--pilot-split requires a new --out, one column, seed 42 and empty --pred-splits")
+        manifest = read_manifest(args.pilot_split)
+        corpus = load_train()
+        pilot_rows = [[dict(r, labels=record_labels(r, args.column)) for r in select_rows(corpus, manifest, role)]
+                      for role in ("fit", "es")]
 
     from transformers import AutoModelForTokenClassification, AutoTokenizer
     from seqeval.metrics import f1_score, precision_score, recall_score
@@ -76,8 +92,11 @@ def main() -> None:
         out_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
 
-        train = records_with_labels("train", column)
-        dev = records_with_labels("dev", column)
+        if pilot_rows is None:
+            train = records_with_labels("train", column)
+            dev = records_with_labels("dev", column)
+        else:
+            train, dev = pilot_rows
         if args.subsample:
             random.Random(args.seed).shuffle(train)
             train, dev = train[: args.subsample], dev[: max(50, args.subsample // 4)]
@@ -187,10 +206,15 @@ def main() -> None:
             "dev_history": [{k: round(float(v), 4) for k, v in h.items()} for h in history], "best_epoch": int(dev_metrics["epoch"]),
             "git_commit": git_commit(), "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
+        if pilot_rows is not None:
+            summary.update(selection_split="es", parameters=sum(p.numel() for p in model.parameters()),
+                           peak_cuda_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else None)
         (out_dir / "train_summary.json").write_text(json.dumps(summary, indent=2))
         print(json.dumps(summary["dev_best"]), f"train_time={train_time/60:.1f} min")
 
         # predictions with chunked inference (every token gets a label)
+        if pilot_rows is not None:
+            continue
         from .predict import Tagger
 
         tagger = Tagger(str(out_dir), device=device)
