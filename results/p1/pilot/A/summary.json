@@ -1,0 +1,248 @@
+{
+  "training": {
+    "skill": {
+      "es_history": [
+        {
+          "eval_precision": 0.2473,
+          "eval_recall": 0.3542,
+          "eval_f1": 0.2912,
+          "epoch": 1.0,
+          "epoch_time_s": 26.8
+        },
+        {
+          "eval_precision": 0.3931,
+          "eval_recall": 0.5365,
+          "eval_f1": 0.4537,
+          "epoch": 2.0,
+          "epoch_time_s": 26.8
+        },
+        {
+          "eval_precision": 0.488,
+          "eval_recall": 0.5312,
+          "eval_f1": 0.5087,
+          "epoch": 3.0,
+          "epoch_time_s": 27.5
+        },
+        {
+          "eval_precision": 0.4791,
+          "eval_recall": 0.5365,
+          "eval_f1": 0.5061,
+          "epoch": 4.0,
+          "epoch_time_s": 28.3
+        },
+        {
+          "eval_precision": 0.4978,
+          "eval_recall": 0.5938,
+          "eval_f1": 0.5416,
+          "epoch": 5.0,
+          "epoch_time_s": 28.3
+        },
+        {
+          "eval_precision": 0.4956,
+          "eval_recall": 0.5885,
+          "eval_f1": 0.5381,
+          "epoch": 6.0,
+          "epoch_time_s": 28.1
+        },
+        {
+          "eval_precision": 0.519,
+          "eval_recall": 0.6406,
+          "eval_f1": 0.5734,
+          "epoch": 7.0,
+          "epoch_time_s": 28.3
+        },
+        {
+          "eval_precision": 0.5529,
+          "eval_recall": 0.599,
+          "eval_f1": 0.575,
+          "epoch": 8.0,
+          "epoch_time_s": 28.3
+        },
+        {
+          "eval_precision": 0.5392,
+          "eval_recall": 0.6094,
+          "eval_f1": 0.5721,
+          "epoch": 9.0,
+          "epoch_time_s": 28.5
+        },
+        {
+          "eval_precision": 0.5421,
+          "eval_recall": 0.6042,
+          "eval_f1": 0.5714,
+          "epoch": 10.0,
+          "epoch_time_s": 28.3
+        }
+      ],
+      "best_epoch": 8,
+      "train_time_s": 297.8,
+      "peak_cuda_bytes": 2646840832,
+      "parameters": 107721987
+    },
+    "knowledge": {
+      "es_history": [
+        {
+          "eval_precision": 0.3625,
+          "eval_recall": 0.3833,
+          "eval_f1": 0.3726,
+          "epoch": 1.0,
+          "epoch_time_s": 29.3
+        },
+        {
+          "eval_precision": 0.5294,
+          "eval_recall": 0.5947,
+          "eval_f1": 0.5602,
+          "epoch": 2.0,
+          "epoch_time_s": 29.0
+        },
+        {
+          "eval_precision": 0.5447,
+          "eval_recall": 0.6167,
+          "eval_f1": 0.5785,
+          "epoch": 3.0,
+          "epoch_time_s": 28.1
+        },
+        {
+          "eval_precision": 0.5538,
+          "eval_recall": 0.6123,
+          "eval_f1": 0.5816,
+          "epoch": 4.0,
+          "epoch_time_s": 28.9
+        },
+        {
+          "eval_precision": 0.5185,
+          "eval_recall": 0.6784,
+          "eval_f1": 0.5878,
+          "epoch": 5.0,
+          "epoch_time_s": 28.5
+        },
+        {
+          "eval_precision": 0.5682,
+          "eval_recall": 0.6608,
+          "eval_f1": 0.611,
+          "epoch": 6.0,
+          "epoch_time_s": 28.5
+        },
+        {
+          "eval_precision": 0.5393,
+          "eval_recall": 0.6652,
+          "eval_f1": 0.5957,
+          "epoch": 7.0,
+          "epoch_time_s": 28.9
+        },
+        {
+          "eval_precision": 0.5365,
+          "eval_recall": 0.6476,
+          "eval_f1": 0.5868,
+          "epoch": 8.0,
+          "epoch_time_s": 29.0
+        },
+        {
+          "eval_precision": 0.5345,
+          "eval_recall": 0.6476,
+          "eval_f1": 0.5857,
+          "epoch": 9.0,
+          "epoch_time_s": 27.8
+        },
+        {
+          "eval_precision": 0.5471,
+          "eval_recall": 0.6652,
+          "eval_f1": 0.6004,
+          "epoch": 10.0,
+          "epoch_time_s": 28.5
+        }
+      ],
+      "best_epoch": 6,
+      "train_time_s": 376.0,
+      "peak_cuda_bytes": 2646840832,
+      "parameters": 107721987
+    }
+  },
+  "recovery_triggered": false,
+  "parameters": 215443974,
+  "peak_cuda_training_bytes": 2646840832,
+  "system": "A",
+  "seed": 42,
+  "start_utc": "2026-12-01T06:37:30.391783+00:00",
+  "finish_utc": "2026-12-01T06:53:04.131179+00:00",
+  "git_commit": "dd9dc9e",
+  "source_commit": "29cc57e6d8ac5c53af93b720f52255f00c865ba3",
+  "environment": {
+    "python": "3.13.16",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.1",
+      "seqeval": "1.2.2",
+      "numpy": "2.4.6",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "val": {
+    "skill": {
+      "all": {
+        "n": 993,
+        "P": 0.544,
+        "R": 0.5874730021598272,
+        "F1": 0.5649013499480791
+      },
+      "without_fit_duplicates": {
+        "n": 816,
+        "P": 0.545271629778672,
+        "R": 0.5865800865800865,
+        "F1": 0.5651720542231491
+      },
+      "house": {
+        "n": 375,
+        "P": 0.5151515151515151,
+        "R": 0.5862068965517241,
+        "F1": 0.5483870967741935
+      },
+      "tech": {
+        "n": 618,
+        "P": 0.5629139072847682,
+        "R": 0.5882352941176471,
+        "F1": 0.5752961082910322
+      }
+    },
+    "knowledge": {
+      "all": {
+        "n": 993,
+        "P": 0.6588021778584392,
+        "R": 0.654054054054054,
+        "F1": 0.6564195298372514
+      },
+      "without_fit_duplicates": {
+        "n": 816,
+        "P": 0.656934306569343,
+        "R": 0.6521739130434783,
+        "F1": 0.6545454545454544
+      },
+      "house": {
+        "n": 375,
+        "P": 0.5035971223021583,
+        "R": 0.5785123966942148,
+        "F1": 0.5384615384615385
+      },
+      "tech": {
+        "n": 618,
+        "P": 0.7111650485436893,
+        "R": 0.6751152073732719,
+        "F1": 0.6926713947990545
+      }
+    }
+  },
+  "full_secondary": null,
+  "cpu": {
+    "threads": 2,
+    "batch_size": 16,
+    "n": 200,
+    "seconds": [
+      68.5384734420004,
+      69.74121133099834,
+      69.81155350900008
+    ],
+    "median_seconds": 69.74121133099834
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "training": {
+    "es_history": [
+      {
+        "epoch": 1,
+        "seconds": 1.5249898920001215,
+        "loss": 21.203286170959473,
+        "scaler_skips": 0,
+        "es": {
+          "skill": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "knowledge": {
+            "P": 0.047337278106508875,
+            "R": 0.42105263157894735,
+            "F1": 0.0851063829787234
+          }
+        },
+        "selection_mean_f1": 0.0425531914893617
+      },
+      {
+        "epoch": 2,
+        "seconds": 0.9656179839998913,
+        "loss": 11.55169677734375,
+        "scaler_skips": 0,
+        "es": {
+          "skill": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "knowledge": {
+            "P": 0.2,
+            "R": 0.2631578947368421,
+            "F1": 0.22727272727272727
+          }
+        },
+        "selection_mean_f1": 0.11363636363636363
+      },
+      {
+        "epoch": 3,
+        "seconds": 1.0704748019998078,
+        "loss": 4.549261569976807,
+        "scaler_skips": 0,
+        "es": {
+          "skill": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "knowledge": {
+            "P": 1.0,
+            "R": 0.05263157894736842,
+            "F1": 0.1
+          }
+        },
+        "selection_mean_f1": 0.05
+      },
+      {
+        "epoch": 4,
+        "seconds": 0.9716532900001766,
+        "loss": 2.773096203804016,
+        "scaler_skips": 0,
+        "es": {
+          "skill": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "knowledge": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          }
+        },
+        "selection_mean_f1": 0.0
+      },
+      {
+        "epoch": 5,
+        "seconds": 0.9608004729998356,
+        "loss": 2.2842238545417786,
+        "scaler_skips": 0,
+        "es": {
+          "skill": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          },
+          "knowledge": {
+            "P": 0.0,
+            "R": 0.0,
+            "F1": 0.0
+          }
+        },
+        "selection_mean_f1": 0.0
+      }
+    ],
+    "best_epoch": 2,
+    "optimizer_steps": 10,
+    "train_time_s": 17.39863425400017,
+    "peak_cuda_bytes": 6124402176,
+    "parameters": 183836196
+  },
+  "recovery_triggered": true,
+  "attempts": [
+    {
+      "reason": "smoke: forced after successful AMP checkpoint round trip",
+      "seconds": 14.008724476000225,
+      "peak_cuda_bytes": 4673149952,
+      "smoke_initial_training": {
+        "es_history": [
+          {
+            "epoch": 1,
+            "seconds": 2.3103290280000692,
+            "loss": 21.35331630706787,
+            "scaler_skips": 2,
+            "es": {
+              "skill": {
+                "P": 0.0,
+                "R": 0.0,
+                "F1": 0.0
+              },
+              "knowledge": {
+                "P": 0.04954954954954955,
+                "R": 0.5789473684210527,
+                "F1": 0.0912863070539419
+              }
+            },
+            "selection_mean_f1": 0.04564315352697095
+          },
+          {
+            "epoch": 2,
+            "seconds": 0.7041780329996072,
+            "loss": 21.49680995941162,
+            "scaler_skips": 2,
+            "es": {
+              "skill": {
+                "P": 0.0,
+                "R": 0.0,
+                "F1": 0.0
+              },
+              "knowledge": {
+                "P": 0.04954954954954955,
+                "R": 0.5789473684210527,
+                "F1": 0.0912863070539419
+              }
+            },
+            "selection_mean_f1": 0.04564315352697095
+          },
+          {
+            "epoch": 3,
+            "seconds": 0.43473027300024114,
+            "loss": 21.058308601379395,
+            "scaler_skips": 2,
+            "es": {
+              "skill": {
+                "P": 0.0,
+                "R": 0.0,
+                "F1": 0.0
+              },
+              "knowledge": {
+                "P": 0.04954954954954955,
+                "R": 0.5789473684210527,
+                "F1": 0.0912863070539419
+              }
+            },
+            "selection_mean_f1": 0.04564315352697095
+          },
+          {
+            "epoch": 4,
+            "seconds": 0.4181249109997225,
+            "loss": 21.32913875579834,
+            "scaler_skips": 2,
+            "es": {
+              "skill": {
+                "P": 0.0,
+                "R": 0.0,
+                "F1": 0.0
+              },
+              "knowledge": {
+                "P": 0.04954954954954955,
+                "R": 0.5789473684210527,
+                "F1": 0.0912863070539419
+              }
+            },
+            "selection_mean_f1": 0.04564315352697095
+          },
+          {
+            "epoch": 5,
+            "seconds": 0.7000301479997688,
+            "loss": 21.231371879577637,
+            "scaler_skips": 0,
+            "es": {
+              "skill": {
+                "P": 0.0,
+                "R": 0.0,
+                "F1": 0.0
+              },
+              "knowledge": {
+                "P": 0.04819277108433735,
+                "R": 0.42105263157894735,
+                "F1": 0.08648648648648649
+              }
+            },
+            "selection_mean_f1": 0.043243243243243246
+          }
+        ],
+        "best_epoch": 1,
+        "optimizer_steps": 2,
+        "train_time_s": 13.853115215000344,
+        "peak_cuda_bytes": 4673149952,
+        "parameters": 183836196
+      }
+    },
+    {
+      "seconds": 17.39863425400017,
+      "peak_cuda_bytes": 6124402176
+    }
+  ],
+  "parameters": 183836196,
+  "peak_cuda_training_bytes": 6124402176,
+  "mode": "smoke",
+  "fit_train_sids": [
+    "train-0",
+    "train-1",
+    "train-3",
+    "train-4",
+    "train-6",
+    "train-7",
+    "train-9",
+    "train-10",
+    "train-12",
+    "train-13",
+    "train-15",
+    "train-16",
+    "train-18",
+    "train-19",
+    "train-21",
+    "train-22",
+    "train-24",
+    "train-25",
+    "train-27",
+    "train-28",
+    "train-30",
+    "train-31",
+    "train-33",
+    "train-34",
+    "train-36",
+    "train-37",
+    "train-39",
+    "train-40",
+    "train-42",
+    "train-43",
+    "train-45",
+    "train-46",
+    "train-48",
+    "train-49",
+    "train-51",
+    "train-52",
+    "train-54",
+    "train-55",
+    "train-57",
+    "train-58",
+    "train-60",
+    "train-61",
+    "train-63",
+    "train-64",
+    "train-66",
+    "train-67",
+    "train-69",
+    "train-70",
+    "train-72",
+    "train-73",
+    "train-75",
+    "train-76",
+    "train-78",
+    "train-79",
+    "train-81",
+    "train-82",
+    "train-84",
+    "train-85",
+    "train-87",
+    "train-88",
+    "train-90",
+    "train-91",
+    "train-93",
+    "train-94"
+  ],
+  "fit_check_sids": [
+    "train-2",
+    "train-5",
+    "train-8",
+    "train-11",
+    "train-14",
+    "train-17",
+    "train-20",
+    "train-23",
+    "train-26",
+    "train-29",
+    "train-32",
+    "train-35",
+    "train-38",
+    "train-41",
+    "train-44",
+    "train-47",
+    "train-50",
+    "train-53",
+    "train-56",
+    "train-59",
+    "train-62",
+    "train-65",
+    "train-68",
+    "train-71",
+    "train-74",
+    "train-77",
+    "train-80",
+    "train-83",
+    "train-86",
+    "train-89",
+    "train-92",
+    "train-95"
+  ],
+  "system": "smoke_B",
+  "seed": 42,
+  "start_utc": "2026-12-01T14:58:35.533643+00:00",
+  "finish_utc": "2026-12-01T14:59:30.049244+00:00",
+  "git_commit": "dd9dc9e",
+  "source_commit": "13e21951cb9135aba7f297f8cb0e9d3472368e91",
+  "environment": {
+    "python": "3.13.16",
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cpu": "x86_64",
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.1",
+      "seqeval": "1.2.2",
+      "numpy": "2.4.6",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "full_secondary": null,
+  "cpu": {
+    "threads": 2,
+    "batch_size": 16,
+    "n": 32,
+    "seconds": [
+      3.0855764610000733,
+      4.730771372000163,
+      3.11924083599979
+    ],
+    "median_seconds": 3.11924083599979
+  },
+  "smoke_fit_metrics": {
+    "skill": {
+      "smoke_fit_check": {
+        "n": 32,
+        "P": 0.0,
+        "R": 0.0,
+        "F1": 0.0
+      }
+    },
+    "knowledge": {
+      "smoke_fit_check": {
+        "n": 32,
+        "P": 0.2,
+        "R": 0.2631578947368421,
+        "F1": 0.22727272727272727
+      }
+    }
+  }
+}
