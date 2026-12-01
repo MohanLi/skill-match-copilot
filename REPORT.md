@@ -190,6 +190,10 @@ Intervals describe variation across five paired seeds on these sentences. Both t
 
 The SkillSpan paper reports single-task JobBERT test F1 of 0.5611 for skill and 0.6388 for knowledge. Its train/dev/test splits contain 5,866/3,992/4,680 sentences from BIG, HOUSE and TECH. The public data used here contain 4,800/3,174/3,569 from HOUSE and TECH, which limits direct score comparisons. [SkillSpan, Tables 2 and 5](https://aclanthology.org/2022.naacl-main.366.pdf)
 
+**Train-only pilot.** At seed 42, we compared the retrained JobBERT taggers with a shared DeBERTa-v3-base encoder and two CRF heads on 993 validation sentences held out by posting from the official training split.
+Skill strict F1 rose from 0.5649 to 0.5880 (+0.0231), while knowledge strict F1 fell from 0.6564 to 0.6513 (−0.0051).
+Knowledge missed the prespecified +0.020 gain required to run five seeds, so we retained the frozen JobBERT system. [Pilot results](results/p1/pilot/RESULT.md) · [Pilot protocol](results/p1/pilot/PROTOCOL.md)
+
 **Champion for the pipeline:** the two taggers (`models/p1_tagger/{skill,knowledge}_seed42`), wrapped as
 `SkillExtractor` with sliding windows and BIO repair. The P2/P3 pipeline results still use these original 4-epoch taggers and decoder. Downstream stages were not rerun. The default remains `argmax_repair` pending reviewer decision. The LLM extractor stays as the challenger and as a
 reference for the hallucination metric.
