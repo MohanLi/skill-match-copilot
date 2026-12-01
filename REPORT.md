@@ -168,11 +168,14 @@ What the numbers say:
 * Knowledge is easier than skills for every approach (short noun phrases vs long verb phrases), and the
   house source is harder than tech for knowledge (0.55 vs 0.67), matching its longer, more varied sentences.
 
-**Frozen training comparison.** On the public test split, increasing the training budget from 4 to 10 epochs with the original decoder raised mean strict F1 from 0.4788 to 0.5056 for skill and from 0.6484 to 0.6591 for knowledge. Each budget retained its best dev checkpoint. The paired estimates below use seeds 42–46. [Published baseline scores](results/p1/train_study/final_scores_5seeds.json)
+The five-seed study ran on a Colab T4 GPU with a different software environment from the original CPU pipeline (Colab versions recorded in `7ab109d`). With the same 4-epoch, seed-42 configuration, Colab test F1 was 0.4912 for skill and 0.6435 for knowledge (0.472 and 0.632 in the CPU table above), so all paired comparisons below use seed-matched Colab baselines. [Seed-42 reproduction scores](results/p1/repro_e4/repro_scores.json)
+
+**Frozen training comparison.** On the public test split, increasing the training budget from 4 to 10 epochs with the original decoder raised mean strict F1 from 0.4788 to 0.5056 for skill and from 0.6484 to 0.6591 for knowledge. Each budget retained its best dev checkpoint. The paired estimates below use seeds 42–46. [Committed baseline scores](results/p1/train_study/final_scores_5seeds.json)
 
 **Dev-only decoder selection.** With the 10-epoch emissions and legacy windows fixed, hard BIO Viterbi increased mean dev F1 from 0.5390 to 0.5679 for skill and from 0.6259 to 0.6328 for knowledge. Both improved in 5/5 seeds, meeting the prespecified rule of a positive mean and at least four nonnegative seed differences per column. [Dev study](results/p1/train_study/decoding_dev_study.json)
 
 **One-shot final test.** The frozen Viterbi system scored **0.5363 ± 0.0076** for skill and **0.6670 ± 0.0117** for knowledge (mean ± sample SD). Most of the decoding gain came from precision. Skill precision rose from 0.4896 to 0.5381 and recall from 0.5228 to 0.5346. Knowledge precision rose from 0.6232 to 0.6373 while recall moved from 0.6998 to 0.7000. [Protocol](results/p1/final/FROZEN.md) · [Per-seed results](results/p1/final/final_test_table.md)
+The original `_repair_bio` can create a spurious span by converting an orphan `I-X` to `B-X`, an explanation consistent with a post hoc dev diagnostic that was neither used for selection nor run on test. [Dev diagnostic](results/p1/train_study/decoding_dev_study/diagnostics.json)
 
 | Test comparison | Column | Paired ΔF1 | Positive seeds | 95% t interval | Paired t p | Exact sign p |
 |---|---|---:|---:|---|---:|---:|

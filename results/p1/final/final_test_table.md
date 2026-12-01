@@ -102,4 +102,4 @@ The interval is the two-sided 95% Student t interval on five differences. The pa
 
 All ten test runs had 47 uncovered words out of 42,786 in 3,569 sentences. In each run, 0 of those words were inside a gold span and 0 gold spans touched them. Dev had 0 gold words among 43 uncovered. Counts refer to the shared split and are not summed across seeds or columns.
 
-Independent seqeval verification matched overall test P/R/F1 for all ten saved predictions and both source groups. Dev P/R/F1 for all three systems was independently checked. The two test comparators use the previously published scores.
+Independent seqeval verification matched overall test P/R/F1 for all ten saved predictions and both source groups. Dev P/R/F1 for all three systems was independently checked. The two test comparators use the previously committed scores.

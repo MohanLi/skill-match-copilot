@@ -27,19 +27,19 @@ uses the evaluated legacy windows.
 Report strict typed span precision, recall and F1 using exact boundaries and
 the default-mode seqeval convention of `scripts/p1_score_preds.py`. List each
 seed and report the arithmetic mean and sample standard deviation across the
-five seeds. Compare against the published, seed-matched e10 + argmax_repair
+five seeds. Compare against the committed, seed-matched e10 + argmax_repair
 and repro_e4 + argmax_repair scores. Report paired differences, positive seed
 counts, two-sided Student t intervals/tests and two-sided exact sign tests
 (discard zero differences for the sign test). Interpret these across seeds
 conditional on the public evaluation sentences. Source and uncovered-word
 breakdowns are descriptive.
 
-Before decoding, require byte-identical replay of all ten published e10 test
+Before decoding, require byte-identical replay of all ten committed e10 test
 prediction files and matching reference SHA-256 values. Decode the frozen
 system once and independently verify the saved predictions with seqeval.
 Keep all ten results regardless of outcome.
 
-## Post hoc dev diagnostic — 未用于选型
+## Post hoc dev diagnostic — not used for selection
 
 A left-to-right diagnostic maps an orphan I-X to O and uses the repaired
 previous tag for the next transition. Its mean dev F1 was 0.5703 for skill
