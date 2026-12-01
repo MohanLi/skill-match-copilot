@@ -1,4 +1,4 @@
-"""Compare word-level decoding on dev. Print JSON; never write predictions.
+"""Compare word-level decoding on dev and print JSON.
 
 Example: python -m src.p1_extract.decode_eval --logits <run>_dev_logits.npz
          --decoder argmax_repair viterbi --compare-to <baseline>_dev.jsonl
@@ -6,12 +6,14 @@ Without --compare-to, checkpoints use their own legacy argmax on the committed
 dev annotations as the reference. For logits the
 default reference is the prediction file named by the sidecar in results/p1/preds.
 Use --regression-only for a separate, fail-closed legacy replay before experiments.
+The standalone --final-test command runs the frozen system and saves new files.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -128,16 +130,24 @@ def checkpoint_reference(path, ref, max_length):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                allow_abbrev=False)
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--logits", nargs="+", type=Path)
     source.add_argument("--checkpoint", nargs="+", type=Path)
+    source.add_argument("--final-test", action="store_true", help="run the frozen ten-run protocol once")
     p.add_argument("--compare-to", nargs="+", type=Path, help="one aligned baseline file per input, in order")
     p.add_argument("--windowing", nargs="+", choices=("legacy", "subtoken"), default=["legacy"])
     p.add_argument("--decoder", nargs="+", choices=("argmax_repair", "viterbi"), default=["argmax_repair"])
     p.add_argument("--max-length", type=int, default=128, help="checkpoint inference only")
     p.add_argument("--regression-only", action="store_true", help="check legacy argmax predictions and exit")
     args = p.parse_args()
+    if args.final_test:
+        if sys.argv[1:] != ["--final-test"]:
+            p.error("--final-test takes no other options")
+        from .final_test import run_final
+        run_final()
+        return 0
     inputs = args.logits or args.checkpoint
     refs = args.compare_to or [None] * len(inputs)
     if len(refs) != len(inputs):
