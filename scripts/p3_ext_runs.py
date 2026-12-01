@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 
 import pandas as pd
 import torch
@@ -56,12 +57,15 @@ def format_record(run, ns, approach, cv, text, tb):
     for stage, key in [("pre", "preverify_ranking"), ("post", "ranking")]:
         ranking = run.get(key, [])
         ids = [r["job_id"] for r in ranking if r["job_id"] in pool]
+        returned = [r["job_id"] for r in ranking if re.fullmatch(r"djinni-job-[0-9]+", r["job_id"])]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate returned pool job")
         faith = faithfulness_of_ranking(ranking, text, jobs, esco)
         record.update(
             {
                 f"{stage}_ranking": ids,
+                f"{stage}_returned_job_ids": returned,
+                f"{stage}_invalid_id_count": len(ranking) - len(returned),
                 f"{stage}_coverage": len(ids) / len(pool),
                 f"{stage}_claims": faith["n_claims"],
                 f"{stage}_unsupported": faith["n_claims"] - faith["n_supported"],
