@@ -142,7 +142,7 @@ that do not occur verbatim in the sentence).
 | Training time | 62 min (skill) + 32 min (knowledge) on 2 CPUs | none | none |
 | Inference | 39 ms / sentence (CPU) | 754 ms median, $0.13 per 1,000 sentences | 0.02 ms |
 
-**Results** (`results/p1/metrics_summary_test.csv`, figures `p1_f1_comparison_test`, `p1_false_positives_test`, `p1_f1_by_source_test`):
+**Original seed-42 pipeline benchmark.** The table and figures use the 4-epoch tagger with `argmax_repair`. [Original test metrics](results/p1/metrics_summary_test.csv)
 
 | Approach | Span type | Strict P | Strict R | **Strict F1** | Loose F1 | FP spans / 100 empty sentences | F1 tech | F1 house |
 |---|---|---|---|---|---|---|---|---|
@@ -167,13 +167,28 @@ What the numbers say:
   disagreements on long verb-phrase skills, consistent with the EDA (median skill span 4 tokens).
 * Knowledge is easier than skills for every approach (short noun phrases vs long verb phrases), and the
   house source is harder than tech for knowledge (0.55 vs 0.67), matching its longer, more varied sentences.
-* Honest caveat: dev F1 was still rising at the fourth epoch (skills 0.40 → 0.48 → 0.50 → 0.50; knowledge
-  0.56 → 0.59 → 0.60 → 0.60, `models/p1_tagger/*/train_summary.json`), and our strict F1 is below the
-  roughly 0.6 that the SkillSpan paper reports for JobBERT with longer training. One seed was run; seeds
-  43/44 and 8–10 epochs are the first thing to add with more compute.
+
+**Frozen training comparison.** On the public test split, increasing the training budget from 4 to 10 epochs with the original decoder raised mean strict F1 from 0.4788 to 0.5056 for skill and from 0.6484 to 0.6591 for knowledge. Each budget retained its best dev checkpoint. The paired estimates below use seeds 42–46. [Published baseline scores](results/p1/train_study/final_scores_5seeds.json)
+
+**Dev-only decoder selection.** With the 10-epoch emissions and legacy windows fixed, hard BIO Viterbi increased mean dev F1 from 0.5390 to 0.5679 for skill and from 0.6259 to 0.6328 for knowledge. Both improved in 5/5 seeds, meeting the prespecified rule of a positive mean and at least four nonnegative seed differences per column. [Dev study](results/p1/train_study/decoding_dev_study.json)
+
+**One-shot final test.** The frozen Viterbi system scored **0.5363 ± 0.0076** for skill and **0.6670 ± 0.0117** for knowledge (mean ± sample SD). Most of the decoding gain came from precision. Skill precision rose from 0.4896 to 0.5381 and recall from 0.5228 to 0.5346. Knowledge precision rose from 0.6232 to 0.6373 while recall moved from 0.6998 to 0.7000. [Protocol](results/p1/final/FROZEN.md) · [Per-seed results](results/p1/final/final_test_table.md)
+
+| Test comparison | Column | Paired ΔF1 | Positive seeds | 95% t interval | Paired t p | Exact sign p |
+|---|---|---:|---:|---|---:|---:|
+| 10 vs 4 epochs, original decoder | skill | +0.0268 | 5/5 | [+0.0080, +0.0457] | 0.0168 | 0.0625 |
+| 10 vs 4 epochs, original decoder | knowledge | +0.0107 | 4/5 | [−0.0055, +0.0270] | 0.1412 | 0.3750 |
+| Viterbi vs original, 10 epochs | skill | +0.0307 | 5/5 | [+0.0264, +0.0349] | 0.00004 | 0.0625 |
+| Viterbi vs original, 10 epochs | knowledge | +0.0078 | 5/5 | [+0.0051, +0.0106] | 0.0013 | 0.0625 |
+| Final vs 4 epochs, original decoder | skill | +0.0575 | 5/5 | [+0.0403, +0.0747] | 0.00075 | 0.0625 |
+| Final vs 4 epochs, original decoder | knowledge | +0.0186 | 5/5 | [+0.0017, +0.0355] | 0.0381 | 0.0625 |
+
+Intervals describe variation across five paired seeds on these sentences. Both tests are two-sided. With five nonzero pairs, 0.0625 is the smallest exact sign-test p-value. Repeated sentences across the public splits limit generalization to unseen postings.
+
+The SkillSpan paper reports single-task JobBERT test F1 of 0.5611 for skill and 0.6388 for knowledge. Its train/dev/test splits contain 5,866/3,992/4,680 sentences from BIG, HOUSE and TECH. The public data used here contain 4,800/3,174/3,569 from HOUSE and TECH, which limits direct score comparisons. [SkillSpan, Tables 2 and 5](https://aclanthology.org/2022.naacl-main.366.pdf)
 
 **Champion for the pipeline:** the two taggers (`models/p1_tagger/{skill,knowledge}_seed42`), wrapped as
-`SkillExtractor` with sliding windows and BIO repair. The LLM extractor stays as the challenger and as a
+`SkillExtractor` with sliding windows and BIO repair. The P2/P3 pipeline results still use these original 4-epoch taggers and decoder. Downstream stages were not rerun. The default remains `argmax_repair` pending reviewer decision. The LLM extractor stays as the challenger and as a
 reference for the hallucination metric.
 
 ---
@@ -430,11 +445,11 @@ exercised end to end (`results/monitoring/`, figure `ops_dashboard`).
   beats "ask a bigger LLM" on precision and cost, and the LLM earns its place where judgement over several
   pieces of evidence is needed (ranking, repairing a claim with the right quote).
 
-**Limitations.** One training seed and four epochs for the tagger (dev F1 still rising); gold fit labels
+**Limitations.** The five-seed tagger study shares a single public test split. Gold fit labels
 are model-made (two raters, κ = 0.83, but no human pass yet); 30 labelled CVs make the agent comparison
 indicative rather than conclusive (nDCG std 0.07–0.17); ESCO 1.1.0 is not the newest release; the live
 index only sees postings whose ATS exposes the body (53 % of data/AI/ML postings); JobBERT has no explicit
-licence. **Next steps:** seeds 43/44 and 8–10 epochs for the taggers; more bi-encoder epochs; a 100-pair
+licence. **Next steps:** downstream validation of the final taggers; more bi-encoder epochs; a 100-pair
 human-labelled subset to validate the LLM labels; newer ESCO; prompt-cached agent calls to cut latency.
 
 ---
