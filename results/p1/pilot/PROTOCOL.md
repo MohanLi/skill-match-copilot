@@ -146,3 +146,40 @@ predicted, inject one labelled smoke-only trigger to exercise fresh FP32
 recovery and clipping. Each pass must complete at least two optimizer steps.
 Smoke outputs have separate names and directories and do not enter the A/B
 comparison. After smoke passes, launch formal B once at seed 42.
+
+## 运行记录 · Final run and decision
+
+All times below are UTC on 2026-12-01. After the VS Code launch failed during
+the sklearn import, A ran in browser Colab from 06:37:30 to 06:53:04. The
+first B launch started at 06:53:07 and failed in the logging wrapper. The
+second started at 14:02:07 on a new T4 runtime and failed at gradient
+unscaling. The operator applied the verified `13e2195` patch in that same
+second runtime and archived the failed B directories as `B_attempt2_infra`.
+
+- **14:58:35–14:59:30, fit-only smoke.** GradScaler skipped both batches in
+  each of the first four epochs. Both epoch-five updates succeeded. After
+  checkpoint selection, save, reload and prediction, the forced recovery ran
+  ten FP32 optimizer updates. The run completed GPU predictions for all 32
+  fit-check sentences and three CPU timing passes. [Smoke summary](smoke_B/smoke_summary.json)
+- **14:59:33–15:07:29, formal B.** The operator launched B once after the
+  smoke check. Epoch 1 had nine skipped updates and epochs 2–5 had zero,
+  leaving 511 optimizer updates. Epoch 3 had the highest mean es F1. Training
+  took 284.7 s and peak CUDA allocation was 11,374,624,256 bytes (10.59 GiB).
+  The run completed on the initial AMP path. [Formal B summary](B/summary.json)
+- **After B.** The operator restored A's four original files from Drive,
+  verified them against the backup and ran the comparison. Local CPU checks
+  later reproduced the comparison and independently matched all 48 P/R/F1
+  values across both columns, systems and four validation subsets.
+
+### Execution details reported by the operator
+
+1. seqeval 1.2.2 came from PyPI. The wheel embedded in the original browser guide was unused.
+2. Drive was mounted read/write to save a copy of the final archive under `smc_runs/`. The operator reports that the existing backup directory was untouched.
+3. The second failure log was preserved directly in the final archive. There was no separate log download. Its 1,675 bytes match the previously recorded SHA-256 prefix.
+4. Some notebook steps shared a cell and subprocess output was streamed. The operator reports using the specified commands and arguments.
+5. A and B used different Colab hosts. Their median CPU times were 69.74 s and 57.32 s, respectively, on the same 200 sentences with two threads. Host differences preclude a direct speed comparison.
+
+**停止，保留当前冻结系统。** On all 993 validation sentences, A and B scored
+0.5649 and 0.5880 on skill (Δ +0.0231), and 0.6564 and 0.6513 on knowledge
+(Δ −0.0051). The observed skill change passed the −0.010 floor. Knowledge
+missed the required +0.020 gain, closing the pilot at seed 42. [Pilot results](RESULT.md)
