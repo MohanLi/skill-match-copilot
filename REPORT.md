@@ -383,6 +383,12 @@ three of them. The dropped claims are almost all of the "skill not named in the 
 skill "Unit testing" supported by quotes that talk about test automation in general — which is exactly the
 over-generalisation an auditor would reject.
 
+**Does the P1 improvement carry over to ranking?** On 100 fixed ten-job CV pools, `single_verified` averaged
+0.9477 nDCG@10 with the four-epoch taggers and 0.9455 with the ten-epoch Viterbi taggers. Across 90 eligible CVs,
+the paired difference was −0.00221 (95% bootstrap CI [−0.01679, +0.01227]). The frozen rule detected no ranking
+difference. NEW met both conditions for default consideration. The lower bound exceeded −0.02, and the verifier
+retained 2,663 claims with zero unsupported under the automatic check, at 97.0% coverage. [Full results](results/p3_ext/RESULT.md) · [Frozen protocol](results/p3_ext/PROTOCOL.md)
+
 ---
 
 ## 6. Model ops
