@@ -51,7 +51,9 @@ def safe_error(exc):
 
 
 class Ledger:
-    def __init__(self, path):
+    def __init__(self, path, *, phase_one=None, total=None):
+        self.phase_one = PHASE_ONE if phase_one is None else phase_one
+        self.total = TOTAL if total is None else total
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=30)
         self.db.execute("""CREATE TABLE IF NOT EXISTS calls
@@ -74,7 +76,7 @@ class Ledger:
                 ).fetchone()
             ):
                 raise RequestInFlight
-            if stage not in (1, 2) or (stage == 1 and phase + amount > PHASE_ONE) or total + amount > TOTAL:
+            if stage not in (1, 2) or (stage == 1 and phase + amount > self.phase_one) or total + amount > self.total:
                 raise CalibrationStop(
                     f"Budget stop before dispatch: total used/reserved {total}, next {amount} micro-USD"
                 )
@@ -98,10 +100,12 @@ class Ledger:
 
 
 class ExperimentClient(LLMClient):
-    def __init__(self, namespace, task, phase=1):
-        super().__init__(task, cache_dir=PRIVATE / "llm" / namespace, log_path=PRIVATE / "logical_calls.jsonl")
-        self.ledger = Ledger(PRIVATE / "billing.sqlite")
-        self.budget = TOTAL / 1e6
+    def __init__(self, namespace, task, phase=1, *, directory=None, phase_one=None, total=None, durable=False):
+        directory = PRIVATE if directory is None else directory
+        super().__init__(task, cache_dir=directory / "llm" / namespace, log_path=directory / "logical_calls.jsonl")
+        self.ledger = Ledger(directory / "billing.sqlite", phase_one=phase_one, total=total)
+        self.budget = self.ledger.total / 1e6
+        self.durable = durable
         self.phase, self.namespace = phase, namespace
 
     def close(self):
@@ -111,7 +115,7 @@ class ExperimentClient(LLMClient):
 
     def budget_status(self):
         (spent,) = self.ledger.db.execute("SELECT COALESCE(SUM(COALESCE(actual,reserved)),0) FROM calls").fetchone()
-        return {"spent_usd": spent / 1e6, "budget_usd": self.budget, "remaining_usd": (TOTAL - spent) / 1e6}
+        return {"spent_usd": spent / 1e6, "budget_usd": self.budget, "remaining_usd": (self.ledger.total - spent) / 1e6}
 
     @property
     def client(self):
@@ -148,7 +152,8 @@ class ExperimentClient(LLMClient):
 
     def _send(self, kwargs):
         key = (
-            super()._key([self.namespace, getattr(self, "_logical_key", None), kwargs]) if self.phase == 2 else None
+            super()._key([self.namespace, getattr(self, "_logical_key", None), kwargs])
+            if self.phase == 2 or self.durable else None
         )
         delay = 5
         while True:
@@ -163,6 +168,8 @@ class ExperimentClient(LLMClient):
             try:
                 return self._physical(kwargs, key)
             except RequestInFlight:
+                if self.durable:
+                    raise CalibrationStop("Unresolved dispatch; reconcile the isolated ledger before resuming") from None
                 HALTED.wait(0.25)
             except RetryTransient as exc:
                 wait = max(delay, exc.delay)
