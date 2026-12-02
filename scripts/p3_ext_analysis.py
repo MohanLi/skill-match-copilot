@@ -92,6 +92,16 @@ def secondary(df):
     return d
 
 
+def paired_scores(old, new, repeat):
+    """Align the 30 repeat scores to the locked 100-CV index before exporting identifiers."""
+    pairs = old[["cohort", "ndcg"]].rename(columns={"ndcg": "old_ndcg"})
+    pairs["new_ndcg"] = new.ndcg
+    pairs["new_minus_old"] = pairs.new_ndcg - pairs.old_ndcg
+    pairs["repeat_old_ndcg"] = repeat.ndcg
+    pairs["repeat_minus_old"] = pairs.repeat_old_ndcg - pairs.old_ndcg
+    return pairs
+
+
 def main():
     old = pd.read_csv(ROOT / "data/labels/final.csv")
     new = pd.read_csv(ROOT / "data/labels_ext/final_new.csv")
@@ -118,18 +128,7 @@ def main():
     tied = a.index[a.cohort == "original"]
     noise = describe_paired(a.ndcg.loc[tied], repeat.ndcg)
     same30 = describe_paired(a.ndcg.loc[tied], b.ndcg.loc[tied])
-    pairs = pd.DataFrame(
-        {
-            "cv_id": a.index,
-            "cohort": a.cohort,
-            "old_ndcg": a.ndcg,
-            "new_ndcg": b.ndcg,
-            "new_minus_old": b.ndcg - a.ndcg,
-            "repeat_old_ndcg": repeat.ndcg,
-            "repeat_minus_old": repeat.ndcg - a.ndcg,
-        }
-    )
-    pairs.to_csv(OUT / "paired_ndcg.csv", index=False, lineterminator="\n")
+    paired_scores(a, b, repeat).to_csv(OUT / "paired_ndcg.csv", index_label="cv_id", lineterminator="\n")
     with sqlite3.connect(PRIVATE / "billing.sqlite") as db:
         calls = pd.read_sql_query("SELECT * FROM calls ORDER BY id", db)
     calls.to_csv(OUT / "billed_calls.csv", index=False, lineterminator="\n")

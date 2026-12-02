@@ -4,6 +4,21 @@ from types import SimpleNamespace
 from src.p3_agent.ext_budget import CalibrationStop, ExperimentClient, Ledger
 
 
+def test_repeat_subset_keeps_scores_attached_to_unsorted_cv_ids():
+    import pandas as pd
+
+    from scripts.p3_ext_analysis import paired_scores
+
+    old = pd.DataFrame({"cohort": ["original", "new", "original"], "ndcg": [.1, .2, .3]}, index=["z", "a", "m"])
+    new = old.iloc[::-1]
+    repeat = pd.DataFrame({"ndcg": [.7, .8]}, index=["m", "z"])
+    scores = paired_scores(old, new, repeat)
+    assert scores.index.tolist() == ["z", "a", "m"]
+    assert scores.loc["z", "repeat_old_ndcg"] == .8
+    assert pd.isna(scores.loc["a", "repeat_old_ndcg"])
+    assert scores.loc["m", "new_ndcg"] == .3
+
+
 def test_distinguishes_billing_quota_from_temporary_rate_limits():
     from src.p3_agent.ext_budget import safe_error
 
