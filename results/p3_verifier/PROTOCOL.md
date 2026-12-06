@@ -45,3 +45,20 @@ A single annotator interprets sufficiency subjectively, especially for partial m
 Preregistration and blinded sampling were committed at `51de8567ffdb747594b10170f31eebf5216bb6da` before model dispatch. The semantic code, final prompt v2, lenient rule, tests and development results are frozen at its child `a4b1164a3447e9ff3a81be7c8c5d9bcb25b8e3dd`. The optional agent setting defaults to off. This documentation-only receipt records that hash without amending either commit.
 
 The strict and lenient rules kept 375 and 500 of 555 development-population survivors respectively, plus 25 and 40 of 49 auxiliary references. On the previous CV-side judgments the two retained 43/56 and 52/56 proxy positives. Only lenient cleared the prespecified 90% development retention floor. The 18 pilot and 122 final physical inferences cost $0.030607 altogether; no reservation remains outstanding. Two harmless JSON wrappers were normalized from cached responses. One batch missing a job-side judgment required one identical, separately charged full retry. All 140 request hashes were checked against the exact development-only batches. No test semantic judgments or human workbook answers were used. Model settings, evidence rules and prompt are fixed until the end of phase two. [Development record](development.json)
+
+## 修订 1（2026-12-07）
+
+本节取代原协议中由一名人工标注者提供标签的安排。Claude（聊天中）和 Codex（全新会话）独立标注。两者只看盲标表和标注说明，均不看对方答案、分层、抽样清单或任何核验输出。本 Codex 会话生成过抽样清单，不参与标注，也不打开或生成任何标注结果。
+
+截至本修订提交前，Claude 已完成标注。Andy 提供的文件 SHA-256 为 `23275d83379716c3caa02acd04c4de154823c811f7cbb3be36f76fec038be42a`。此时测试集语义核验尚未运行，也没有人查看过任何测试集核验或比较结果。
+
+Andy 对以下两类行盲标 Q1 和 Q2。标注时只看盲标表和说明，不看模型答案、入选原因、分层或核验输出。
+
+- (a) 两个模型在 Q1 或 Q2 上答案不一致，或两个模型都将该行标记为拿不准的全部行。
+- (b) 从其余行中按编号排序，用 Python 的 `random.Random(42).sample` 不放回抽取 30 行。
+
+Andy 标过的行，两题均采用 Andy 的答案；其余行采用两个模型一致的答案。所有结果文档统一称为“模型标注 + 人工裁决”，不得称为“人工金标准”。
+
+被测语义核验与 Claude 标注者属于同一模型家族，二者的误差可能相关，不能视为独立证据。除主结果外，另报两份敏感性分析：一份仅用 Codex 的标注，另一份仅用 Andy 盲标的行及其答案。后者包含全部争议行，应注明其选择方式。另在 (b) 类 30 行上，按 Q1、Q2 分别报告 Andy 与模型一致答案的完全一致率及分子、分母。
+
+主指标的定义、两条成功标准、冻结的提示词和保留规则全部不变。
