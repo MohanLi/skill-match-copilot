@@ -1,17 +1,16 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
 import streamlit as st
+from streamlit.runtime.scriptrunner import ScriptRunContext
 from streamlit.testing.v1 import AppTest
 
 from src.ui import service
 from src.p3_agent.progress import ProgressEvent
-from src.ui.progress import search_progress
 
 APP = Path(__file__).resolve().parents[1] / 'src/ui/app.py'
 
@@ -20,27 +19,43 @@ def button(app, label):
     return next(item for item in app.button if item.label == label)
 
 
-def test_status_is_lazy_and_shows_finished_job_counts(monkeypatch):
-    spinner = Mock(return_value=nullcontext())
-    status = Mock()
+def progress_app(enabled, events):
+    from src.ui.progress import search_progress
+
+    with search_progress(enabled) as progress:
+        assert (progress is not None) == enabled
+        for event in events:
+            progress(event)
+
+
+@pytest.mark.parametrize("enabled,events,labels", [
+    pytest.param(False, [], [], id="baseline"),
+    pytest.param(True, [], [], id="no-events"),
+    pytest.param(True, [ProgressEvent("future_stage")], ["Working…"], id="unknown-stage"),
+    pytest.param(True, [ProgressEvent("ranking"), ProgressEvent("verifying", 0, 2), ProgressEvent("verified", 1, 2),
+                        ProgressEvent("verified", 2, 2), ProgressEvent("complete")],
+                 ["Ranking jobs…", "Verifying jobs · 0/2 verified", "Verifying jobs · 1/2 verified",
+                  "Verifying jobs · 2/2 verified", "Search complete"], id="success"),
+])
+def test_transient_progress(monkeypatch, enabled, events, labels):
+    # AppTest exposes the final tree. Observe real status labels before cleanup as well.
+    rendered = []
+    enqueue = ScriptRunContext.enqueue
+
+    def record(ctx, msg):
+        block = msg.delta.add_block
+        if block.HasField("expandable"):
+            rendered.append(block.expandable.label)
+        return enqueue(ctx, msg)
+
+    monkeypatch.setattr(ScriptRunContext, "enqueue", record)
+    spinner = Mock(wraps=st.spinner)
     monkeypatch.setattr(st, "spinner", spinner)
-    monkeypatch.setattr(st, "status", status)
-    with search_progress(True):
-        status.assert_not_called()
-    with search_progress(False) as progress:
-        assert progress is None
-    status.assert_not_called()
-    with search_progress(True) as progress:
-        progress(ProgressEvent("ranking"))
-        progress(ProgressEvent("verifying", 0, 2))
-        progress(ProgressEvent("verified", 1, 2))
-        progress(ProgressEvent("verified", 2, 2))
-        progress(ProgressEvent("complete"))
-    assert spinner.call_count == 3
-    status.assert_called_once_with("Ranking jobs…", state="running")
-    assert [c.kwargs["label"] for c in status.return_value.update.call_args_list] == [
-        "Verifying jobs · 0/2 verified", "Verifying jobs · 1/2 verified", "Verifying jobs · 2/2 verified", "Search complete"]
-    status.return_value.empty.assert_called_once()
+    app = AppTest.from_function(progress_app, args=(enabled, events)).run()
+    assert not app.exception
+    spinner.assert_called_once_with("Finding matching jobs…")
+    assert rendered == labels
+    assert not app.status
 
 
 @pytest.fixture
@@ -85,12 +100,15 @@ def test_failed_new_search_keeps_previous_results(ui, monkeypatch):
     app, calls = ui
     before = deepcopy(app.session_state['search_result'])
 
-    def unavailable(*args, **kwargs):
+    def unavailable(*args, progress, **kwargs):
+        progress(ProgressEvent("verifying", 0, 2))
         raise RuntimeError('provider unavailable')
 
     monkeypatch.setattr(service, 'run_search', unavailable)
+    app.radio[0].set_value('single_verified').run()
     button(app, 'Find matching jobs').click().run()
     assert not app.exception
+    assert not app.status
     assert app.error and 'previous results' in app.error[0].value
     assert any(item.label == 'Error details' for item in app.expander)
     assert any('provider unavailable' in item.value for item in app.code)

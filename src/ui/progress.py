@@ -27,23 +27,25 @@ def search_progress(enabled):
             yield None
             return
 
+        placeholder = None
         status = None
 
         def update(event: ProgressEvent):
-            nonlocal status
+            nonlocal placeholder, status
             if event.stage in ("verifying", "verified"):
                 label = f"Verifying jobs · {event.completed}/{event.total} verified"
             else:
-                label = STAGE_LABELS[event.stage]
+                label = STAGE_LABELS.get(event.stage, "Working…")
             state = "complete" if event.stage == "complete" else "running"
             if status is None:
                 waiting.close()
-                status = st.status(label, state=state)
+                placeholder = st.empty()
+                status = placeholder.status(label, state=state)
             else:
                 status.update(label=label, state=state)
 
         try:
             yield update
         finally:
-            if status is not None:
-                status.empty()
+            if placeholder is not None:
+                placeholder.empty()
