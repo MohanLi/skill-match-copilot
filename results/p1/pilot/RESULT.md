@@ -1,6 +1,6 @@
 # Seed-42 train-only pilot
 
-**Stop and retain the frozen JobBERT system.** On all 993 internal validation sentences, the candidate changed knowledge strict span F1 by −0.0051 and skill F1 by +0.0231. Continuing to five seeds required both a knowledge gain of at least +0.020 and a skill change of at least −0.010. Only the skill condition passed. The observed skill gain alone was never a criterion for continuation and has no multi-seed confirmation. [Frozen protocol](PROTOCOL.md) · [Unrounded comparison](comparison.json)
+**The pilot stopped at the prespecified continuation gate.** On all 993 internal validation sentences, the candidate changed knowledge strict span F1 by −0.0051 and skill F1 by +0.0231. Continuing to five seeds required both a knowledge gain of at least +0.020 and a skill change of at least −0.010. Only the skill condition passed, so we retained the frozen JobBERT system. [Frozen protocol](PROTOCOL.md) · [Unrounded comparison](comparison.json)
 
 ## Internal validation
 
@@ -49,4 +49,4 @@ Formal B completed 511 of 520 scheduled optimizer updates. GradScaler skipped ni
 2. **B, first browser launch.** Transformers called `sys.stdout.isatty()` when reporting encoder loading results. The pilot's `Tee` lacked that method. B exited before its first batch. Commit `1419a6f` fixed the logging wrapper. [First B log](B_attempt1_infra/run.log)
 3. **B, second browser launch.** Transformers loaded the encoder parameters as FP16. At the first batch, GradScaler rejected FP16 gradients in `unscale_` before any optimizer update. Commit `13e2195` explicitly requested and checked FP32 weights. Both failed B runs ended without checkpoints or es/val outputs. The later smoke run deliberately exercised recovery on fit rows only. [Second B log](B_attempt2_infra/run.log) · [Smoke summary](smoke_B/smoke_summary.json)
 
-The internal validation set comes from official train. Its scores cannot be compared directly with the frozen system's official test F1 of 0.5363 for skill and 0.6670 for knowledge. B changed the encoder, shared the representation across tasks and added CRFs at the same time. This comparison cannot isolate the contribution of any one change.
+The internal validation set comes from official train. Its scores cannot be compared directly with the frozen system's official test F1 of 0.5363 for skill and 0.6670 for knowledge. Paired resampling of the validation postings at this single seed gave wide intervals for both score differences, spanning gains and losses. B also changed the encoder, shared the representation across tasks and added CRFs at the same time. These results leave open whether the DeBERTa architecture performs worse than JobBERT.

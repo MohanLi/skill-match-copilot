@@ -90,7 +90,7 @@ Report median wall time including tokenization and word decoding for both
 columns, excluding model loading, disk I/O and scoring. A runs its two encoders
 sequentially. These CPU measurements describe the Colab machine.
 
-## 运行记录 · Browser Colab, before the B retry
+## Run log · Browser Colab, before the B retry
 
 A completed on the code from `29cc57e`. Its all-val scores were already
 visible when this entry was made (skill F1 0.5649, knowledge F1 0.6564).
@@ -108,7 +108,7 @@ B once more, rename both `pilot_outputs/B` and `pilot_weights/B` to
 `B_attempt1_infra` under their respective parents. If the original Colab
 runtime has expired, recover A and the first B log from the Drive backup.
 
-## 运行记录 · B attempt 2, before the next B launch
+## Run log · B attempt 2, before the next B launch
 
 Attempt 2 ran on a replacement Colab T4 after the original runtime expired,
 using the code from `1419a6f` and the same Python, PyTorch, Transformers and
@@ -147,7 +147,7 @@ recovery and clipping. Each pass must complete at least two optimizer steps.
 Smoke outputs have separate names and directories and do not enter the A/B
 comparison. After smoke passes, launch formal B once at seed 42.
 
-## 运行记录 · Final run and decision
+## Run log · Final run and decision
 
 All times below are UTC on 2026-12-01. After the VS Code launch failed during
 the sklearn import, A ran in browser Colab from 06:37:30 to 06:53:04. The
