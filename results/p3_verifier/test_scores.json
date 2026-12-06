@@ -1,5 +1,5 @@
 {
-  "provenance": "模型标注，无人工复核",
+  "provenance": "model-annotated, no human review",
   "passed": true,
   "n_cvs": 70,
   "population": 1492,

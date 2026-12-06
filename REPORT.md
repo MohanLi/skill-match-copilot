@@ -388,7 +388,7 @@ the paired difference was −0.00221 (95% bootstrap CI [−0.01679, +0.01227]). 
 difference. NEW met both conditions for default consideration. The lower bound exceeded −0.02, and the verifier
 retained 2,663 claims with zero unsupported under the automatic check, at 97.0% coverage. [Full results](results/p3_ext/RESULT.md) · [Frozen protocol](results/p3_ext/PROTOCOL.md)
 
-**Do the quotes support the matched claims we show?** An optional semantic verifier met both prespecified criteria on held-out matched claims from 70 CVs, using model annotations without human review. Development included 27 previously reviewed claims from 22 of those CVs. We excluded those 27 claims from testing using exact keys for CV ID, job ID, skill and both quotes.
+**Do the quotes support the matched claims we show?** An optional semantic verifier met both prespecified criteria on held-out matched claims from 70 CVs (model-annotated, no human review). Development included 27 previously reviewed claims from 22 of those CVs. We excluded those 27 claims from testing using exact keys for CV ID, job ID, skill and both quotes.
 With Codex annotations, estimated precision rose from 81.50% to 87.26% (paired gain 5.77 percentage points, 95% CI 2.16–9.76), retaining 91.98% of previously supported claims.
 With Claude annotations, from the same model family as the verifier, the gain was 6.56 points (95% CI 2.93–10.73), with 92.57% retention.
 The prespecified 90% retention criterion used the point estimate. The lower bounds of the 95% retention intervals were 83.31% for Codex and 84.28% for Claude.

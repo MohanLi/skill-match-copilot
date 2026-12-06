@@ -76,6 +76,7 @@ def test_development_allowlist_rejects_modified_payload(tmp_path, monkeypatch):
 def test_rules_and_predeclared_proxy_selection():
     yes, partial = Judgment("yes","partial","ok"), Judgment("partial","yes","incomplete")
     assert yes.kept("strict") and partial.kept("lenient") and not partial.kept("strict")
+    # These Chinese fixture values intentionally match the frozen development labels.
     proxy = {"reference":"是","population":True}
     other = {"reference":"否","population":False}
     assert choose([(proxy,yes),(other,partial)])[1] == "strict"

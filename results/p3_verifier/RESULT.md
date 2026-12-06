@@ -1,114 +1,114 @@
-# 冻结语义核验的测试结果
+# Test results for the frozen semantic verifier
 
-**达标。模型标注，无人工复核。** 在 Codex 主标注下，展示的 matched 结论获得双侧支持的估计比例从 **81.50% 提高到 87.26%**；在 Claude 对照标注下，从 **84.47% 提高到 91.03%**。两套标注均超过预设的 5 个百分点门槛，配对差的 95% 区间下限均大于零，成立结论的相对保留率也均超过 90%。Claude 标注者与被测核验同属一个模型家族，两者的误差可能相关。功能保持默认关闭。 [冻结协议与修订](PROTOCOL.md)
+**Criteria met (model-annotated, no human review).** With the primary Codex annotations, the estimated proportion of displayed matched claims supported on both sides rose **from 81.50% to 87.26%**. With the comparison Claude annotations, it rose **from 84.47% to 91.03%**. Both exceeded the prespecified threshold of 5 percentage points. Both paired differences had a positive 95% lower bound, and relative retention of supported claims exceeded 90% under both annotations. The Claude annotator and the verifier belong to the same model family, so their errors may be correlated. The feature remains off by default. [Frozen protocol and amendments](PROTOCOL.md)
 
-## 主分析
+## Primary analysis
 
-主指标是模型标注 Q1＝是且 Q2≠否的声明占所展示 matched 的比例。成立结论相对保留率的分母是当前验证器保留的成立结论。门槛一要求精度差 ≥5 个百分点且配对 95% 区间下限 >0，门槛二要求相对保留率点估计 ≥90%。两套标注均需过两关。
+The primary metric is the proportion of displayed matched claims for which the model annotator answered Q1=yes and Q2≠no. The denominator for relative retention is the number of supported claims retained by the current verifier. The first criterion requires a precision gain of ≥5 percentage points with a paired 95% lower bound >0. The second requires a relative retention point estimate ≥90%. Both criteria must hold under both sets of annotations.
 
-| 标注 | 当前精度 | 语义精度 | 配对差（百分点） | 差的 95% CI（百分点） | 相对保留率 | 门槛一 | 门槛二 |
+| Annotator | Current precision | Semantic precision | Paired difference (percentage points) | 95% CI for difference (percentage points) | Relative retention | First criterion | Second criterion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Codex | 81.50% | 87.26% | +5.77 | [+2.16, +9.76] | 91.98% | 满足 | 满足 |
-| Claude | 84.47% | 91.03% | +6.56 | [+2.93, +10.73] | 92.57% | 满足 | 满足 |
+| Codex | 81.50% | 87.26% | +5.77 | [+2.16, +9.76] | 91.98% | Met | Met |
+| Claude | 84.47% | 91.03% | +6.56 | [+2.93, +10.73] | 92.57% | Met | Met |
 
-相对保留率自身的 95% bootstrap 区间分别为 Codex [83.31%, 97.91%]、Claude [84.28%, 98.36%]。两者下限都低于 90%；冻结的第二条标准检验的是**点估计**。10,000 个主差值和保留率 bootstrap 重复都有可计算的分母。独立逐声明核算复现了两套标注的主差值、保留率与主差值区间端点。
+The 95% bootstrap intervals for relative retention were [83.31%, 97.91%] for Codex and [84.28%, 98.36%] for Claude. Both lower bounds fall below 90%. The frozen second criterion applies to the **point estimate**. All 10,000 bootstrap replicates had defined denominators for the primary difference and retention. An independent claim-by-claim calculation reproduced both annotators' primary differences, retention estimates and interval endpoints for the primary difference.
 
-测试总体为 70 份新增 CV 的 1,492 条去重 matched 声明。当前验证器保留 1,140 条，冻结核验对这些声明各取得一个有效判断。标注表有 165 行；按冻结清单仅取 150 个首抽行用于估计，覆盖 59 份 CV。a/b1/b2/b3/c/d/rejected 的总体数是 699/96/93/104/116/32/352，抽样数是 30/20/20/35/25/10/10。各层用总体数除以抽样数作为固定权重；各方法共享同一组 70 份 CV 的有放回抽样（NumPy default_rng，seed 20261204，10,000 次，百分位区间）。估计精度用加权分子除以同一样本的加权展示数；覆盖和产品展示数量则直接计数完整总体。使用了缓存结论和引文，没有使用 0/1/2 岗位匹配标签或重新运行 agent。
+The test population comprised 1,492 distinct matched claims from 70 additional CVs. The current verifier retained 1,140 claims, each of which received one valid frozen-verifier decision. The annotation sheet contained 165 rows. Following the frozen manifest, estimation used only the 150 first draws, covering 59 CVs. The population counts for a/b1/b2/b3/c/d/rejected were 699/96/93/104/116/32/352 and the sample counts were 30/20/20/35/25/10/10. Each stratum's fixed weight was its population count divided by its sample count. All methods shared resamples of the same 70 CVs with replacement (NumPy default_rng, seed 20261204, 10,000 draws, percentile intervals). Estimated precision divides the weighted numerator by the weighted number displayed in the same sample. Coverage and product display counts were counted directly over the full population. The analysis used cached claims and quotes, without using 0/1/2 job-fit grades or rerunning the agent.
 
-## 方法对照
+## Method comparison
 
-宽口径允许 Q1＝是或部分，仍要求 Q2≠否。表中“相对保留”均相对于当前验证器，“绝对召回”则以整个测试总体中估计成立的结论为分母，包含当前验证器拒绝的声明。规则 1 要求双引文命中或双方 ESCO 同时命中；规则 2 要求岗位引文命中，且简历引文命中或能在其附近 ±80 个归一后字符内定位支持的原抽取短语。两条规则均保留原有引文存在性检查。 [原控制规则与实现](p3_verifier_gap.py)
+The broad definition allows Q1=yes or partial and still requires Q2≠no. Relative retention is measured against the current verifier. The denominator of absolute recall is the estimated number of supported claims in the full test population, including claims the current verifier rejected. Rule 1 requires hits in both quotes or in both ESCO sets. Rule 2 requires a job-quote hit and either a CV-quote hit or a supporting original extracted phrase located within ±80 normalized characters of the CV quote. Both rules retain the original quote-presence checks. [Original control rules and implementation](p3_verifier_gap.py)
 
-| 标注 | 方法 | 主精度 | 主相对保留 | 主绝对召回 | 宽精度 | 宽相对保留 | 宽绝对召回 |
+| Annotator | Method | Primary precision | Primary relative retention | Primary absolute recall | Broad precision | Broad relative retention | Broad absolute recall |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Codex | 当前验证器 | 81.50% | 100.00% | 89.79% | 88.21% | 100.00% | 78.12% |
-| Codex | 确定性规则 1 | 92.47% | 78.88% | 70.83% | 94.05% | 74.12% | 57.90% |
-| Codex | 确定性规则 2 | 91.88% | 79.33% | 71.24% | 95.36% | 76.07% | 59.43% |
-| Codex | 冻结语义核验 | 87.26% | 91.98% | 82.60% | 95.08% | 92.59% | 72.34% |
-| Claude | 当前验证器 | 84.47% | 100.00% | 87.24% | 90.23% | 100.00% | 78.51% |
-| Claude | 确定性规则 1 | 93.28% | 76.77% | 66.98% | 94.86% | 73.09% | 57.38% |
-| Claude | 确定性规则 2 | 93.62% | 77.99% | 68.04% | 95.36% | 74.37% | 58.39% |
-| Claude | 冻结语义核验 | 91.03% | 92.57% | 80.77% | 96.49% | 91.87% | 72.12% |
+| Codex | Current verifier | 81.50% | 100.00% | 89.79% | 88.21% | 100.00% | 78.12% |
+| Codex | Deterministic rule 1 | 92.47% | 78.88% | 70.83% | 94.05% | 74.12% | 57.90% |
+| Codex | Deterministic rule 2 | 91.88% | 79.33% | 71.24% | 95.36% | 76.07% | 59.43% |
+| Codex | Frozen semantic verifier | 87.26% | 91.98% | 82.60% | 95.08% | 92.59% | 72.34% |
+| Claude | Current verifier | 84.47% | 100.00% | 87.24% | 90.23% | 100.00% | 78.51% |
+| Claude | Deterministic rule 1 | 93.28% | 76.77% | 66.98% | 94.86% | 73.09% | 57.38% |
+| Claude | Deterministic rule 2 | 93.62% | 77.99% | 68.04% | 95.36% | 74.37% | 58.39% |
+| Claude | Frozen semantic verifier | 91.03% | 92.57% | 80.77% | 96.49% | 91.87% | 72.12% |
 
-两条确定性规则在两套标注下的主精度均高于语义核验，但只保留了约 77%–79% 的原有成立结论，均达不到 90% 的门槛。语义核验达标的同时，也删去了部分有支持的声明。
+Both deterministic rules had higher primary precision than the semantic verifier under both sets of annotations, but retained only about 77%–79% of the originally supported claims. Neither reached the 90% threshold. The semantic verifier met the criteria while also removing some supported claims.
 
-## 完整总体的展示量、覆盖和开销
+## Display volume, coverage and overhead in the full population
 
-| 方法 | 展示 matched | 每 CV 平均 matched | 至少有一条的岗位 / 700 | 岗位覆盖 | 至少有一条的 CV / 70 |
+| Method | Matched claims displayed | Mean matched claims per CV | Jobs with any / 700 | Job coverage | CVs with any / 70 |
 | --- | --- | --- | --- | --- | --- |
-| 当前验证器 | 1140 | 16.29 | 425/700 | 60.71% | 69/70 |
-| 确定性规则 1 | 791 | 11.30 | 337/700 | 48.14% | 67/70 |
-| 确定性规则 2 | 821 | 11.73 | 346/700 | 49.43% | 67/70 |
-| 冻结语义核验 | 1014 | 14.49 | 393/700 | 56.14% | 69/70 |
+| Current verifier | 1140 | 16.29 | 425/700 | 60.71% | 69/70 |
+| Deterministic rule 1 | 791 | 11.30 | 337/700 | 48.14% | 67/70 |
+| Deterministic rule 2 | 821 | 11.73 | 346/700 | 49.43% | 67/70 |
+| Frozen semantic verifier | 1014 | 14.49 | 393/700 | 56.14% | 69/70 |
 
-两种标注使用同一份产品输出，因此数量、岗位覆盖、花费与延迟完全相同。与当前验证器相比，语义核验少展示 **126 条**，有 matched 的岗位少 **32 个**，有 matched 的 CV 数保持 69。这里测的是十岗池中有解释的岗位覆盖；运行没有改变任何岗位排序。每份 CV 在四个方法下的声明数、十岗池中有 matched 的岗位数和比例，以及该 CV 的调用数、费用与延迟均可直接核对。 [全部 70 份 CV](per_cv.csv) · [按声明的冻结判断和四种保留标记](test_claims.csv)
+Both sets of annotations use the same product output, so counts, job coverage, cost and latency are identical. Compared with the current verifier, semantic verification displayed **126 fewer claims** and left **32 fewer jobs** with a matched claim. The number of CVs with a match remained 69. Coverage here measures jobs with an explanation in the ten-job pools. The run did not change any job ranking. For each CV, the records give claim counts under all four methods, the number and proportion of pool jobs with a matched claim, and calls, cost and latency. [All 70 CVs](per_cv.csv) · [Frozen decisions and all four retention flags by claim](test_claims.csv)
 
-| 项目 | 实测 |
+| Measure | Observed |
 | --- | ---: |
-| 开发阶段已结算 | $0.030607 |
-| 本次测试已结算 | $0.051225 |
-| 实验账本合计 / 上限 | $0.081832 / $5.00 |
-| 未结算预留 | $0 |
-| 每份 CV 的新增费用 / 延迟（70 份，含空批次） | $0.000732 / 7.52 秒 |
-| 每个非空排序批次的费用 / 延迟（134 个） | $0.000382 / 3.93 秒 |
-| 输入 / 输出 token | 131,123 / 76,107 |
+| Settled development cost | $0.030607 |
+| Settled test cost | $0.051225 |
+| Experiment ledger total / cap | $0.081832 / $5.00 |
+| Unsettled reservations | $0 |
+| Incremental cost / latency per CV (70 CVs, including empty batches) | $0.000732 / 7.52 seconds |
+| Cost / latency per nonempty ranking batch (134 batches) | $0.000382 / 3.93 seconds |
+| Input / output tokens | 131,123 / 76,107 |
 
-冻结的 v2 提示词、模型 claude-haiku-5-5 与宽松保留规则只在测试总体上运行**一轮**。按 CV × 分配的方案共有 134 个非空批次，产生 134 份有效批次结果。一批 11 条中有 1 条缺岗位侧判断，另一批 10 条中有 2 条缺岗位侧判断。按开发阶段的完整性检查，两批各将完整原请求再发一次，合计 136 次计费推理。重试没有改动提示词、设置或判定规则。136 个请求的缓存哈希均与从冻结测试输入重建的哈希相符，1,140 个 eligible ID 恰好各有一个最终判断。延迟包括 token 计数、推理、格式重试；客户端累计 526.17 秒，四路并发下从首个请求开始至最后返回约 165.73 秒。两份聊天标注没有计入本地 API 账本。
+The frozen v2 prompt, claude-haiku-5-5 model and lenient retention rule ran for **one pass** over the test population. Grouping by CV × assigned approach yielded 134 nonempty batches and 134 valid batch results. One batch of 11 claims lacked 1 job-side judgment. Another batch of 10 lacked 2 job-side judgments. Under the development-phase completeness check, each full original request was resent once, for 136 billed inferences. Retries changed neither prompt, settings nor decision rule. All 136 cached request hashes matched those reconstructed from the frozen test inputs. Each of the 1,140 eligible IDs had exactly one final decision. Latency includes token counting, inference and format retries. Cumulative client time was 526.17 seconds. With four concurrent requests, elapsed time from the first request to the last response was about 165.73 seconds. The two chat-based annotations were outside the local API ledger.
 
-## 标注者一致性与混淆表
+## Annotator agreement and confusion tables
 
-下列 κ 是针对是／部分／否三个类别的 Cohen's κ，无序类别，不给相邻类别部分分数。加权列使用抽样设计权重；未加权列描述 150 个首抽样本。
+Cohen's κ treats yes/partial/no as unordered categories and gives no partial credit for adjacent categories. The weighted columns use the sampling design weights. The unweighted columns describe the 150 first draws.
 
-| 问题 | 一致个数 | 样本一致率 | 样本 κ | 总体加权一致率 | 总体加权 κ |
+| Question | Agreements | Sample agreement | Sample κ | Population-weighted agreement | Population-weighted κ |
 | --- | --- | --- | --- | --- | --- |
 | Q1 | 134/150 | 89.33% | 0.778 | 91.92% | 0.805 |
 | Q2 | 143/150 | 95.33% | 0.768 | 94.81% | 0.821 |
 
-语义核验与两套标注的逐侧混淆如下。行是对应标注者的选择，列是语义核验判断。分母为有语义判断的 **140 个首抽样本**，设计权重之和为 **1,140**。数值是估计的总体频数，显示到两位小数。被基线拒绝的 10 个抽样项没有语义判断。
+The following tables compare each side of the semantic verdict with both annotators. Rows are annotator responses and columns are verifier judgments. The denominator is the **140 first draws** with semantic judgments, whose design weights sum to **1,140**. Cells are estimated population frequencies shown to two decimal places. The 10 sampled claims rejected by the baseline had no semantic judgment.
 
-| 标注者 | 问题 | 标注者答案 | 核验：是 | 核验：部分 | 核验：否 |
+| Annotator | Question | Annotator answer | Verifier yes | Verifier partial | Verifier no |
 | --- | --- | --- | --- | --- | --- |
-| Codex | Q1 简历 | 是 | 649.95 | 226.39 | 74.47 |
-| Codex | Q1 简历 | 部分 | 7.62 | 68.96 | 3.20 |
-| Codex | Q1 简历 | 否 | 0.00 | 40.31 | 69.09 |
-| Codex | Q2 岗位 | 是 | 1010.74 | 57.80 | 0.00 |
-| Codex | Q2 岗位 | 部分 | 41.86 | 0.00 | 4.64 |
-| Codex | Q2 岗位 | 否 | 4.64 | 6.40 | 13.92 |
-| Claude | Q1 简历 | 是 | 652.92 | 257.09 | 71.50 |
-| Claude | Q1 简历 | 部分 | 4.65 | 48.85 | 12.11 |
-| Claude | Q1 简历 | 否 | 0.00 | 29.72 | 63.15 |
-| Claude | Q2 岗位 | 是 | 1040.12 | 57.80 | 0.00 |
-| Claude | Q2 岗位 | 部分 | 12.48 | 6.40 | 4.64 |
-| Claude | Q2 岗位 | 否 | 4.64 | 0.00 | 13.92 |
+| Codex | Q1 CV | yes | 649.95 | 226.39 | 74.47 |
+| Codex | Q1 CV | partial | 7.62 | 68.96 | 3.20 |
+| Codex | Q1 CV | no | 0.00 | 40.31 | 69.09 |
+| Codex | Q2 job | yes | 1010.74 | 57.80 | 0.00 |
+| Codex | Q2 job | partial | 41.86 | 0.00 | 4.64 |
+| Codex | Q2 job | no | 4.64 | 6.40 | 13.92 |
+| Claude | Q1 CV | yes | 652.92 | 257.09 | 71.50 |
+| Claude | Q1 CV | partial | 4.65 | 48.85 | 12.11 |
+| Claude | Q1 CV | no | 0.00 | 29.72 | 63.15 |
+| Claude | Q2 job | yes | 1040.12 | 57.80 | 0.00 |
+| Claude | Q2 job | partial | 12.48 | 6.40 | 4.64 |
+| Claude | Q2 job | no | 4.64 | 0.00 | 13.92 |
 
-| 标注者 | 问题 | 加权一致率 | 加权 κ |
+| Annotator | Question | Weighted agreement | Weighted κ |
 | --- | --- | --- | --- |
 | Codex | Q1 | 69.12% | 0.365 |
 | Codex | Q2 | 89.88% | 0.210 |
 | Claude | Q1 | 67.10% | 0.309 |
 | Claude | Q2 | 93.02% | 0.338 |
 
-岗位侧答案主要集中在“是”，一致率与 κ 应并列阅读。折叠为宽松的保留／删除决定与逐侧三档判断是不同任务。
+Most job-side answers were yes, so read agreement and κ together. Collapsing the answers to a lenient keep/drop decision is a different task from judging each side on a three-level scale.
 
-隐藏重复行的初次与重复回答在两套标注、两个问题上都是 15/15 一致。下表按行“是、部分、否”给出原始 3×3 计数；每行内部依次对应重复时三个选项。**两个模型都整表一次看完**，重复行不是独立的再次作答，这些数字对独立自身一致性没有信息量。
+Initial and repeated answers on hidden duplicates agreed in 15/15 cases for both annotators and both questions. The table gives raw 3×3 counts, with rows in yes/partial/no order and repeated choices in the same order within each row. **Each model saw the whole sheet in one sitting.** Repeat rows were not independent responses, so these numbers do not inform independent within-annotator reliability.
 
-| 标注者 | 问题 | 三行计数 | 表面一致率 | 表面 κ |
+| Annotator | Question | Counts by row | Apparent agreement | Apparent κ |
 | --- | --- | --- | --- | --- |
-| Codex | Q1 | 8/0/0；0/1/0；0/0/6 | 100.00% | 1.00 |
-| Codex | Q2 | 14/0/0；0/1/0；0/0/0 | 100.00% | 1.00 |
-| Claude | Q1 | 9/0/0；0/1/0；0/0/5 | 100.00% | 1.00 |
-| Claude | Q2 | 14/0/0；0/1/0；0/0/0 | 100.00% | 1.00 |
+| Codex | Q1 | 8/0/0 / 0/1/0 / 0/0/6 | 100.00% | 1.00 |
+| Codex | Q2 | 14/0/0 / 0/1/0 / 0/0/0 | 100.00% | 1.00 |
+| Claude | Q1 | 9/0/0 / 0/1/0 / 0/0/5 | 100.00% | 1.00 |
+| Claude | Q2 | 14/0/0 / 0/1/0 / 0/0/0 | 100.00% | 1.00 |
 
-## 范围与可复核材料
+## Scope and reproducibility materials
 
-模型标注，无人工复核。Codex 与被测模型分属不同家族，Claude 与被测模型同家族。两套标注下通过了预设标准；本实验不能据此声称人类领域专家也会作相同判断。结论仅针对缓存中的 matched 声明是否有两侧引文支持，不能外推到 missing 的正确性、求职者真实水平或排序质量。事后取得的独立领域标注只能另作补充分析。
+Label source: model-annotated, no human review. Codex belongs to a different model family from the verifier, and Claude to the same family. Both sets of annotations met the prespecified criteria. This does not establish that human domain experts would give the same judgments. The finding concerns only whether cached matched claims have supporting quotes on both sides. It does not establish missing-claim correctness, applicants' actual proficiency or ranking quality. Any later independent domain annotations can only be a supplementary analysis.
 
-修订 1 为 `f907c6e`，测试前的修订 2 为 `9d60184`，逐格通过的两份标注在 `8671e29` 单独提交。原表及两份标注的 SHA-256 均通过；两份各 165 个唯一编号，编号、技能及双侧引文共 660 格逐份完全一致，各 330 个作答均在允许的三档内。详细区间、一致性矩阵及完整账本汇总见 [机器可读结果](test_scores.json)。较早的 [单侧引文诊断](p3_verifier_gap.md) 和 [原脚本](p3_verifier_gap.py) 按原字节归档，历史报告中的相对路径以其原工作目录（仓库上一级）为准。
+Amendment 1 was committed at `f907c6e`, pre-test amendment 2 at `9d60184`, and the two cell-validated annotation files separately at `8671e29`. The original workbook and both annotation files passed their SHA-256 checks. Each annotation file had 165 unique IDs. All 660 cells containing IDs, skills and quotes from both sides matched exactly in each file, and all 330 responses in each used the allowed three levels. See the [machine-readable results](test_scores.json) for detailed intervals, agreement matrices and the full ledger summary. The earlier [one-sided evidence audit](p3_verifier_gap.md) and [original script](p3_verifier_gap.py) were archived byte-for-byte. Relative paths in the historical report refer to its original working directory (the repository's parent).
 
-## 事后补充（2026-12-07）
+## Post hoc addendum (2026-12-07)
 
-本次留出的是新增 70 份简历上的 matched 声明。开发阶段已审阅的声明中有 27 条来自其中 22 份简历。按简历 ID、岗位 ID、技能和两侧引文五个字段生成精确键，将这 27 条从测试集中排除。[抽样清单](sampling.json)
+Matched claims on the 70 additional CVs were held out. Development had reviewed 27 claims from 22 of those CVs. An exact key over five fields (CV ID, job ID, skill and both quotes) excluded those 27 claims from the test set. [Sampling manifest](sampling.json)
 
-1. **核验对象。** 回放合并 NEW 的 `single_verified` 和 `multi` 在修复前提出的 matched 声明，去重后对通过确定性检查的 1,140 条运行语义核验。产品在修复和最后一次确定性筛选之后才运行可选语义核验。按同一套键重算，这 70 份简历在两种模式的最终缓存排名中共有 1,244 条不同的 matched 声明，1,132 条进入过这次语义核验，另有 112 条未覆盖。[实验逐条记录](test_claims.csv) · [产品核验顺序](../../src/p3_agent/multi_agent.py)
-2. **保留率门槛。** 冻结协议以相对保留率的点估计达到 90% 为通过条件。Codex 和 Claude 标注的点估计分别为 91.98% 和 92.57%，各自 95% 区间下限为 83.31% 和 84.28%，均低于 90%。[协议](PROTOCOL.md) · [完整区间](test_scores.json)
-3. **延迟分母。** 一次请求中，一个模式处理一份简历时，适用的回放统计是每个非空核验批次平均 3.93 秒，含格式重试。将两种模式的批次耗时相加，再除以全部 70 份简历，得到 7.52 秒。两项统计都只衡量语义核验的增量耗时。[逐简历耗时和批次数](per_cv.csv)
+1. **Claims verified.** Replay pooled and deduplicated pre-repair matched claims from NEW `single_verified` and `multi`, then ran semantic verification on the 1,140 deterministic survivors. The product runs optional semantic verification after repair and the final deterministic filter. Recalculation with the same keys found 1,244 distinct matched claims across both modes' final cached rankings for these 70 CVs. Of those, 1,132 entered semantic verification and 112 were outside its scope. [Claim-level experiment records](test_claims.csv) · [Product verification order](../../src/p3_agent/multi_agent.py)
+2. **Retention threshold.** The frozen protocol requires the relative retention point estimate to reach 90%. Estimates were 91.98% for Codex and 92.57% for Claude. Their respective 95% lower bounds were 83.31% and 84.28%, both below 90%. [Protocol](PROTOCOL.md) · [Full intervals](test_scores.json)
+3. **Latency denominator.** For one request processing one CV in one mode, the applicable replay mean was 3.93 seconds per nonempty verification batch, including format retries. Summing batch times across both modes and dividing by all 70 CVs gives 7.52 seconds. Both figures measure only incremental semantic-verification time. [Per-CV latency and batch counts](per_cv.csv)

@@ -14,15 +14,21 @@ from scripts.p3_verifier_test_replay import RUN, prepare
 from src.p3_agent.semantic_verifier import Judgment, RULE
 
 LEVELS = ["yes","partial","no"]
-CN = {"是":"yes","部分":"partial","否":"no"}
+# Map the original answers in the checksum-pinned Chinese annotation files.
+ANSWERS = {
+    **{level: level for level in LEVELS},
+    "\u662f": "yes",
+    "\u90e8\u5206": "partial",
+    "\u5426": "no",
+}
 METHODS = ["current","rule1","rule2","semantic"]
 
 
 def annotation_rows():
-    claude = {r["id"]:(CN[r["q1"]],CN[r["q2"]]) for r in read(OUT/"p3_verifier_labels_claude.json")}
+    claude = {r["id"]:(ANSWERS[r["q1"]],ANSWERS[r["q2"]]) for r in read(OUT/"p3_verifier_labels_claude.json")}
     book = load_workbook(OUT/"p3_verifier_labels_codex.xlsx",read_only=True)
     try:
-        codex = {r[0]:(CN[r[4]],CN[r[5]]) for r in list(book.active.values)[1:]}
+        codex = {r[0]:(ANSWERS[r[4]],ANSWERS[r[5]]) for r in list(book.active.values)[1:]}
     finally:
         book.close()
     return {"Codex":codex,"Claude":claude}
@@ -182,7 +188,7 @@ def main():
     write_csv("test_claims.csv",claims)
     coverage={m:dict(kept=sum(r[m+"_matched"] for r in per),jobs=sum(r[m+"_jobs"] for r in per),
                      cv_with_match=sum(r[m+"_matched"]>0 for r in per)) for m in METHODS}
-    report=dict(provenance="模型标注，无人工复核",passed=all(r["pass"] for r in results.values()),
+    report=dict(provenance="model-annotated, no human review",passed=all(r["pass"] for r in results.values()),
                 n_cvs=len(cvs),population=len(data),unique_sample=len(first),sample_cvs=len(set(idx)),eligible=len(judgments),
                 strata={s:dict(population=sum(x["stratum"]==s for x in data.values()),sample=n) for s,n in nh.items()},
                 weights="N_h/n_h; fixed across paired CV bootstrap replicates",agreement_order=LEVELS,

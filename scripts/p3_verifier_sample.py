@@ -38,6 +38,14 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+# Preserve the original data values used in the frozen development checksum.
+ARCHIVED_ANSWERS = {
+    "Yes": "\u662f",
+    "No": "\u5426",
+    "More context needed": "\u9700\u8981\u66f4\u591a\u4e0a\u4e0b\u6587",
+}
+
+
 def reviewed_claims(path):
     reviewed = {}
     n = 0
@@ -56,9 +64,10 @@ def reviewed_claims(path):
             raise ValueError("Reviewed row does not resolve to its original cached claim")
         key = claim_id(cid, jid, found[0])
         found_claim = {k: found[0][k] for k in FIELDS}
-        if key in reviewed and reviewed[key]["reference"] != rest[3]:
+        reference = ARCHIVED_ANSWERS.get(rest[3], rest[3])
+        if key in reviewed and reviewed[key]["reference"] != reference:
             raise ValueError("Conflicting previous reviews")
-        reviewed[key] = dict(cid=cid, jid=jid, claim=found_claim, reference=rest[3], approach=approach, ns=ns)
+        reviewed[key] = dict(cid=cid, jid=jid, claim=found_claim, reference=reference, approach=approach, ns=ns)
         n += 1
     if n != 90:
         raise ValueError("Expected all 90 published rows")
@@ -165,10 +174,10 @@ def workbook(path, manifest, test):
     from openpyxl.worksheet.datavalidation import DataValidation
     from openpyxl.utils import get_column_letter
 
-    headers = ["编号", "技能", "简历引文", "岗位引文", "Q1 简历侧", "Q2 岗位侧", "备注"]
+    headers = ["ID", "Skill", "CV quote", "Job quote", "Q1 CV side", "Q2 job side", "Notes"]
     book = Workbook()
     ws = book.active
-    ws.title = "标注"
+    ws.title = "Annotations"
     ws.append(headers)
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
@@ -184,8 +193,8 @@ def workbook(path, manifest, test):
         ws.column_dimensions[get_column_letter(i)].width = width
     ws.freeze_panes = "C2"
     for col in "EF":
-        dv = DataValidation(type="list",formula1='"是,部分,否"',allow_blank=True,showErrorMessage=True)
-        dv.errorStyle, dv.errorTitle, dv.error = "stop", "请选择", "只能填写 是、部分 或 否。"
+        dv = DataValidation(type="list",formula1='"yes,partial,no"',allow_blank=True,showErrorMessage=True)
+        dv.errorStyle, dv.errorTitle, dv.error = "stop", "Select an answer", "Enter yes, partial or no."
         ws.add_data_validation(dv)
         dv.add(f"{col}2:{col}{len(manifest)+1}")
     if path.exists():

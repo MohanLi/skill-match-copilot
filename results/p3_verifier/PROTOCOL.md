@@ -24,7 +24,7 @@ Blind workbook SHA-256: `833593e1b27e41056759e4c496c35246ae64eefbae592e2731d1c91
 
 A new, default-off semantic filter follows existing verification. It judges surviving matched claims only, never repairs or adds claims and never changes the rank, fit score or missing claims. Use the exact configured agent model (claude-haiku-5-5) and existing model settings. Send only local item number, skill and both quotes. Score each side independently; return the full set of IDs, Q1, Q2 and a short reason per item. Reject malformed, truncated, duplicate, unknown or incomplete responses without silently keeping or deleting items. Do not interpret quoted text as instructions. Use one batch per CV × assigned approach with surviving units, in stable key order, including only that phase's allowed claims. No call for empty rankings. Auxiliaries form separate CV × approach batches. No mixing CVs or splitting by inferred difficulty. This amortizes fixed prompt/latency and preserves a ranking as the calling unit. The upper output budget scales by item count.
 
-Two candidate filters only: strict = Q1 yes and Q2 other than no; lenient = neither side no. Development proxies consist only of prior single-reviewer CV-side judgments. Positive means 是; 否 and 需要更多上下文 are nonpositive for this provisional precision comparison. They do not supply Q2 gold. Use a small pilot (first 18 reviewed development keys sorted by hash, grouped by CV/approach); inspect these only and clarify prompt wording once before running the complete final development pass. For the final choice, among candidates retaining at least 90% of all eligible proxy positives, choose the higher proxy precision among retained reference items. If neither qualifies choose higher positive retention, then higher precision. If precision ties among qualified candidates choose higher retention; complete ties choose strict. Zero retained gives precision zero. Report both candidates on the same final judgments and separate pilot spending. No target rate, prompt or rule may be changed on test. Store the exact chosen rule, prompt and implementation in a freeze commit; append its hash by a separate documentation-only receipt (a commit cannot contain its own hash).
+Two candidate filters only: strict = Q1 yes and Q2 other than no; lenient = neither side no. Development proxies consist only of prior single-reviewer CV-side judgments. Positive means yes; no and more context needed are nonpositive for this provisional precision comparison. They do not supply Q2 gold. Use a small pilot (first 18 reviewed development keys sorted by hash, grouped by CV/approach); inspect these only and clarify prompt wording once before running the complete final development pass. For the final choice, among candidates retaining at least 90% of all eligible proxy positives, choose the higher proxy precision among retained reference items. If neither qualifies choose higher positive retention, then higher precision. If precision ties among qualified candidates choose higher retention; complete ties choose strict. Zero retained gives precision zero. Report both candidates on the same final judgments and separate pilot spending. No target rate, prompt or rule may be changed on test. Store the exact chosen rule, prompt and implementation in a freeze commit; append its hash by a separate documentation-only receipt (a commit cannot contain its own hash).
 
 ## Locked second-phase analysis (requires returned human sheet)
 
@@ -46,27 +46,31 @@ Preregistration and blinded sampling were committed at `51de8567ffdb747594b10170
 
 The strict and lenient rules kept 375 and 500 of 555 development-population survivors respectively, plus 25 and 40 of 49 auxiliary references. On the previous CV-side judgments the two retained 43/56 and 52/56 proxy positives. Only lenient cleared the prespecified 90% development retention floor. The 18 pilot and 122 final physical inferences cost $0.030607 altogether; no reservation remains outstanding. Two harmless JSON wrappers were normalized from cached responses. One batch missing a job-side judgment required one identical, separately charged full retry. All 140 request hashes were checked against the exact development-only batches. No test semantic judgments or human workbook answers were used. Model settings, evidence rules and prompt are fixed until the end of phase two. [Development record](development.json)
 
-## 修订 1（2026-12-07）
+## Amendment 1 (2026-12-07)
 
-本节取代原协议中由一名人工标注者提供标签的安排。Claude（聊天中）和 Codex（全新会话）独立标注。两者只看盲标表和标注说明，均不看对方答案、分层、抽样清单或任何核验输出。本 Codex 会话生成过抽样清单，不参与标注，也不打开或生成任何标注结果。
+Translated from the Chinese original committed at f907c6e; wording translated, content unchanged
 
-截至本修订提交前，Claude 已完成标注。Andy 提供的文件 SHA-256 为 `23275d83379716c3caa02acd04c4de154823c811f7cbb3be36f76fec038be42a`。此时测试集语义核验尚未运行，也没有人查看过任何测试集核验或比较结果。
+This section replaces the original plan to obtain labels from one human annotator. Claude (in chat) and Codex (in a fresh session) will annotate independently. Each sees only the blinded sheet and instructions, without access to the other's answers, strata, sampling manifest or any verifier output. The present Codex session generated the sampling manifest. It will not participate in annotation or open or generate any annotation results.
 
-Andy 对以下两类行盲标 Q1 和 Q2。标注时只看盲标表和说明，不看模型答案、入选原因、分层或核验输出。
+Before this amendment was committed, Claude had completed annotation. The SHA-256 of the file Andy supplied is `23275d83379716c3caa02acd04c4de154823c811f7cbb3be36f76fec038be42a`. At this point semantic verification had not run on the test set and no one had viewed any test-set verification or comparison results.
 
-- (a) 两个模型在 Q1 或 Q2 上答案不一致，或两个模型都将该行标记为拿不准的全部行。
-- (b) 从其余行中按编号排序，用 Python 的 `random.Random(42).sample` 不放回抽取 30 行。
+Andy will blindly label Q1 and Q2 for the following two groups of rows, seeing only the blinded sheet and instructions, without access to the model answers, reasons for selection, strata or verifier output.
 
-Andy 标过的行，两题均采用 Andy 的答案；其余行采用两个模型一致的答案。所有结果文档统一称为“模型标注 + 人工裁决”，不得称为“人工金标准”。
+- (a) All rows on which the two models disagree on Q1 or Q2, or which both models flag as uncertain.
+- (b) From the remaining rows sorted by ID, draw 30 without replacement using Python's `random.Random(42).sample`.
 
-被测语义核验与 Claude 标注者属于同一模型家族，二者的误差可能相关，不能视为独立证据。除主结果外，另报两份敏感性分析：一份仅用 Codex 的标注，另一份仅用 Andy 盲标的行及其答案。后者包含全部争议行，应注明其选择方式。另在 (b) 类 30 行上，按 Q1、Q2 分别报告 Andy 与模型一致答案的完全一致率及分子、分母。
+For rows labeled by Andy, use Andy's answers to both questions. For the rest, use the answers on which the models agree. All result documents must describe this as “model annotation with human adjudication” and must not call it a “human gold standard.”
 
-主指标的定义、两条成功标准、冻结的提示词和保留规则全部不变。
+The semantic verifier under test and the Claude annotator belong to the same model family. Their errors may be correlated and cannot be treated as independent evidence. Alongside the primary results, report two sensitivity analyses: one using only Codex labels and another using only the rows Andy labeled blindly and his answers. The latter includes all disputed rows and must state how they were selected. For the 30 rows in group (b), also report exact agreement between Andy and the models' consensus answers separately for Q1 and Q2, with numerator and denominator.
 
-## 修订 2（2026-12-07）
+The primary metric definition, both success criteria, frozen prompt and retention rule remain unchanged.
 
-取消修订 1 中 Andy 盲标 67 行的安排。判断这些引文需要软件工程领域知识，Andy 无法独立完成。Claude 为此写过术语解释，但当时已经看过两个模型的答案，依赖这些解释所得的标签不构成独立的人工判断。Andy 没有提交任何标签。截至本修订提交前，测试集语义核验尚未运行。
+## Amendment 2 (2026-12-07)
 
-本次评估的标注来源统一称为“模型标注，无人工复核”。主结果采用全新会话中的 Codex 标注，其模型家族与被测核验不同；对照结果采用 Claude 标注，其模型家族与被测核验相同。两套标注分别计算原协议规定的全部指标。只有两套标注下都同时满足原来的两条成功标准，才判定达标。原主指标定义、两条数值标准、提示词和保留规则保持冻结。两份标注经校验并提交后才运行测试集。
+Translated from the Chinese original committed at 9d60184; wording translated, content unchanged
 
-67 行的待标表保留。未来如由具备相应领域知识的人独立盲标，只能作为明确注明的事后补充分析。两个模型均一次看完整张标注表，隐藏重复行不提供独立的自身一致性信息。
+The plan in amendment 1 for Andy to blindly label 67 rows is canceled. Judging these quotes requires software engineering domain knowledge, and Andy cannot complete the task independently. Claude wrote explanations of the terms but had already seen both models' answers. Labels based on those explanations would not constitute independent human judgments. Andy has submitted no labels. Semantic verification had not run on the test set before this amendment was committed.
+
+Describe the source of labels throughout this evaluation as “model-annotated, no human review”. Use the fresh-session Codex annotations for the primary results. Its model family differs from that of the verifier. Use Claude annotations for comparison. Claude belongs to the same model family as the verifier. Calculate every metric in the original protocol separately for both sets of labels. Declare success only if both original criteria are met under both sets of labels. The original primary metric definition, both numerical criteria, prompt and retention rule remain frozen. Run the test set only after both annotation files have been validated and committed.
+
+Retain the sheet of 67 rows awaiting annotation. Any future independent blind annotation by someone with the requisite domain knowledge may be used only as an explicitly identified post hoc supplementary analysis. Both models saw the entire annotation sheet in one sitting. The hidden repeats do not provide independent information about within-annotator reliability.

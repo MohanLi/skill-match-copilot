@@ -43,7 +43,8 @@ def choose(results):
             keep = j.kept(rule)
             counts["population_kept" if r["population"] else "auxiliary_kept"] += keep
             if r["reference"]:
-                pos = r["reference"] == "是"
+                # The frozen development data stores the original Chinese answer for yes.
+                pos = r["reference"] == "\u662f"
                 counts["proxy_n"] += 1
                 counts["proxy_positive"] += pos
                 counts["proxy_kept"] += keep
