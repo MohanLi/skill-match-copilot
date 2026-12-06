@@ -44,7 +44,7 @@ def write_json(obj: Any, rel_path: str) -> Path:
 
 
 def read_json(rel_path: str) -> Any:
-    return json.loads((ROOT / rel_path).read_text())
+    return json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
 
 
 def append_jsonl(obj: Any, rel_path: str) -> None:

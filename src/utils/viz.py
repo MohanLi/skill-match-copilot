@@ -87,7 +87,7 @@ def _write_captions_md(caps: dict[str, Any]) -> None:
 def record_caption(name: str, caption: str, source: str = "") -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     f = _captions_file()
-    caps = json.loads(f.read_text()) if f.exists() else {}
+    caps = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     order = caps.get(name, {}).get("order") or (max([c.get("order", 0) for c in caps.values()] + [0]) + 1)
     caps[name] = {"caption": caption, "source": source or os.environ.get("SMC_SOURCE", ""), "order": order, "updated": time.strftime("%Y-%m-%d")}
     f.write_text(json.dumps(caps, indent=2, ensure_ascii=False))

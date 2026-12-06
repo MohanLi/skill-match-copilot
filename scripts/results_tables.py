@@ -64,7 +64,7 @@ def nil() -> str:
         if "sweep" in f.name or "disagree" in f.name:
             continue
         d = pd.read_csv(f)
-        meta = json.loads(f.with_suffix(".csv.meta.json").read_text()) if f.with_suffix(".csv.meta.json").exists() else {}
+        meta = json.loads(f.with_suffix(".csv.meta.json").read_text(encoding="utf-8")) if f.with_suffix(".csv.meta.json").exists() else {}
         out = d[["approach", "subset", "threshold", "encoder", "joint_accuracy", "nil_precision", "nil_recall", "nil_f1", "acc_on_mapped_phrases", "llm_cost_usd"]]
         parts.append(f"### 'Not in ESCO' — `{f.relative_to(ROOT)}` (threshold tuned on {meta.get('tuned_on', '?')})\n\n" + md(out))
     return "\n\n".join(parts)
@@ -77,7 +77,7 @@ def p3() -> str:
         parts.append(f"### Problem 3 — `{f.relative_to(ROOT)}`\n\n" + md(d))
     k = ROOT / "data/labels/kappa.json"
     if k.exists():
-        kk = json.loads(k.read_text())
+        kk = json.loads(k.read_text(encoding="utf-8"))
         parts.append("### Gold labels — rater agreement (`data/labels/kappa.json`)\n\n" + md(pd.DataFrame([{kx: kk[kx] for kx in kk if not isinstance(kk[kx], (list, dict))}])))
     return "\n\n".join(parts) if parts else "(no Problem 3 results yet)"
 

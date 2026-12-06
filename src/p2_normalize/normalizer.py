@@ -48,7 +48,7 @@ class Normalizer:
         """Threshold from nil_eval.py — only if it was tuned for *this* encoder; otherwise a conservative default."""
         meta = ROOT / "results" / "p2" / "nil_threshold_sweep.csv.meta.json"
         if meta.exists():
-            d = json.loads(meta.read_text())
+            d = json.loads(meta.read_text(encoding="utf-8"))
             if Path(str(d.get("encoder", ""))).name == Path(self.encoder_path).name:
                 return float(d.get("best_threshold", 0.5))
             print(f"[normalizer] WARNING: NIL threshold in {meta.name} was tuned for {Path(str(d.get('encoder', ''))).name}, "

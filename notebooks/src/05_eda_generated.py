@@ -102,7 +102,7 @@ tr_dirs = sorted((ROOT / "results/p3/traces").glob("*")) if (ROOT / "results/p3/
 rows = []
 for d in tr_dirs:
     for f in d.glob("*.json"):
-        t = json.loads(f.read_text())
+        t = json.loads(f.read_text(encoding="utf-8"))
         for e in t.get("ranking", []):
             rows.append({"approach": d.name, "cv_id": f.stem, "job_id": e["job_id"], "fit_score": e.get("fit_score"), "n_matched": len(e.get("matched_skills", [])), "n_missing": len(e.get("missing_skills", [])), "n_dropped": len(e.get("dropped", []) or []), "summary_words": len((e.get("summary") or "").split())})
 if rows:
@@ -122,7 +122,7 @@ if rows:
     reasons = collections.Counter()
     for d in tr_dirs:
         for f in d.glob("*.json"):
-            t = json.loads(f.read_text())
+            t = json.loads(f.read_text(encoding="utf-8"))
             for k, v in (t.get("faithfulness", {}).get("reasons") or {}).items():
                 reasons[(d.name, k)] += v
     if reasons:
@@ -133,7 +133,7 @@ if rows:
         fig.show()
 kap = ROOT / "data/labels/kappa.json"
 if kap.exists():
-    k = json.loads(kap.read_text()); summary["gold_labels"] = {kk: k[kk] for kk in ("n_pairs", "agreement_rate", "cohen_kappa_linear", "cohen_kappa_quadratic", "adjudicated", "final_label_dist") if kk in k}
+    k = json.loads(kap.read_text(encoding="utf-8")); summary["gold_labels"] = {kk: k[kk] for kk in ("n_pairs", "agreement_rate", "cohen_kappa_linear", "cohen_kappa_quadratic", "adjudicated", "final_label_dist") if kk in k}
     cm = np.array(k["confusion_a_rows_b_cols"])
     fig = go.Figure(go.Heatmap(z=cm, x=["B: 0", "B: 1", "B: 2"], y=["A: 0", "A: 1", "A: 2"], text=cm, texttemplate="%{text}", colorscale=[[i/(len(viz.SEQ_BLUE)-1), c] for i, c in enumerate(viz.SEQ_BLUE)], showscale=False))
     fig.update_layout(title=f"Rater agreement on fit labels: {k.get('rater_a')} (A) vs {k.get('rater_b')} (B) — linear κ = {k['cohen_kappa_linear']:.2f}", height=420)

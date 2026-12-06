@@ -87,7 +87,7 @@ if issues:
         st.caption("The trained checkpoints and job indexes are kept outside Git. The README has the setup steps.")
 
 example_path = ROOT / "data" / "demo" / "synthetic_resume.md"
-example_resume = example_path.read_text() if example_path.exists() else ""
+example_resume = example_path.read_text(encoding="utf-8") if example_path.exists() else ""
 st.session_state.setdefault("resume_text", example_resume)
 has_result = bool(st.session_state.get("search_result"))
 

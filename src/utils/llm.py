@@ -241,7 +241,7 @@ class LLMClient:
         if self._available is None:
             cache_f = self.cache_dir / "models.json"
             if cache_f.exists() and time.time() - cache_f.stat().st_mtime < 86400:
-                self._available = json.loads(cache_f.read_text())
+                self._available = json.loads(cache_f.read_text(encoding="utf-8"))
             else:
                 ids: list[str] = []
                 page = self.client.models.list(limit=100)
@@ -317,7 +317,7 @@ class LLMClient:
         key = self._key(payload)
         cache_f = self.cache_dir / f"{key}.json"
         if self.use_cache and cache_f.exists():
-            d = json.loads(cache_f.read_text())
+            d = json.loads(cache_f.read_text(encoding="utf-8"))
             d["cached"] = True
             return LLMResult(**d)
         if self.dry_run:

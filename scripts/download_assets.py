@@ -239,7 +239,7 @@ def download_live_jobs() -> None:
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
     marker = LIVE_DIR / "snapshot_date.txt"
     if marker.exists() and any(LIVE_DIR.glob("live_jobs_*_ai_data.parquet")):
-        log(f"live jobs already present (snapshot {marker.read_text().strip()})")
+        log(f"live jobs already present (snapshot {marker.read_text(encoding='utf-8').strip()})")
         return
 
     api = HfApi()
