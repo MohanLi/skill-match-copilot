@@ -11,10 +11,12 @@ import time
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import StreamWriter
 
 from ..utils.config import models_cfg
 from ..utils.llm import LLMClient, extract_json, load_prompt
 from .common import AgentRun, flag_claims, normalise_ranking, resume_profile
+from .progress import ProgressCallback, ProgressEvent, notify, run_graph
 from .tools import ToolBox
 
 
@@ -43,7 +45,8 @@ class MultiAgent:
         self.graph = self._build()
 
     # ------------------------------------------------------------------ nodes
-    def planner(self, s: MState) -> dict[str, Any]:
+    def planner(self, s: MState, writer: StreamWriter = None) -> dict[str, Any]:
+        notify(writer, ProgressEvent("planning"))
         t0 = time.perf_counter()
         try:
             obj, res = self.client.complete_json(self.p_plan, model=self.model, max_tokens=800, resume=s["resume"], preferences=s["preferences"] or "none")
@@ -56,9 +59,11 @@ class MultiAgent:
         self._run.trace.append({"node": "planner", "plan": plan, "ms": round((time.perf_counter() - t0) * 1000, 1)})
         return {"plan": plan}
 
-    def retriever(self, s: MState) -> dict[str, Any]:
+    def retriever(self, s: MState, writer: StreamWriter = None) -> dict[str, Any]:
         t0 = time.perf_counter()
+        notify(writer, ProgressEvent("extracting"))
         prof = resume_profile(self.tb, s["resume"])
+        notify(writer, ProgressEvent("retrieving"))
         self._run.tool_calls += 2
         queries = [q for q in (s["plan"].get("search_queries") or []) if isinstance(q, str)][:5] + [t for t in (s["plan"].get("target_titles") or []) if isinstance(t, str)][:3]
         if not queries:
@@ -86,7 +91,8 @@ class MultiAgent:
         self._run.trace.append({"node": "retriever", "queries": queries, "n_candidates": len(out), "profile": {k: v[:20] for k, v in prof.items()}, "ms": round((time.perf_counter() - t0) * 1000, 1)})
         return {"profile": prof, "candidates": out}
 
-    def matcher(self, s: MState) -> dict[str, Any]:
+    def matcher(self, s: MState, writer: StreamWriter = None) -> dict[str, Any]:
+        notify(writer, ProgressEvent("ranking"))
         t0 = time.perf_counter()
         cands = s["candidates"][: max(self.matcher_max, len(self.tb.pool_ids or []))]
         blocks = []
@@ -107,7 +113,7 @@ class MultiAgent:
         self._run.trace.append({"node": "matcher", "n_in": len(cands), "n_ranked": len(ranking), "ms": round((time.perf_counter() - t0) * 1000, 1)})
         return {"ranking": ranking}
 
-    def verifier(self, s: MState) -> dict[str, Any]:
+    def verifier(self, s: MState, writer: StreamWriter = None) -> dict[str, Any]:
         t0 = time.perf_counter()
         if not self.use_verifier:  # ablation: the Matcher's claims go out unchecked
             self._run.trace.append({"node": "verifier", "skipped": True})
@@ -115,6 +121,9 @@ class MultiAgent:
         jobs = {c["job_id"]: c for c in s["candidates"]}
         resume_esco = list((s.get("profile") or {}).get("esco_skills") or [])
         verified, n_flagged, n_repaired, n_dropped = [], 0, 0, 0
+        total = len(s["ranking"])
+        if total:
+            notify(writer, ProgressEvent("verifying", total=total))
         for e in s["ranking"]:
             job = jobs.get(e["job_id"], {})
             job_esco = list(job.get("esco_skills") or [])
@@ -142,6 +151,7 @@ class MultiAgent:
             e["missing_skills"] = [{k: c[k] for k in ("skill", "job_quote") if k in c} for c in keep_x]
             e["dropped"] = (e.get("dropped") or []) + [{"skill": c.get("skill"), "reason": ", ".join(c.get("reasons") or ["unsupported"])} for c in dropped_now]
             verified.append(e)
+            notify(writer, ProgressEvent("verified", len(verified), total))
         self._run.trace.append({"node": "verifier", "flagged": n_flagged, "repaired": n_repaired, "dropped": n_dropped, "ms": round((time.perf_counter() - t0) * 1000, 1)})
         self._run.extra.update({"verifier_flagged": n_flagged, "verifier_repaired": n_repaired, "verifier_dropped": n_dropped})
         return {"verified": verified}
@@ -159,14 +169,16 @@ class MultiAgent:
         g.add_edge("verifier", END)
         return g.compile()
 
-    def run(self, resume: str, preferences: str = "") -> AgentRun:
+    def run(self, resume: str, preferences: str = "", *, progress: ProgressCallback | None = None) -> AgentRun:
         self._run = AgentRun(approach="multi_agent" if self.use_verifier else "multi_agent_no_verifier", ranking=[])
         t0 = time.perf_counter()
         try:
-            final = self.graph.invoke({"resume": resume, "preferences": preferences, "plan": {}, "profile": {}, "candidates": [], "ranking": [], "verified": []})
+            final = run_graph(self.graph, {"resume": resume, "preferences": preferences, "plan": {}, "profile": {}, "candidates": [], "ranking": [], "verified": []}, progress)
             self._run.ranking = final["verified"]
             self._run.extra["plan"] = final["plan"]
         except Exception as e:  # noqa: BLE001
             self._run.error = f"{type(e).__name__}: {str(e)[:300]}"
         self._run.extra["wall_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+        if not self._run.error:
+            notify(progress, ProgressEvent("complete"))
         return self._run

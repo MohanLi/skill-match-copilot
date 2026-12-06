@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any
 
 from .common import AgentRun, job_vectors, merge_repeats
+from .progress import ProgressCallback, ProgressEvent, child_progress, notify
 from .requirements import Requirements, check_job, order_by_requirements, select_pool
 
 
@@ -22,14 +23,15 @@ def _baseline_entries(tb, resume: str, job_ids: list[str]) -> list[dict[str, Any
 
 
 def match_jobs(approach, tb, resume: str, req: Requirements, top_n: int, facts: list[dict[str, Any]] | None = None,
-               baseline: bool = False) -> tuple[AgentRun, dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]], dict[str, Any] | None]:
+               baseline: bool = False, *, progress: ProgressCallback | None = None) -> tuple[AgentRun, dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]], dict[str, Any] | None]:
     """→ (run, jobs by id, requirement checks by id, pool). `facts` = the index's job facts if the caller has them cached."""
     pool = None
     if req.filters:
         pool = select_pool(facts if facts is not None else tb.index.all_metadata(), req, need=top_n)
         if pool["restricted"]:
             tb.restrict_to(pool["ids"])
-    run = approach.run(resume, req.to_prompt(pool) if req.filters else req.notes)
+    options = {"progress": child_progress(progress)} if progress is not None and not baseline else {}
+    run = approach.run(resume, req.to_prompt(pool) if req.filters else req.notes, **options)
     if baseline and pool and pool["must_include"]:   # the few full matches must not lose their place to closer-sounding partial ones
         have = {e["job_id"] for e in run.ranking}
         missing = [job_id for job_id in pool["must_include"] if job_id not in have]
@@ -42,4 +44,6 @@ def match_jobs(approach, tb, resume: str, req: Requirements, top_n: int, facts: 
         checks = {job_id: check_job(job, req) for job_id, job in jobs.items()}
         run.ranking = order_by_requirements(run.ranking, checks)
     run.ranking = merge_repeats(run.ranking, jobs, job_vectors(tb.index, [e["job_id"] for e in run.ranking]))[:top_n]
+    if not baseline and not run.error:
+        notify(progress, ProgressEvent("complete"))
     return run, jobs, checks, pool

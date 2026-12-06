@@ -9,10 +9,12 @@ import time
 from typing import Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import StreamWriter
 
 from ..utils.config import models_cfg
 from ..utils.llm import LLMClient, extract_json, load_prompt
 from .common import AgentRun, normalise_ranking
+from .progress import ProgressCallback, ProgressEvent, notify, run_graph
 from .tools import ToolBox
 
 
@@ -43,7 +45,8 @@ class SingleAgent:
     def _build(self):
         run: AgentRun = None  # type: ignore[assignment]
 
-        def agent_node(state: AgentState) -> AgentState:
+        def agent_node(state: AgentState, writer: StreamWriter) -> AgentState:
+            writer(ProgressEvent("assessing"))
             res = self.client.chat(state["messages"], system=self._system(), model=self.model, prompt_version=self.prompt.tag, tools=self.tb.anthropic_tools(), max_tokens=self.max_output_tokens)
             self._run.add_usage(res)
             self._run.trace.append({"step": state["steps"] + 1, "type": "llm", "stop_reason": res.stop_reason, "text": res.text[:1500], "tool_uses": [{"name": b["name"], "input": b["input"]} for b in res.content if b.get("type") == "tool_use"], "cached": res.cached, "cost_usd": res.cost_usd})
@@ -51,12 +54,16 @@ class SingleAgent:
             done = res.stop_reason != "tool_use" or state["steps"] + 1 >= self.max_steps
             return {"messages": msgs, "steps": state["steps"] + 1, "done": done, "final_text": res.text if done else state.get("final_text", "")}
 
-        def tools_node(state: AgentState) -> AgentState:
+        def tools_node(state: AgentState, writer: StreamWriter) -> AgentState:
             last = state["messages"][-1]["content"]
             results = []
             for b in last:
                 if b.get("type") != "tool_use":
                     continue
+                stage = {"extract_skills": "extracting", "normalize_skills": "normalizing", "search_jobs": "retrieving",
+                         "get_job": "retrieving", "compare_skills": "comparing"}.get(b["name"])
+                if stage:
+                    writer(ProgressEvent(stage))
                 out = self.tb.dispatch(b["name"], b.get("input") or {})
                 self._run.tool_calls += 1
                 self._run.trace.append({"step": state["steps"], "type": "tool", "name": b["name"], "input": b.get("input"), "output_preview": out[:600]})
@@ -71,12 +78,12 @@ class SingleAgent:
         g.add_edge("tools", "agent")
         return g.compile()
 
-    def run(self, resume: str, preferences: str = "") -> AgentRun:
+    def run(self, resume: str, preferences: str = "", *, progress: ProgressCallback | None = None) -> AgentRun:
         self._run = AgentRun(approach="single_agent", ranking=[])
         t0 = time.perf_counter()
         user = self.prompt.render(resume=resume, preferences=preferences or "none", top_n=self.top_n)
         try:
-            final = self.graph.invoke({"messages": [{"role": "user", "content": user}], "steps": 0, "done": False, "final_text": ""}, config={"recursion_limit": 4 * self.max_steps + 4})
+            final = run_graph(self.graph, {"messages": [{"role": "user", "content": user}], "steps": 0, "done": False, "final_text": ""}, progress, config={"recursion_limit": 4 * self.max_steps + 4})
             text = final.get("final_text") or ""
             self._run.extra["truncated_output"] = any(t.get("stop_reason") == "max_tokens" for t in self._run.trace if t.get("type") == "llm")
             ranking = []
@@ -98,4 +105,6 @@ class SingleAgent:
             self._run.error = f"{type(e).__name__}: {str(e)[:300]}"
         self._run.extra["wall_ms"] = round((time.perf_counter() - t0) * 1000, 1)
         self._run.extra["steps"] = sum(1 for t in self._run.trace if t.get("type") == "llm")
+        if not self._run.error:
+            notify(progress, ProgressEvent("complete"))
         return self._run
