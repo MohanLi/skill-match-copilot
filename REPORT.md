@@ -389,6 +389,11 @@ the paired difference was −0.00221 (95% bootstrap CI [−0.01679, +0.01227]). 
 difference. NEW met both conditions for default consideration. The lower bound exceeded −0.02, and the verifier
 retained 2,663 claims with zero unsupported under the automatic check, at 97.0% coverage. [Full results](results/p3_ext/RESULT.md) · [Frozen protocol](results/p3_ext/PROTOCOL.md)
 
+**Do the quotes support the matched claims we show?** An optional semantic verifier met both prespecified criteria on 70 held-out CVs using model annotations without human review (模型标注，无人工复核).
+With Codex annotations, estimated precision rose from 81.50% to 87.26% (paired gain 5.77 percentage points, 95% CI 2.16–9.76), retaining 91.98% of previously supported claims.
+With Claude annotations, from the same model family as the verifier, the gain was 6.56 points (95% CI 2.93–10.73), with 92.57% retention.
+The filter showed 1,014 of 1,140 matched claims; jobs with a matched explanation fell from 425 to 393 of 700. Rankings stayed fixed and the filter remains off by default. [Results](results/p3_verifier/RESULT.md) · [Protocol](results/p3_verifier/PROTOCOL.md)
+
 ---
 
 ## 6. Model ops
