@@ -193,20 +193,28 @@ def test_final_ranking_discards_invalid_job_ids(monkeypatch, requirements, fixed
     assert {"node": "validate_job_ids", "discarded": len(proposed) - len(expected)} in run.trace
 
 
-@pytest.mark.parametrize(("scenario", "expected"), [
-    ("one-of-three-requested", ["j1"]),
-    ("location-unknown", []),
-    ("facts-changed-at-same-index-size", []),
+@pytest.mark.parametrize(("scenario", "roles", "expected"), [
+    ("one-of-three-requested", ["engineer"], ["j1"]),
+    ("no-location-data", ["engineer"], ["j1", "j3"]),
+    ("no-location-data", [], ["j1", "j3", "j4"]),
+    ("only-source-has-remote-flag", ["engineer"], []),
+    ("location-data-backfilled", ["engineer"], ["j1"]),
+    ("facts-changed-at-same-index-size", ["engineer"], []),
 ])
-def test_similar_jobs_requires_confirmed_matches(monkeypatch, scenario, expected):
+def test_similar_jobs_requires_confirmed_matches(monkeypatch, scenario, roles, expected):
     from src.ui import service
 
     index = FactsIndex()
     monkeypatch.setattr(service, "_FACTS", {})
     index.jobs["j4"]["locations"] = "Chicago"  # in the right location, but a different role
-    if scenario == "location-unknown":
+    if scenario in ("no-location-data", "only-source-has-remote-flag", "location-data-backfilled"):
         for job in index.jobs.values():
             del job["locations"], job["remote"]
+    if scenario == "only-source-has-remote-flag":
+        index.jobs["j2"]["remote"] = False  # counts as location data even though the source itself is excluded
+    if scenario == "location-data-backfilled":
+        service.job_facts(index)
+        index.jobs["j1"]["locations"] = "Chicago"
     if scenario == "facts-changed-at-same-index-size":
         service.job_facts(index)
         index.jobs["j1"]["locations"] = "Boston"
@@ -217,5 +225,5 @@ def test_similar_jobs_requires_confirmed_matches(monkeypatch, scenario, expected
 
     monkeypatch.setattr(index.col, "query", query, raising=False)
     monkeypatch.setattr("src.index.store.JobIndex", lambda name: index)
-    hits = service.similar_jobs("live_jobs", "j2", {"roles": ["engineer"], "locations": ["Chicago"]}, k=3)
+    hits = service.similar_jobs("live_jobs", "j2", {"roles": roles, "locations": ["Chicago"]}, k=3)
     assert [h["job_id"] for h in hits] == expected

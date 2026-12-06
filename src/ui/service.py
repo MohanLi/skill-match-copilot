@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import time
+from dataclasses import replace
 from pathlib import Path
 
 from src.utils.config import ROOT, load_env, models_cfg
@@ -82,7 +83,7 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
     """Postings closest to one posting (same embedding space as the search, no LLM), inside the same requirements."""
     from src.index.store import JobIndex
     from src.p3_agent.common import REPEAT_COSINE, same_job
-    from src.p3_agent.requirements import Requirements, check_job
+    from src.p3_agent.requirements import Requirements, check_job, has_location_facts
 
     index = JobIndex(index_name)
     res = index.col.get(ids=[job_id], include=["embeddings"])
@@ -90,13 +91,21 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
         return []
     req = Requirements.from_any(requirements)
     skip = set(exclude) | {job_id}
+    facts = None
+    if req.has_location:
+        # Location facts can be backfilled without changing the index size.
+        facts = index.all_metadata()
+        if not any(has_location_facts(job) for job in facts):
+            req = replace(req, locations=[], remote_ok=False, remote_within=[])
 
     def meets_requirements(job):
         return all(check["ok"] is True for check in check_job(job, req))
 
     allowed = None
     if req.filters:
-        allowed = [job["job_id"] for job in job_facts(index) if job["job_id"] not in skip and meets_requirements(job)]
+        if facts is None:
+            facts = job_facts(index)
+        allowed = [job["job_id"] for job in facts if job["job_id"] not in skip and meets_requirements(job)]
         if not allowed:
             return []
     kwargs = {"query_embeddings": [list(map(float, res["embeddings"][0]))], "include": ["metadatas", "distances"]}
