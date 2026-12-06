@@ -35,8 +35,11 @@ conditional on the public evaluation sentences. Source and uncovered-word
 breakdowns are descriptive.
 
 Before decoding, require byte-identical replay of all ten committed e10 test
-prediction files and matching reference SHA-256 values. Decode the frozen
-system once and independently verify the saved predictions with seqeval.
+prediction files and matching reference SHA-256 values.
+After freezing the decoder, run the final Viterbi test comparison once and
+independently verify the saved predictions with seqeval. The earlier four- versus
+ten-epoch comparison had already used the same public test split (see the
+[committed scores](../train_study/final_scores_5seeds.json) at `86a75ac`).
 Keep all ten results regardless of outcome.
 
 ## Post hoc dev diagnostic — not used for selection
