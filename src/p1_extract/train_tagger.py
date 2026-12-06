@@ -174,7 +174,7 @@ def main() -> None:
             "dev_history": [{k: round(float(v), 4) for k, v in h.items()} for h in history], "best_epoch": int(dev_metrics["epoch"]),
             "git_commit": git_commit(), "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
-        (out_dir / "train_summary.json").write_text(json.dumps(summary, indent=2))
+        (out_dir / "train_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps(summary["dev_best"]), f"train_time={train_time/60:.1f} min")
 
         # predictions with chunked inference (every token gets a label)
@@ -187,7 +187,7 @@ def main() -> None:
             lat = (time.time() - t1) / max(1, len(rows)) * 1000
             pred_path = ROOT / "results" / "p1" / "preds" / f"{args.tag}_{column}_seed{args.seed}_{split_name}.jsonl"
             pred_path.parent.mkdir(parents=True, exist_ok=True)
-            with open(pred_path, "w") as f:
+            with open(pred_path, "w", encoding="utf-8") as f:
                 for r, p in zip(rows, preds):
                     f.write(json.dumps({"sid": r["sid"], "source": r["source"], "tokens": r["tokens"], "gold": r["labels"], "pred": p}) + "\n")
             write_json({"approach": args.tag, "column": column, "seed": args.seed, "split": split_name, "n": len(rows),

@@ -139,7 +139,7 @@ if idx_file.exists():
     nil = collections.Counter(s.lower() for v, e in zip(li["raw_skills"].fillna(""), li["n_not_in_esco"]) for s in v.split("|") if s)
     emerging = ROOT / "results" / "monitoring" / "emerging_skills.csv"
     if emerging.exists():
-        em = pd.read_csv(emerging).head(20)
+        em = pd.read_csv(emerging, encoding="utf-8").head(20)
         print("emerging-skills queue (not in ESCO):"); display(em)
     print(f"mean ESCO skills per posting: {li['n_esco'].mean():.1f}; mean phrases not in ESCO: {li['n_not_in_esco'].mean():.1f}")
 else:

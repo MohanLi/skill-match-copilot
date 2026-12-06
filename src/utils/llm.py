@@ -248,7 +248,7 @@ class LLMClient:
                 for m in page.data:
                     ids.append(m.id)
                 self._available = ids
-                cache_f.write_text(json.dumps(ids, indent=2))
+                cache_f.write_text(json.dumps(ids, indent=2), encoding="utf-8")
         return self._available
 
     def resolve_model(self, role_or_id: str) -> str:
@@ -361,7 +361,7 @@ class LLMClient:
             self.log_path,
         )
         if self.use_cache:
-            cache_f.write_text(json.dumps(res.to_dict(), ensure_ascii=False))
+            cache_f.write_text(json.dumps(res.to_dict(), ensure_ascii=False), encoding="utf-8")
         return res
 
     def complete(self, prompt: Prompt, model: str = "bulk", max_tokens: int | None = None, temperature: float | None = None, **kw: Any) -> LLMResult:

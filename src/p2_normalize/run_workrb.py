@@ -79,7 +79,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.plot_only:
-        df = pd.read_csv(ROOT / f"results/p2/workrb_{args.split}.csv")
+        df = pd.read_csv(ROOT / f"results/p2/workrb_{args.split}.csv", encoding="utf-8")
         plot_results(df, args.split, {"esco_source": str(df["esco_source"].iloc[0])})
         return
 
@@ -91,7 +91,7 @@ def main() -> None:
     print("tasks:", sizes, "| ESCO:", esco_info["esco_source"])
     rows = []
     out_csv = f"results/p2/workrb_{args.split}.csv"
-    prev = pd.read_csv(ROOT / out_csv) if (ROOT / out_csv).exists() and not args.force else pd.DataFrame()
+    prev = pd.read_csv(ROOT / out_csv, encoding="utf-8") if (ROOT / out_csv).exists() and not args.force else pd.DataFrame()
     for key in args.models:
         for k in (args.k if key in ("rtl", "rtl_context") else [None]):
             model = build_model(key, k or 30)

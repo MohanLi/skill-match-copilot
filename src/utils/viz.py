@@ -81,7 +81,7 @@ def _write_captions_md(caps: dict[str, Any]) -> None:
              "| # | File | Caption | Source |", "|--:|------|---------|--------|"]
     for i, (name, c) in enumerate(sorted(caps.items(), key=lambda kv: kv[1].get("order", 0)), start=1):
         lines.append(f"| {i} | `{name}.png` | {c['caption']} | {c.get('source','')} |")
-    (FIG_DIR / "CAPTIONS.md").write_text("\n".join(lines) + "\n")
+    (FIG_DIR / "CAPTIONS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def record_caption(name: str, caption: str, source: str = "") -> None:
@@ -90,7 +90,7 @@ def record_caption(name: str, caption: str, source: str = "") -> None:
     caps = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
     order = caps.get(name, {}).get("order") or (max([c.get("order", 0) for c in caps.values()] + [0]) + 1)
     caps[name] = {"caption": caption, "source": source or os.environ.get("SMC_SOURCE", ""), "order": order, "updated": time.strftime("%Y-%m-%d")}
-    f.write_text(json.dumps(caps, indent=2, ensure_ascii=False))
+    f.write_text(json.dumps(caps, indent=2, ensure_ascii=False), encoding="utf-8")
     _write_captions_md(caps)
 
 
@@ -137,7 +137,7 @@ def save_fig(fig, name: str, caption: str, width: int = 960, height: int = 540, 
             print(f"[viz] no PNG written for {name}")
     else:
         fig.savefig(str(png), dpi=int(110 * scale), bbox_inches="tight")
-        html.write_text(f"<!doctype html><html><head><meta charset='utf-8'><title>{name}</title></head><body style='margin:0;background:{INK['surface']}'><img src='{name}.png' style='max-width:100%'></body></html>")
+        html.write_text(f"<!doctype html><html><head><meta charset='utf-8'><title>{name}</title></head><body style='margin:0;background:{INK['surface']}'><img src='{name}.png' style='max-width:100%'></body></html>", encoding="utf-8")
     record_caption(name, caption, source)
     return {"png": str(png), "html": str(html)}
 

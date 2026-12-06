@@ -44,10 +44,10 @@ def _read_dir(local: Path) -> pd.DataFrame:
         return pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
     files = sorted(glob.glob(str(local / "**" / "*.csv"), recursive=True))
     if files:
-        return pd.concat([pd.read_csv(f, low_memory=False) for f in files], ignore_index=True)
+        return pd.concat([pd.read_csv(f, low_memory=False, encoding="utf-8") for f in files], ignore_index=True)
     files = sorted(glob.glob(str(local / "**" / "*.json*"), recursive=True))
     if files:
-        return pd.concat([pd.read_json(f, lines=f.endswith("l")) for f in files], ignore_index=True)
+        return pd.concat([pd.read_json(f, lines=f.endswith("l"), encoding="utf-8") for f in files], ignore_index=True)
     raise FileNotFoundError(f"no data files under {local}; run scripts/download_assets.py on the Mac first")
 
 

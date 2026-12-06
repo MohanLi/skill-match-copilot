@@ -36,7 +36,7 @@ def test_setup_distinguishes_base_models_and_trained_checkpoints(tmp_path, monke
     cfg = {'index': {'text_embedding_model': 'models/base/encoder'}}
     encoder = tmp_path / 'models/base/encoder'
     encoder.mkdir(parents=True)
-    (encoder / 'config.json').write_text('{}')
+    (encoder / 'config.json').write_text('{}', encoding='utf-8')
     monkeypatch.setattr('src.ui.service.load_env', lambda: None)
     monkeypatch.delenv('ANTHROPIC_API_KEY', raising=False)
     assert setup_issues('baseline', tmp_path, cfg) == []
@@ -46,7 +46,7 @@ def test_setup_distinguishes_base_models_and_trained_checkpoints(tmp_path, monke
     for kind in ['skill', 'knowledge']:
         tagger = tmp_path / f'models/p1_tagger/{kind}_seed42'
         tagger.mkdir(parents=True)
-        (tagger / 'config.json').write_text('{}')
+        (tagger / 'config.json').write_text('{}', encoding='utf-8')
     monkeypatch.setenv('ANTHROPIC_API_KEY', 'test-only-key')
     assert setup_issues('single_verified', tmp_path, cfg) == []
 

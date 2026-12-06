@@ -29,9 +29,9 @@ def load_synthetic_pairs() -> pd.DataFrame:
         if f.endswith(".parquet"):
             frames.append(pd.read_parquet(f))
         elif f.endswith(".csv"):
-            frames.append(pd.read_csv(f))
+            frames.append(pd.read_csv(f, encoding="utf-8"))
         else:
-            frames.append(pd.read_json(f, lines=f.endswith(".jsonl")))
+            frames.append(pd.read_json(f, lines=f.endswith(".jsonl"), encoding="utf-8"))
     df = pd.concat(frames, ignore_index=True)
     return df
 
@@ -110,7 +110,7 @@ def main() -> None:
         "train_time_s": round(train_time, 1), "log_history": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in h.items() if k in ("step", "epoch", "loss", "eval_loss")} for h in hist],
         "git_commit": git_commit(), "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
-    (Path(args.out) / "train_summary.json").write_text(json.dumps(summary, indent=2))
+    (Path(args.out) / "train_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     import shutil
     shutil.rmtree(Path(args.out) / "ckpt", ignore_errors=True)
     print(json.dumps({k: v for k, v in summary.items() if k != "log_history"}, indent=1))

@@ -107,7 +107,7 @@ for d in tr_dirs:
             rows.append({"approach": d.name, "cv_id": f.stem, "job_id": e["job_id"], "fit_score": e.get("fit_score"), "n_matched": len(e.get("matched_skills", [])), "n_missing": len(e.get("missing_skills", [])), "n_dropped": len(e.get("dropped", []) or []), "summary_words": len((e.get("summary") or "").split())})
 if rows:
     ex = pd.DataFrame(rows)
-    pairs = pd.read_csv(ROOT / "data/labels/final.csv")
+    pairs = pd.read_csv(ROOT / "data/labels/final.csv", encoding="utf-8")
     ex = ex.merge(pairs[["cv_id", "job_id", "relation", "label"]], on=["cv_id", "job_id"], how="left")
     print(ex.groupby("approach")[["fit_score", "n_matched", "n_missing", "n_dropped", "summary_words"]].mean().round(2))
     summary["p3_explanations"] = ex.groupby("approach")[["fit_score", "n_matched", "n_missing", "n_dropped"]].mean().round(3).to_dict()
@@ -139,7 +139,7 @@ if kap.exists():
     fig.update_layout(title=f"Rater agreement on fit labels: {k.get('rater_a')} (A) vs {k.get('rater_b')} (B) — linear κ = {k['cohen_kappa_linear']:.2f}", height=420)
     viz.save_fig(fig, "eda05_rater_agreement", "Agreement between the two LLM raters on the 300 resume–job fit labels (confusion matrix; disagreements were adjudicated).", height=420)
     fig.show()
-    lab = pd.read_csv(ROOT / "data/labels/labels_opus.csv")
+    lab = pd.read_csv(ROOT / "data/labels/labels_opus.csv", encoding="utf-8")
     lab["rationale_words"] = lab["rationale"].fillna("").str.split().str.len()
     print("rationale length (words):", lab["rationale_words"].describe().round(1).to_dict())
     print("EXAMPLE RATIONALES:"); print(lab.sample(3, random_state=3)[["label", "rationale"]].to_string())

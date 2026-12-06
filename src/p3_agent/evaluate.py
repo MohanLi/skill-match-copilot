@@ -77,13 +77,13 @@ def main() -> None:
     args = ap.parse_args()
     tag = args.tag or ("haiku" if "haiku" in args.model else args.model)
     if args.plot_only:
-        agg = pd.read_csv(ROOT / f"results/p3/metrics_{tag}.csv")
+        agg = pd.read_csv(ROOT / f"results/p3/metrics_{tag}.csv", encoding="utf-8")
         agg["approach_label"] = agg["approach"].map(LABELS).fillna(agg["approach_label"])
-        agg.to_csv(ROOT / f"results/p3/metrics_{tag}.csv", index=False)
+        agg.to_csv(ROOT / f"results/p3/metrics_{tag}.csv", index=False, encoding="utf-8")
         plot_metrics(agg, tag, int(agg["n_cvs"].max()))
         return
 
-    final = pd.read_csv(ROOT / "data" / "labels" / "final.csv")
+    final = pd.read_csv(ROOT / "data" / "labels" / "final.csv", encoding="utf-8")
     texts = pd.read_parquet(ROOT / "data" / "processed" / "p3_pairs_texts.parquet")
     cv_text = texts.drop_duplicates("cv_id").set_index("cv_id")["cv_text"].to_dict()
     pools = {cv: g.sort_values("pool_position") for cv, g in final.groupby("cv_id")}
@@ -128,13 +128,13 @@ def main() -> None:
             per_cv.append(rec)
             d = traces_dir / f"{key}_{tag}"
             d.mkdir(parents=True, exist_ok=True)
-            (d / f"{cv}.json").write_text(json.dumps({**run.to_dict(), "pool": [{"job_id": j, "label": labels[j], "title": jobs.get(j, {}).get("title")} for j in pool_ids], "metrics": {k: v for k, v in rec.items() if k not in ("ranked_order",)}, "faithfulness": faith}, indent=1, ensure_ascii=False, default=str))
+            (d / f"{cv}.json").write_text(json.dumps({**run.to_dict(), "pool": [{"job_id": j, "label": labels[j], "title": jobs.get(j, {}).get("title")} for j in pool_ids], "metrics": {k: v for k, v in rec.items() if k not in ("ranked_order",)}, "faithfulness": faith}, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
             print(f"[{key}] {n}/{len(cv_ids)} {cv}: nDCG {rec['ndcg10'] if rec['ndcg10'] is None else round(rec['ndcg10'], 3)} P@3 {rec['p_at_3']:.2f} halluc {rec['hallucination_rate']} cost ${run.cost_usd:.3f} ({(time.time()-t_app)/60:.1f} min)", flush=True)
 
     df = pd.DataFrame(per_cv)
     prev_f = ROOT / f"results/p3/per_cv_{tag}.csv"
     if prev_f.exists():  # keep approaches evaluated earlier under the same tag (e.g. adding one arm later)
-        prev = pd.read_csv(prev_f)
+        prev = pd.read_csv(prev_f, encoding="utf-8")
         prev = prev[~prev["approach"].isin(set(df["approach"]))]
         if len(prev):
             df = pd.concat([prev, df], ignore_index=True)

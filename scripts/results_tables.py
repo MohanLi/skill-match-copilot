@@ -30,7 +30,7 @@ def md(df: pd.DataFrame, floatfmt: str = "{:.3f}") -> str:
 
 def p1() -> str:
     f = ROOT / "results/p1/metrics_summary_test.csv"
-    d = pd.read_csv(f)
+    d = pd.read_csv(f, encoding="utf-8")
     names = {"tagger": "Fine-tuned JobBERT tagger (champion)", "llm_haiku": "Few-shot claude-haiku-5-5 (challenger)", "dict": "Dictionary baseline"}
     d["approach"] = d["approach"].map(names).fillna(d["approach"])
     d = d.sort_values(["column", "strict_f1_mean"], ascending=[True, False])
@@ -46,7 +46,7 @@ def p2() -> str:
         f = ROOT / f"results/p2/workrb_{split}.csv"
         if not f.exists():
             continue
-        d = pd.read_csv(f)
+        d = pd.read_csv(f, encoding="utf-8")
         d["task"] = d["task"].str.replace("Skill Extraction ", "")
         piv = d.pivot_table(index="model", columns="task", values=["map", "rp@10", "mrr"])
         piv.columns = [f"{m.upper()} {t}" for m, t in piv.columns]
@@ -63,7 +63,7 @@ def nil() -> str:
     for f in sorted((ROOT / "results/p2").glob("nil*.csv")):
         if "sweep" in f.name or "disagree" in f.name:
             continue
-        d = pd.read_csv(f)
+        d = pd.read_csv(f, encoding="utf-8")
         meta = json.loads(f.with_suffix(".csv.meta.json").read_text(encoding="utf-8")) if f.with_suffix(".csv.meta.json").exists() else {}
         out = d[["approach", "subset", "threshold", "encoder", "joint_accuracy", "nil_precision", "nil_recall", "nil_f1", "acc_on_mapped_phrases", "llm_cost_usd"]]
         parts.append(f"### 'Not in ESCO' — `{f.relative_to(ROOT)}` (threshold tuned on {meta.get('tuned_on', '?')})\n\n" + md(out))
@@ -73,7 +73,7 @@ def nil() -> str:
 def p3() -> str:
     parts = []
     for f in sorted((ROOT / "results/p3").glob("metrics_*.csv")):
-        d = pd.read_csv(f)
+        d = pd.read_csv(f, encoding="utf-8")
         parts.append(f"### Problem 3 — `{f.relative_to(ROOT)}`\n\n" + md(d))
     k = ROOT / "data/labels/kappa.json"
     if k.exists():

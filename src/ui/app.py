@@ -279,7 +279,7 @@ with matches_tab:
                 # Keep the whole text so evidence after character 5,000 is visible too.
                 st.markdown(highlight(job.get("text", ""), [c.get("job_quote", "") for c in matched + missing]), unsafe_allow_html=True)
     if run["ranking"]:
-        st.download_button("Download results (CSV)", results_csv(result), "skill-match-results.csv", "text/csv")
+        st.download_button("Download results (CSV)", results_csv(result).encode("utf-8"), "skill-match-results.csv", "text/csv")
 
 with skills_tab:
     if profile is None:
@@ -323,7 +323,7 @@ with saved_tab:
             if remove_col.button("Remove", key=f"unsave-{saved_id}", width="stretch"):
                 del saved[saved_id]
                 st.rerun()
-        st.download_button("Download saved jobs (CSV)", saved_csv(saved), "saved-jobs.csv", "text/csv")
+        st.download_button("Download saved jobs (CSV)", saved_csv(saved).encode("utf-8"), "saved-jobs.csv", "text/csv")
 
 with details_tab:
     st.write({"method": result["mode"], "source": result["index"], "model": result["model"], "requirements": result.get("requirements"),

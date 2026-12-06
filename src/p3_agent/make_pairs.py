@@ -74,7 +74,7 @@ def main() -> None:
             texts.append({"pair_id": pid, "cv_id": cv["cv_id"], "job_id": jid, "cv_text": cv["text"][:6000], "job_text": full_by[jid]["text"][:6000], "job_title": full_by[jid].get("title", "")})
     pdf, tdf = pd.DataFrame(pairs), pd.DataFrame(texts)
     (ROOT / "data" / "labels").mkdir(parents=True, exist_ok=True)
-    pdf.to_csv(ROOT / "data" / "labels" / "pairs_to_label.csv", index=False)
+    pdf.to_csv(ROOT / "data" / "labels" / "pairs_to_label.csv", index=False, encoding="utf-8")
     tdf.to_parquet(ROOT / "data" / "processed" / "p3_pairs_texts.parquet", index=False)
     sheet = tdf.merge(pdf[["pair_id", "relation"]], on="pair_id")
     sheet = sheet[["pair_id", "cv_id", "job_id", "job_title", "cv_text", "job_text"]].assign(label="", notes="")

@@ -110,6 +110,6 @@ class RetrieveThenLLM(NamedBiEncoder):
     def dump_calls(self, rel_path: str) -> None:
         p = ROOT / rel_path
         p.parent.mkdir(parents=True, exist_ok=True)
-        with open(p, "w") as f:
+        with open(p, "w", encoding="utf-8") as f:
             for c in self.calls:
                 f.write(json.dumps(c, ensure_ascii=False) + "\n")
