@@ -11,6 +11,7 @@ def test_chinese_json_round_trips_with_a_gbk_system_default(tmp_path, monkeypatc
         return write_text(path, text, encoding=encoding or "gbk", **kwargs)
 
     monkeypatch.setattr(Path, "write_text", write_with_system_default)
+    # The Chinese fixture intentionally tests UTF-8 file I/O under the simulated GBK default.
     record = {"技能": ["数据分析", "中文写作"]}
     io.write_json(record, "resume.json")
 
