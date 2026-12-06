@@ -5,6 +5,7 @@ import os
 import time
 from pathlib import Path
 
+from src.p3_agent.progress import ProgressCallback, ProgressEvent, child_progress, notify
 from src.utils.config import ROOT, load_env, models_cfg
 from src.utils.pii import scrub
 
@@ -114,7 +115,7 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
 
 
 def run_search(resume: str, preferences: str, index_name: str, mode: str, top_n: int,
-               model: str = "agent", model_loader=None, requirements=None) -> dict:
+               model: str = "agent", model_loader=None, requirements=None, *, progress: ProgressCallback | None = None) -> dict:
     """`requirements` (role / location / remote, see src/p3_agent/requirements.py) restrict the job pool before the
     chosen approach ranks it; `preferences` is free text that only the agents read."""
     from src.p3_agent.baseline import EmbeddingBaseline
@@ -142,9 +143,14 @@ def run_search(resume: str, preferences: str, index_name: str, mode: str, top_n:
         agent = cls(tb, model=model, top_n=top_n, task=f"ui_{mode}")
     if tb.index.count() == 0:
         raise ValueError("The selected job index is empty. Build or restore it before searching.")
-    run, jobs, checks, pool = match_jobs(agent, tb, clean, req, top_n, facts=job_facts(tb.index) if req.filters else None, baseline=mode == "baseline")
+    observer = progress if mode != "baseline" else None
+    run, jobs, checks, pool = match_jobs(agent, tb, clean, req, top_n, facts=job_facts(tb.index) if req.filters else None,
+                                         baseline=mode == "baseline", progress=child_progress(observer))
+    notify(observer, ProgressEvent("preparing"))
     profile = resume_profile(tb, clean) if mode != "baseline" else None
     faith = faithfulness_of_ranking(run.ranking, clean, jobs, profile["esco_skills"]) if profile is not None else None
+    if not run.error:
+        notify(observer, ProgressEvent("complete"))
     return {"run": run.to_dict(), "jobs": jobs, "profile": profile, "faithfulness": faith,
             "elapsed": time.perf_counter() - started, "mode": mode, "index": index_name,
             "preferences": clean_preferences, "top_n": top_n, "model": model,

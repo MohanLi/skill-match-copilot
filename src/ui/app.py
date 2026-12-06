@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.p3_agent.requirements import Requirements  # noqa: E402
 from src.ui import service  # noqa: E402
+from src.ui.progress import search_progress  # noqa: E402
 from src.ui.helpers import (esco_table, evidence_table, facts_line, group_profile, highlight, md, pool_sentence, read_resume,  # noqa: E402
                             relaxed_sentence, requirement_badges, results_csv, safe_url, saved_csv, search_key, skills_summary,
                             sort_ranking, summary_badges)
@@ -150,8 +151,9 @@ if submitted:
         st.error("Please shorten the resume to 20,000 characters before searching.")
     else:
         try:
-            with st.spinner("Finding matching jobs…"):
-                result = service.run_search(resume, notes, index_name, mode, top_n, model, model_loader=load_models, requirements=requirements)
+            with search_progress(mode != "baseline") as progress:
+                result = service.run_search(resume, notes, index_name, mode, top_n, model, model_loader=load_models,
+                                            requirements=requirements, progress=progress)
             result["search_key"] = key
             st.session_state["search_result"] = result
             st.session_state["similar"] = {}

@@ -1,19 +1,46 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from contextlib import nullcontext
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from src.ui import service
+from src.p3_agent.progress import ProgressEvent
+from src.ui.progress import search_progress
 
 APP = Path(__file__).resolve().parents[1] / 'src/ui/app.py'
 
 
 def button(app, label):
     return next(item for item in app.button if item.label == label)
+
+
+def test_status_is_lazy_and_shows_finished_job_counts(monkeypatch):
+    spinner = Mock(return_value=nullcontext())
+    status = Mock()
+    monkeypatch.setattr(st, "spinner", spinner)
+    monkeypatch.setattr(st, "status", status)
+    with search_progress(True):
+        status.assert_not_called()
+    with search_progress(False) as progress:
+        assert progress is None
+    status.assert_not_called()
+    with search_progress(True) as progress:
+        progress(ProgressEvent("ranking"))
+        progress(ProgressEvent("verifying", 0, 2))
+        progress(ProgressEvent("verified", 1, 2))
+        progress(ProgressEvent("verified", 2, 2))
+        progress(ProgressEvent("complete"))
+    assert spinner.call_count == 3
+    status.assert_called_once_with("Ranking jobs…", state="running")
+    assert [c.kwargs["label"] for c in status.return_value.update.call_args_list] == [
+        "Verifying jobs · 0/2 verified", "Verifying jobs · 1/2 verified", "Verifying jobs · 2/2 verified", "Search complete"]
+    status.return_value.empty.assert_called_once()
 
 
 @pytest.fixture
@@ -24,7 +51,8 @@ def ui(monkeypatch):
     monkeypatch.setattr(service, 'requirement_options', lambda name: {'locations': ['Chicago', 'London'], 'location_data': True, 'jobs': 4})
     calls = []
 
-    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None):
+    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None, progress=None):
+        assert progress is None  # baseline keeps its spinner
         calls.append((resume, preferences, index, mode, top_n, model, requirements))
         return {'mode': mode, 'index': index, 'model': model, 'top_n': top_n,
                 'preferences': preferences, 'profile': None, 'faithfulness': None, 'elapsed': .1,
@@ -108,7 +136,9 @@ def test_cards_show_job_facts_requirement_checks_and_can_be_saved(monkeypatch):
     monkeypatch.setattr(service, 'similar_jobs', lambda index, job_id, requirements=None, exclude=(), k=5: [
         {'job_id': 'j9', 'title': 'Applied AI Engineer', 'company': 'Other', 'locations': 'Remote - US', 'score': 0.71}])
 
-    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None):
+    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None, progress=None):
+        progress(ProgressEvent("ranking"))
+        progress(ProgressEvent("verified", 1, 2))
         claim = {'skill': 'Python', 'resume_quote': 'Python (expert)', 'job_quote': 'Strong Python'}
         return {'mode': mode, 'index': index, 'model': model, 'top_n': top_n, 'preferences': preferences, 'elapsed': .1,
                 'profile': {'skills': ['taken'], 'knowledge': ['SQL', 'PyTorch'], 'esco_skills': ['SQL'], 'not_in_esco': ['PyTorch', 'taken'],
