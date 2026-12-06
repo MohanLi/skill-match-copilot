@@ -1,6 +1,6 @@
 # Reading the frozen annotation files
 
-The verifier evaluation is **model-annotated, no human review**. The original annotation instructions were written in Chinese. The study uses the original files, including their headers and answers, so their registered SHA-256 checksums remain verifiable.
+The verifier evaluation is **model-annotated, no human review**. The original annotation instructions were written in Chinese. The [local file manifest](LOCAL_FILES.md) lists both annotation files, their checksums and how to supply them. The study uses the original files, including their headers and answers, so their registered SHA-256 checksums remain verifiable.
 
 | Codex workbook column | Claude JSON field | Meaning |
 | --- | --- | --- |

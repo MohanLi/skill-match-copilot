@@ -1,14 +1,16 @@
 """Replay both deterministic controls with the original gap-audit functions, with no network."""
+import argparse
 import importlib.util
 import json
 from pathlib import Path
 
+from scripts.p3_local_files import add_local_files_argument
 from scripts.p3_verifier_test_replay import prepare
 from src.utils.config import ROOT
 
 
-def main():
-    data, cvs = prepare()  # no model calls
+def main(local_root):
+    data, cvs = prepare(local_root)  # no model calls
     path = ROOT / "results/p3_verifier/p3_verifier_gap.py"
     if not path.exists():
         path = ROOT.parent / "p3_verifier_gap.py"
@@ -40,4 +42,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_local_files_argument(parser)
+    main(parser.parse_args().local_files)

@@ -7,6 +7,7 @@ import time
 
 import pandas as pd
 
+from scripts.p3_local_files import CALIBRATION, add_local_files_argument, local_file
 from scripts.p3_ext_pairs import LABELS, PRIVATE
 from src.index.embedder import TextEmbedder
 from src.index.store import JobIndex
@@ -28,17 +29,22 @@ def save(path, obj):
     os.replace(f.name, path)
 
 
-def labels(pairs, cvs, jobs):
+def calibration_paths(local_root, pairs):
     old_ids = set(pd.read_csv(ROOT/"data/labels/pairs_to_label.csv").pair_id)
     sample = pairs[~pairs.pair_id.isin(old_ids)].head(10)
     if len(sample) != 10:
         raise ValueError("Expected ten new pairs")
+    return {pid: local_file(local_root, CALIBRATION / f"{pid}.json") for pid in sample.pair_id}
+
+
+def labels(pairs, cvs, jobs, paths):
+    sample = pairs[pairs.pair_id.isin(paths)]
     prompt, adj = load_prompt("label_fit_v1"), load_prompt("label_adjudicate_v1")
     for row in sample.itertuples():
         data = dict(pair_id=row.pair_id, cv_text=cvs.at[row.cv_id, "text"][:6000],
                     job_text=jobs.at[row.job_id, "text"][:6000])
-        path = LABELS/"calibration"/f"{row.pair_id}.json"
-        record = json.loads(path.read_bytes()) if path.exists() else {"pair_id": row.pair_id}
+        path = paths[row.pair_id]
+        record = json.loads(path.read_bytes())
         for role in ("label_primary", "label_second"):
             if role in record:
                 continue
@@ -124,11 +130,16 @@ def old_calibration(pairs, cvs, jobs, prepare):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("prepare", "labels", "agents"))
+    add_local_files_argument(p, required=False)
     args = p.parse_args()
+    if args.action == "labels" and args.local_files is None:
+        p.error("labels requires --local-files DIR (see results/p3_verifier/LOCAL_FILES.md)")
     pairs = pd.read_csv(LABELS/"pairs_to_label.csv")
+    if args.action == "labels":
+        paths = calibration_paths(args.local_files, pairs)
     cvs = pd.read_parquet(PRIVATE/"cvs.parquet")
     jobs = pd.read_parquet(PRIVATE/"jobs.parquet")
     if args.action == "labels":
-        labels(pairs, cvs, jobs)
+        labels(pairs, cvs, jobs, paths)
     else:
         old_calibration(pairs, cvs, jobs, args.action == "prepare")

@@ -1,6 +1,6 @@
 # Downstream calibration on the frozen pools
 
-The protocol was committed at `254741aa73a14f67f5f51adcc885c7a90a84f2e8` (04:30:00 UTC+8, 2 December 2026). The first live response was logged at 04:30:28. No comparative rankings or faithfulness outcomes were scored. The first ten new pairs have reusable final labels, and the first two original CVs have private, reusable OLD single_verified traces. [Protocol](PROTOCOL.md) · [Pair manifest](../../data/labels_ext/pairs_meta.json) · [Calibration labels](../../data/labels_ext/calibration)
+The protocol was committed at `254741aa73a14f67f5f51adcc885c7a90a84f2e8` (04:30:00 UTC+8, 2 December 2026). The first live response was logged at 04:30:28. No comparative rankings or faithfulness outcomes were scored. The first ten new pairs have reusable final labels, and the first two original CVs have private, reusable OLD single_verified traces. [Protocol](PROTOCOL.md) · [Pair manifest](../../data/labels_ext/pairs_meta.json) · [Local calibration records](../p3_verifier/LOCAL_FILES.md)
 
 ## What was measured
 
@@ -50,6 +50,6 @@ python -m scripts.p3_ext_calibrate prepare
 The two live commands below were completed under the frozen protocol. The response caches and completed calibration records allow continuation without duplicating those calls.
 
 ~~~powershell
-python -m scripts.p3_ext_calibrate labels
+python -m scripts.p3_ext_calibrate labels --local-files /path/to/private-study
 python -m scripts.p3_ext_calibrate agents
 ~~~

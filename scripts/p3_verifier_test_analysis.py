@@ -1,4 +1,5 @@
 """Score locked, already-generated test judgments. This module never dispatches model calls."""
+import argparse
 import csv
 import json
 import os
@@ -9,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from openpyxl import load_workbook
 
+from scripts.p3_local_files import CLAUDE, CODEX, add_local_files_argument, local_file
 from scripts.p3_verifier_sample import CACHE, OUT, PRIVATE, read
 from scripts.p3_verifier_test_replay import RUN, prepare
 from src.p3_agent.semantic_verifier import Judgment, RULE
@@ -24,9 +26,9 @@ ANSWERS = {
 METHODS = ["current","rule1","rule2","semantic"]
 
 
-def annotation_rows():
-    claude = {r["id"]:(ANSWERS[r["q1"]],ANSWERS[r["q2"]]) for r in read(OUT/"p3_verifier_labels_claude.json")}
-    book = load_workbook(OUT/"p3_verifier_labels_codex.xlsx",read_only=True)
+def annotation_rows(local_root):
+    claude = {r["id"]:(ANSWERS[r["q1"]],ANSWERS[r["q2"]]) for r in read(local_file(local_root, CLAUDE))}
+    book = load_workbook(local_file(local_root, CODEX),read_only=True)
     try:
         codex = {r[0]:(ANSWERS[r[4]],ANSWERS[r[5]]) for r in list(book.active.values)[1:]}
     finally:
@@ -105,9 +107,9 @@ def reconcile(batches):
         provider_seconds=sum(v[2] for v in tasks.values()))
 
 
-def main():
+def main(local_root):
+    data,cvs=prepare(local_root)
     completion=read(RUN/"complete.json")
-    data,cvs=prepare()
     controls=read(Path(os.environ["TEMP"])/"smc-verifier-gap/frozen-test-controls.json")
     assert set(controls)==set(data)
     judgments={}; batches={}
@@ -124,7 +126,7 @@ def main():
     flags={k:dict(zip(METHODS,[*ctrl,k in judgments and judgments[k].kept(RULE)],strict=True)) for k,ctrl in controls.items()}
     tasks,latency,spending=reconcile(batches)
     records=read(OUT/"sampling.json")["rows"]
-    ann=annotation_rows()
+    ann=annotation_rows(local_root)
     first=[r for r in records if not r["reliability_repeat"]]
     reps=[r for r in records if r["reliability_repeat"]]
     assert len(first)==len({r["claim_id"] for r in first})==150 and len(reps)==15
@@ -198,4 +200,6 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_local_files_argument(parser)
+    main(parser.parse_args().local_files)

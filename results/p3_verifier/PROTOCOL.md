@@ -1,8 +1,10 @@
 # Matched-claim semantic verification study
 
+For the public history, see the [local file manifest and commit crosswalk](LOCAL_FILES.md). References to committing the returned annotations below describe the original study record.
+
 ## Population, blinding and sampling (before model dispatch)
 
-Base commit `ca7d2f3`. No job-fit grades, new agent runs, ranking repair, missing-claim intervention or training. The target frame contains NEW single_verified and NEW multi preverify_ranking matched claims. Use the exact five strings (CV ID, job ID, skill, CV quote, job quote) as the observation, SHA-256 of their compact UTF-8 JSON array as the key. Assign duplicates to single_verified first, then to the first position in the stored ranking. Keep every source locator. There are 2,327 occurrences, 2,174 units and no duplicate with conflicting baseline strata. The scalar baseline is the repository's deterministic check_matched on both quotes and NEW features, using the CV's first 6,000 characters and the original job window (6,000 single, 3,500 multi). This replay does not reproduce subsequent LLM repairs that can change the identity of a claim.
+Base commit `ee51fa5`. No job-fit grades, new agent runs, ranking repair, missing-claim intervention or training. The target frame contains NEW single_verified and NEW multi preverify_ranking matched claims. Use the exact five strings (CV ID, job ID, skill, CV quote, job quote) as the observation, SHA-256 of their compact UTF-8 JSON array as the key. Assign duplicates to single_verified first, then to the first position in the stored ranking. Keep every source locator. There are 2,327 occurrences, 2,174 units and no duplicate with conflicting baseline strata. The scalar baseline is the repository's deterministic check_matched on both quotes and NEW features, using the CV's first 6,000 characters and the original job window (6,000 single, 3,500 multi). This replay does not reproduce subsequent LLM repairs that can change the identity of a claim.
 
 Original 30 CVs are identified by the frozen OLD-repeat cache. Their 655 units plus 27 previously inspected units from other CVs give 682 population development units. Of 90 published audit rows, 89 have distinct keys, 40 occur in this NEW frame. The 49 outside the frame are auxiliary development references only, accepted in their original final ranking. Development input includes the 555 deterministic survivors and 49 auxiliaries; comparisons over the NEW population and over the auxiliary set must remain identifiable. The 1,492 remaining units on the added 70 CVs are the test population. The first phase may stratify and package test units only. It must never send those units to the semantic model. A private development-only input is bound by the digest in sampling.json. Reviewers should see only the workbook and the guideline.
 
@@ -42,13 +44,13 @@ A single annotator interprets sufficiency subjectively, especially for partial m
 
 ## Phase-one freeze receipt
 
-Preregistration and blinded sampling were committed at `51de8567ffdb747594b10170f31eebf5216bb6da` before model dispatch. The semantic code, final prompt v2, lenient rule, tests and development results are frozen at its child `a4b1164a3447e9ff3a81be7c8c5d9bcb25b8e3dd`. The optional agent setting defaults to off. This documentation-only receipt records that hash without amending either commit.
+Preregistration and blinded sampling were committed at `e7736daeccd55425551540d7bce73e5e1305f24b` before model dispatch. The semantic code, final prompt v2, lenient rule, tests and development results are frozen at its child `3d45baa0a657248c3afa73874a7b560ea067ace6`. The optional agent setting defaults to off. This documentation-only receipt records that hash without amending either commit.
 
 The strict and lenient rules kept 375 and 500 of 555 development-population survivors respectively, plus 25 and 40 of 49 auxiliary references. On the previous CV-side judgments the two retained 43/56 and 52/56 proxy positives. Only lenient cleared the prespecified 90% development retention floor. The 18 pilot and 122 final physical inferences cost $0.030607 altogether; no reservation remains outstanding. Two harmless JSON wrappers were normalized from cached responses. One batch missing a job-side judgment required one identical, separately charged full retry. All 140 request hashes were checked against the exact development-only batches. No test semantic judgments or human workbook answers were used. Model settings, evidence rules and prompt are fixed until the end of phase two. [Development record](development.json)
 
 ## Amendment 1 (2026-12-07)
 
-Translated from the Chinese original committed at f907c6e; wording translated, content unchanged
+Translated from the Chinese original committed at 2181b3a; wording translated, content unchanged
 
 This section replaces the original plan to obtain labels from one human annotator. Claude (in chat) and Codex (in a fresh session) will annotate independently. Each sees only the blinded sheet and instructions, without access to the other's answers, strata, sampling manifest or any verifier output. The present Codex session generated the sampling manifest. It will not participate in annotation or open or generate any annotation results.
 
@@ -67,7 +69,7 @@ The primary metric definition, both success criteria, frozen prompt and retentio
 
 ## Amendment 2 (2026-12-07)
 
-Translated from the Chinese original committed at 9d60184; wording translated, content unchanged
+Translated from the Chinese original committed at 877bebc; wording translated, content unchanged
 
 The plan in amendment 1 for Andy to blindly label 67 rows is canceled. Judging these quotes requires software engineering domain knowledge, and Andy cannot complete the task independently. Claude wrote explanations of the terms but had already seen both models' answers. Labels based on those explanations would not constitute independent human judgments. Andy has submitted no labels. Semantic verification had not run on the test set before this amendment was committed.
 

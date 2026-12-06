@@ -11,6 +11,8 @@ from unittest.mock import patch
 
 from filelock import FileLock
 
+from scripts.p3_local_files import CLAUDE, CODEX, GAP, add_local_files_argument, local_file
+
 from scripts.p3_verifier_sample import OUT, PRIVATE, ROOT, build_frame, dump, read, sample
 from src.p3_agent.ext_budget import ExperimentClient
 from src.p3_agent.semantic_verifier import PROMPT, RULE, judge
@@ -20,12 +22,12 @@ CLAUDE_HASH = "23275d83379716c3caa02acd04c4de154823c811f7cbb3be36f76fec038be42a"
 CODEX_HASH = "d2c5a9ea51b3531147d81afdacf39dc115343b0e867ac170d0b9da0311c04188"
 
 
-def prepare():
+def prepare(local_root):
     manifest = read(OUT / "sampling.json")
-    for name, sha in (("p3_verifier_labels_claude.json", CLAUDE_HASH), ("p3_verifier_labels_codex.xlsx", CODEX_HASH)):
-        if hashlib.sha256((OUT / name).read_bytes()).hexdigest() != sha:
+    for relative, sha in ((CLAUDE, CLAUDE_HASH), (CODEX, CODEX_HASH)):
+        if hashlib.sha256(local_file(local_root, relative).read_bytes()).hexdigest() != sha:
             raise ValueError("Annotation checksum mismatch")
-    dev, data, meta = build_frame()
+    dev, data, meta = build_frame(local_root)
     rows, strata = sample(data)
     if rows != manifest["rows"] or strata != manifest["frame"]["strata"] or hashlib.sha256(dump(dev)).hexdigest() != manifest["frame"]["dev_sha256"]:
         raise ValueError("Frozen sample or split mismatch")
@@ -36,14 +38,16 @@ def prepare():
     return data, cv_ids
 
 
-def run(allow_client_env):
+def run(allow_client_env, local_root):
+    for relative in (GAP, CLAUDE, CODEX):
+        local_file(local_root, relative)
     if not allow_client_env and "ANTHROPIC_API_KEY" not in set(iter(os.environ)):
         raise SystemExit("No injected provider credential; no requests dispatched")
     RUN.mkdir(parents=True,exist_ok=True)
     with FileLock(str(RUN/"run.lock"),timeout=0):
         if (RUN/"complete.json").exists():
             raise SystemExit("Test replay already complete")
-        data, cvs = prepare()
+        data, cvs = prepare(local_root)
         grouped = defaultdict(list)
         for key, rec in sorted(data.items()):
             if rec["stratum"]!="rejected":
@@ -88,4 +92,6 @@ def run(allow_client_env):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--use-study-client-env",action="store_true",help="Only when explicitly authorized to use the study client's standard credential loader.")
-    run(parser.parse_args().use_study_client_env)
+    add_local_files_argument(parser)
+    args = parser.parse_args()
+    run(args.use_study_client_env, args.local_files)

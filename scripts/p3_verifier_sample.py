@@ -1,4 +1,5 @@
 """Freeze the verifier study frame from cached claims; no model client or fit labels."""
+import argparse
 import hashlib
 import html
 import json
@@ -8,6 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pandas as pd
+
+from scripts.p3_local_files import GAP, add_local_files_argument, local_file
 
 from src.p3_agent.faithfulness import _in_esco, check_matched, skill_in_text
 from src.p3_agent.tools import compare_skill_lists
@@ -93,12 +96,13 @@ def stratum(claim, cv, jt, ce, je, raw):
     return "b3"
 
 
-def build_frame():
+def build_frame(local_root):
+    gap_file = local_file(local_root, GAP)
     cvs = pd.read_parquet(CACHE / "cvs.parquet", columns=["text"]).text.to_dict()
     jobs = pd.read_parquet(CACHE / "jobs.parquet", columns=["text"]).text.to_dict()
     original = {p.stem for p in (CACHE / "runs/OLD-repeat/single_verified").glob("*.json")}
     assert len(original) == 30 and len(cvs) == 100
-    reviewed = reviewed_claims(ROOT.parent / "p3_verifier_gap.md")
+    reviewed = reviewed_claims(gap_file)
     features = {}
     def feat(doc):
         if doc not in features:
@@ -210,8 +214,8 @@ def workbook(path, manifest, test):
         check.close()
 
 
-def main():
-    dev, test, meta = build_frame()
+def main(local_root):
+    dev, test, meta = build_frame(local_root)
     manifest, meta["strata"] = sample(test)
     meta["drawn"] = dict(Counter(r["stratum"] for r in manifest if not r["reliability_repeat"]))
     meta["dev_sha256"] = digest(dump(dev))
@@ -229,4 +233,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_local_files_argument(parser)
+    main(parser.parse_args().local_files)

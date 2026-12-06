@@ -12,7 +12,8 @@ import pandas as pd
 from filelock import FileLock
 from sklearn.metrics import cohen_kappa_score, confusion_matrix
 
-from scripts.p3_ext_calibrate import LABELS, PRIVATE, ROOT, save
+from scripts.p3_ext_calibrate import LABELS, PRIVATE, ROOT, calibration_paths, save
+from scripts.p3_local_files import add_local_files_argument
 from src.p3_agent.ext_budget import (
     HALTED,
     TOTAL,
@@ -120,15 +121,14 @@ def reconcile():
         db.close()
 
 
-def path_for(pid):
-    first = LABELS / "calibration" / f"{pid}.json"
-    return first if first.exists() else PRIVATE / "label_work" / f"{pid}.json"
+def path_for(pid, calibration):
+    return calibration.get(pid, PRIVATE / "label_work" / f"{pid}.json")
 
 
-def rate_one(row, cvs, jobs, prompt, adj):
+def rate_one(row, cvs, jobs, prompt, adj, calibration):
     if HALTED.is_set():
         raise CalibrationStop("Label dispatch halted")
-    path = path_for(row.pair_id)
+    path = path_for(row.pair_id, calibration)
     record = json.loads(path.read_bytes()) if path.exists() else {"pair_id": row.pair_id}
     if "final" in record:
         return
@@ -208,11 +208,11 @@ def stats(group):
     }
 
 
-def export(pairs):
+def export(pairs, calibration):
     original = pd.read_csv(ROOT / "data/labels/final.csv")
     records, raters = [], []
     for row in pairs.itertuples(index=False):
-        d = json.loads(path_for(row.pair_id).read_bytes())
+        d = json.loads(path_for(row.pair_id, calibration).read_bytes())
         assert d["pair_id"] == row.pair_id
         a, b = (d[role]["label"] for role in ROLES[:2])
         final = d["final"]
@@ -242,7 +242,7 @@ def export(pairs):
     )
 
 
-def main(stage):
+def main(stage, calibration):
     reconcile()
     if not (OUT / "offline.json").is_file():
         raise CalibrationStop("Missing completed offline comparison")
@@ -257,7 +257,7 @@ def main(stage):
     cvs, jobs = (pd.read_parquet(PRIVATE / (x + ".parquet")) for x in ("cvs", "jobs"))
     prompt, adj = load_prompt("label_fit_v1"), load_prompt("label_adjudicate_v1")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for n, _ in enumerate(pool.map(lambda row: rate_one(row, cvs, jobs, prompt, adj), sample.itertuples()), 1):
+        for n, _ in enumerate(pool.map(lambda row: rate_one(row, cvs, jobs, prompt, adj, calibration), sample.itertuples()), 1):
             if n % 10 == 0:
                 print(f"Completed {n}/{len(sample)}", flush=True)
     if stage == "hundred":
@@ -268,13 +268,15 @@ def main(stage):
         if not forecast["pass_budget"]:
             raise CalibrationStop("100-pair forecast exceeds USD 30; stop")
     else:
-        export(pairs)
+        export(pairs, calibration)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=["hundred", "remaining"])
+    add_local_files_argument(p)
+    args = p.parse_args()
+    calibration = calibration_paths(args.local_files, pd.read_csv(LABELS / "pairs_to_label.csv"))
     with FileLock(str(PRIVATE / "phase2.lock"), timeout=0):
-        stage = p.parse_args().stage
-        with timed("labels-" + stage):
-            main(stage)
+        with timed("labels-" + args.stage):
+            main(args.stage, calibration)
