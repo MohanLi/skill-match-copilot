@@ -82,7 +82,7 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
     """Postings closest to one posting (same embedding space as the search, no LLM), inside the same requirements."""
     from src.index.store import JobIndex
     from src.p3_agent.common import REPEAT_COSINE, same_job
-    from src.p3_agent.requirements import Requirements, select_pool
+    from src.p3_agent.requirements import Requirements, check_job
 
     index = JobIndex(index_name)
     res = index.col.get(ids=[job_id], include=["embeddings"])
@@ -90,11 +90,14 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
         return []
     req = Requirements.from_any(requirements)
     skip = set(exclude) | {job_id}
+
+    def meets_requirements(job):
+        return all(check["ok"] is True for check in check_job(job, req))
+
     allowed = None
     if req.filters:
-        pool = select_pool(job_facts(index), req, need=k + len(skip))
-        allowed = [i for i in pool["ids"] if i not in skip] if pool["restricted"] else None
-        if allowed is not None and not allowed:
+        allowed = [job["job_id"] for job in job_facts(index) if job["job_id"] not in skip and meets_requirements(job)]
+        if not allowed:
             return []
     kwargs = {"query_embeddings": [list(map(float, res["embeddings"][0]))], "include": ["metadatas", "distances"]}
     if allowed is not None:
@@ -105,6 +108,8 @@ def similar_jobs(index_name: str, job_id: str, requirements=None, exclude=(), k:
     hits: list[dict] = []
     for i, m, d in zip(out["ids"][0], out["metadatas"][0], out["distances"][0]):
         hit = {"job_id": i, "score": round(1 - float(d), 4), **(m or {})}
+        if req.filters and not meets_requirements(hit):  # the indexed facts can change after job_facts was cached
+            continue
         if i in skip or hit["score"] >= REPEAT_COSINE:                       # the posting itself or a repeat of it
             continue
         if any(same_job(hit, h) and abs(hit["score"] - h["score"]) < 0.005 for h in hits):   # the same job listed twice

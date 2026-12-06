@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+from unittest.mock import Mock
+
+import pytest
+
 from src.ui.service import run_search, setup_issues
 from tests.test_agents_mock import FakeIndex
 
@@ -156,3 +160,62 @@ def test_the_few_full_matches_are_never_crowded_out():
     assert [e["job_id"] for e in run.ranking] == ["j3", "j1"] and [e["rank"] for e in run.ranking] == [1, 2]
     assert checks["j3"][0]["ok"] is True and checks["j1"][0]["ok"] is False and set(jobs) == {"j1", "j2", "j3"}
     assert tb.allowed_ids is None                                                   # the temporary restriction is undone
+
+
+@pytest.mark.parametrize(("requirements", "fixed_pool", "proposed", "expected"), [
+    pytest.param({}, None, ["unknown-1", "j2", "unknown-2"], ["j2"], id="unknown-in-index"),
+    pytest.param({"remote_ok": True}, None, ["j1", "j4"], ["j4"], id="outside-selected-pool"),
+    pytest.param({}, ["j3", "j4"], ["j1", "j4"], ["j4"], id="outside-fixed-pool"),
+    pytest.param({"remote_ok": True}, ["j3", "j4"], ["j2", "j3", "j4"], ["j4"], id="intersection-of-pools"),
+])
+def test_final_ranking_discards_invalid_job_ids(monkeypatch, requirements, fixed_pool, proposed, expected):
+    from src.p3_agent.common import AgentRun
+    from src.p3_agent.match import match_jobs
+    from src.p3_agent.requirements import Requirements
+
+    tb = facts_toolbox()("live_jobs")
+    tb.pool_ids = fixed_pool
+
+    # A Chroma get returns rows only for IDs present in the collection.
+    def get_vectors(ids, include):
+        present = [job_id for job_id in ids if job_id in tb.index.jobs]
+        return {"ids": present, "embeddings": [tb.index.emb[job_id] for job_id in present]}
+
+    monkeypatch.setattr(tb.index.col, "get", get_vectors)
+    ranker = Mock()
+    ranker.run.return_value = AgentRun("scripted", [{"job_id": job_id, "rank": i} for i, job_id in enumerate(proposed, 1)])
+    run, jobs, checks, pool = match_jobs(ranker, tb, "Python", Requirements.from_any(requirements), top_n=2)
+    if requirements:
+        assert set(pool["ids"]) == {"j2", "j4"}
+    assert [entry["job_id"] for entry in run.ranking] == expected
+    assert list(checks) == (expected if requirements else [])
+    assert list(jobs) == expected
+    assert {"node": "validate_job_ids", "discarded": len(proposed) - len(expected)} in run.trace
+
+
+@pytest.mark.parametrize(("scenario", "expected"), [
+    ("one-of-three-requested", ["j1"]),
+    ("location-unknown", []),
+    ("facts-changed-at-same-index-size", []),
+])
+def test_similar_jobs_requires_confirmed_matches(monkeypatch, scenario, expected):
+    from src.ui import service
+
+    index = FactsIndex()
+    monkeypatch.setattr(service, "_FACTS", {})
+    index.jobs["j4"]["locations"] = "Chicago"  # in the right location, but a different role
+    if scenario == "location-unknown":
+        for job in index.jobs.values():
+            del job["locations"], job["remote"]
+    if scenario == "facts-changed-at-same-index-size":
+        service.job_facts(index)
+        index.jobs["j1"]["locations"] = "Boston"
+
+    def query(*, n_results, ids=None, **kwargs):
+        found = [i for i in index.jobs if ids is None or i in ids][:n_results]
+        return {"ids": [found], "metadatas": [[index.jobs[i] for i in found]], "distances": [[0.2] * len(found)]}
+
+    monkeypatch.setattr(index.col, "query", query, raising=False)
+    monkeypatch.setattr("src.index.store.JobIndex", lambda name: index)
+    hits = service.similar_jobs("live_jobs", "j2", {"roles": ["engineer"], "locations": ["Chicago"]}, k=3)
+    assert [h["job_id"] for h in hits] == expected
