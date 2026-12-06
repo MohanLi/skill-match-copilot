@@ -179,7 +179,9 @@ second runtime and archived the failed B directories as `B_attempt2_infra`.
 4. Some notebook steps shared a cell and subprocess output was streamed. The operator reports using the specified commands and arguments.
 5. A and B used different Colab hosts. Their median CPU times were 69.74 s and 57.32 s, respectively, on the same 200 sentences with two threads. Host differences preclude a direct speed comparison.
 
-**停止，保留当前冻结系统。** On all 993 validation sentences, A and B scored
+Translated from the Chinese original committed at bd1b265; wording translated, content unchanged
+
+**Stop and retain the current frozen system.** On all 993 validation sentences, A and B scored
 0.5649 and 0.5880 on skill (Δ +0.0231), and 0.6564 and 0.6513 on knowledge
 (Δ −0.0051). The observed skill change passed the −0.010 floor. Knowledge
 missed the required +0.020 gain, closing the pilot at seed 42. [Pilot results](RESULT.md)
