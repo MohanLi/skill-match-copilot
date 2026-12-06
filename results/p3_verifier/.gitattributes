@@ -1,0 +1,5 @@
+# Preserve the original byte streams used by the frozen checksum gates.
+p3_verifier_labels_claude.json -text
+p3_verifier_labels_codex.xlsx -text
+p3_verifier_gap.md -text
+p3_verifier_gap.py -text
