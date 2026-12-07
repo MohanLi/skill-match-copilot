@@ -95,11 +95,11 @@ def main() -> None:
     recs = [results[r["sid"]] for r in rows]
     out_dir = ROOT / "results" / "p1"
     (out_dir / "preds").mkdir(parents=True, exist_ok=True)
-    with open(out_dir / f"llm_{tag}_{args.split}_calls.jsonl", "w") as f:
+    with open(out_dir / f"llm_{tag}_{args.split}_calls.jsonl", "w", encoding="utf-8") as f:
         for rec in recs:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     for column, key in [("skill", "tags_skill"), ("knowledge", "tags_knowledge")]:
-        with open(out_dir / "preds" / f"llm_{tag}_{column}_seed0_{args.split}.jsonl", "w") as f:
+        with open(out_dir / "preds" / f"llm_{tag}_{column}_seed0_{args.split}.jsonl", "w", encoding="utf-8") as f:
             for r, rec in zip(rows, recs):
                 f.write(json.dumps({"sid": r["sid"], "source": r["source"], "tokens": r["tokens"], "gold": ss.record_labels(r, column), "pred": rec[key]}) + "\n")
 

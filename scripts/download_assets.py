@@ -224,8 +224,8 @@ def _live_jobs_pyarrow(snap_dir: Path, date: str, title_regex: str) -> None:
     sample = pd.concat(sample_parts, ignore_index=True)
     sample = sample.sample(n=min(20000, len(sample)), random_state=42)
     sample.to_parquet(LIVE_DIR / f"live_jobs_{date}_sample20k.parquet", index=False)
-    (LIVE_DIR / f"live_jobs_{date}_stats.json").write_text(json.dumps(stats, indent=2, default=str))
-    (LIVE_DIR / "snapshot_date.txt").write_text(date)
+    (LIVE_DIR / f"live_jobs_{date}_stats.json").write_text(json.dumps(stats, indent=2, default=str), encoding="utf-8")
+    (LIVE_DIR / "snapshot_date.txt").write_text(date, encoding="utf-8")
     log(f"live jobs: {stats['n_rows']:,} postings in snapshot; {len(filtered):,} data/AI/ML postings kept; 20k sample + stats written")
 
 
@@ -239,7 +239,7 @@ def download_live_jobs() -> None:
     LIVE_DIR.mkdir(parents=True, exist_ok=True)
     marker = LIVE_DIR / "snapshot_date.txt"
     if marker.exists() and any(LIVE_DIR.glob("live_jobs_*_ai_data.parquet")):
-        log(f"live jobs already present (snapshot {marker.read_text().strip()})")
+        log(f"live jobs already present (snapshot {marker.read_text(encoding='utf-8').strip()})")
         return
 
     api = HfApi()
@@ -307,8 +307,8 @@ def download_live_jobs() -> None:
     stats["n_rows_ai_data_filter"] = n_filtered
     sample = LIVE_DIR / f"live_jobs_{date}_sample20k.parquet"
     con.sql(f"COPY (SELECT * FROM {src} USING SAMPLE reservoir(20000 ROWS) REPEATABLE (42)) TO '{sample.as_posix()}' (FORMAT PARQUET)")
-    (LIVE_DIR / f"live_jobs_{date}_stats.json").write_text(json.dumps(stats, indent=2, default=str))
-    marker.write_text(date)
+    (LIVE_DIR / f"live_jobs_{date}_stats.json").write_text(json.dumps(stats, indent=2, default=str), encoding="utf-8")
+    marker.write_text(date, encoding="utf-8")
     log(f"live jobs: {stats['n_rows']:,} postings in snapshot; {n_filtered:,} data/AI/ML postings kept; 20k sample + stats written")
 
 
@@ -387,7 +387,7 @@ def pack_transfer() -> None:
         "parts": parts,
         "total_bytes": sum(p["bytes"] for p in parts),
     }
-    (TRANSFER_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    (TRANSFER_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     log(f"transfer bundle: {len(parts)} part(s), {human(manifest['total_bytes'])} -> {TRANSFER_DIR.relative_to(ROOT)}/")
 
 

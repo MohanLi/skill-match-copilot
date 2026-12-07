@@ -11,7 +11,7 @@ run_stage() {
   local name="$1"; shift
   if [ -f "logs/runs/$name.done" ]; then echo "skip $name (done)"; return 0; fi
   echo "=== $(date -u +%H:%M:%S) START $name ==="
-  "$@" > "logs/runs/$name.log" 2>&1
+  PYTHONIOENCODING=utf-8 "$@" > "logs/runs/$name.log" 2>&1
   local rc=$?
   if [ $rc -eq 0 ]; then touch "logs/runs/$name.done"; echo "=== $(date -u +%H:%M:%S) DONE $name ==="; else echo "=== $(date -u +%H:%M:%S) FAILED $name (rc=$rc) — see logs/runs/$name.log ==="; echo "$name" >> logs/runs/FAILED; fi
   return $rc

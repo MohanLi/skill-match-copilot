@@ -35,10 +35,19 @@ def match_jobs(approach, tb, resume: str, req: Requirements, top_n: int, facts: 
         missing = [job_id for job_id in pool["must_include"] if job_id not in have]
         if missing:
             run.ranking = run.ranking + _baseline_entries(tb, resume, missing)
-    jobs = {j["job_id"]: j for j in tb.index.get_many([e["job_id"] for e in run.ranking])} if run.ranking else {}
+    job_ids = [e["job_id"] for e in run.ranking]
+    requirement_ids = pool["ids"] if pool is not None else getattr(tb, "allowed_ids", None)
+    for candidate_pool in (requirement_ids, getattr(tb, "pool_ids", None)):
+        if candidate_pool is not None:
+            allowed = set(candidate_pool)
+            job_ids = [job_id for job_id in job_ids if job_id in allowed]
+    jobs = {j["job_id"]: j for j in tb.index.get_many(job_ids)} if job_ids else {}
+    proposed = len(run.ranking)
+    run.ranking = [e for e in run.ranking if e["job_id"] in jobs]
+    if len(run.ranking) < proposed:
+        run.trace.append({"node": "validate_job_ids", "discarded": proposed - len(run.ranking)})
     checks: dict[str, list[dict[str, Any]]] = {}
     if req.filters:
-        run.ranking = [e for e in run.ranking if e["job_id"] in jobs]              # an id the index does not have cannot be checked
         checks = {job_id: check_job(job, req) for job_id, job in jobs.items()}
         run.ranking = order_by_requirements(run.ranking, checks)
     run.ranking = merge_repeats(run.ranking, jobs, job_vectors(tb.index, [e["job_id"] for e in run.ranking]))[:top_n]

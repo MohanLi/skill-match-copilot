@@ -30,7 +30,7 @@ def main() -> None:
     ap.add_argument("--skip-verify", action="store_true")
     a = ap.parse_args()
     src = Path(a.src)
-    manifest = json.loads((src / "manifest.json").read_text())
+    manifest = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
     parts = [src / p["name"] for p in manifest["parts"]]
     missing = [p.name for p in parts if not p.exists()]
     if missing:

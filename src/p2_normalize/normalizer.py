@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 import torch
@@ -46,13 +46,14 @@ class Normalizer:
 
     def _tuned_threshold(self) -> float:
         """Threshold from nil_eval.py — only if it was tuned for *this* encoder; otherwise a conservative default."""
-        meta = ROOT / "results" / "p2" / "nil_threshold_sweep.csv.meta.json"
-        if meta.exists():
-            d = json.loads(meta.read_text())
-            if Path(str(d.get("encoder", ""))).name == Path(self.encoder_path).name:
-                return float(d.get("best_threshold", 0.5))
-            print(f"[normalizer] WARNING: NIL threshold in {meta.name} was tuned for {Path(str(d.get('encoder', ''))).name}, "
-                  f"not {Path(self.encoder_path).name}; using 0.5 — run `python -m src.p2_normalize.nil_eval --llm`", flush=True)
+        encoder_name = Path(self.encoder_path).name
+        sweep_dir = ROOT / "results" / "p2"
+        for meta in sorted(sweep_dir.glob("nil_threshold_sweep*.csv.meta.json")):
+            record = json.loads(meta.read_text(encoding="utf-8"))
+            # Sweep records may come from either a POSIX or a Windows training machine.
+            if PureWindowsPath(record["encoder"]).name == encoder_name:
+                return float(record["best_threshold"])
+        print(f"[normalizer] WARNING: no tuned NIL threshold for {encoder_name}; using 0.5", flush=True)
         return 0.5
 
     def _esco_embeddings(self) -> torch.Tensor:

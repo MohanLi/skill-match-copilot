@@ -25,7 +25,7 @@ def available() -> bool:
 def load_skills() -> pd.DataFrame:
     """Columns: uri, label, alt_labels (list), description, skill_type, reuse_level, source."""
     if available():
-        df = pd.read_csv(csv_dir() / "skills_en.csv", keep_default_na=False)
+        df = pd.read_csv(csv_dir() / "skills_en.csv", keep_default_na=False, encoding="utf-8")
         out = pd.DataFrame({
             "uri": df["conceptUri"],
             "label": df["preferredLabel"],
@@ -69,8 +69,8 @@ def ensure_workrb_esco(version: str = "1.1.0", lang: str = "en") -> dict[str, An
     if not (dst / f"skills_{lang}.csv").exists() or marker.exists():
         labels = esco_benchmark.esco_label_list()
         pd.DataFrame({"conceptUri": [f"standin://skill/{i}" for i in range(len(labels))], "preferredLabel": labels,
-                      "altLabels": [None] * len(labels), "description": [""] * len(labels)}).to_csv(dst / f"skills_{lang}.csv", index=False)
-        pd.DataFrame({"conceptUri": [], "preferredLabel": []}).to_csv(dst / f"occupations_{lang}.csv", index=False)
-        pd.DataFrame({"occupationUri": [], "skillUri": [], "relationType": []}).to_csv(dst / f"occupationSkillRelations_{lang}.csv", index=False)
-        marker.write_text("stand-in ESCO built from the benchmark label list; replace with the official CSVs")
+                      "altLabels": [None] * len(labels), "description": [""] * len(labels)}).to_csv(dst / f"skills_{lang}.csv", index=False, encoding="utf-8")
+        pd.DataFrame({"conceptUri": [], "preferredLabel": []}).to_csv(dst / f"occupations_{lang}.csv", index=False, encoding="utf-8")
+        pd.DataFrame({"occupationUri": [], "skillUri": [], "relationType": []}).to_csv(dst / f"occupationSkillRelations_{lang}.csv", index=False, encoding="utf-8")
+        marker.write_text("stand-in ESCO built from the benchmark label list; replace with the official CSVs", encoding="utf-8")
     return {"esco_source": "benchmark_label_list_standin", "path": str(dst)}

@@ -36,7 +36,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     cfg = models_cfg()["llm"]
-    pairs = pd.read_csv(ROOT / "data" / "labels" / "pairs_to_label.csv")
+    pairs = pd.read_csv(ROOT / "data" / "labels" / "pairs_to_label.csv", encoding="utf-8")
     texts = pd.read_parquet(ROOT / "data" / "processed" / "p3_pairs_texts.parquet")
     df = pairs.merge(texts, on=["pair_id", "cv_id", "job_id"])
     if args.limit:
@@ -51,7 +51,7 @@ def main() -> None:
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
             res = list(ex.map(lambda r: rate(client, prompt, role, r), rows))
         rdf = pd.DataFrame(res)
-        rdf.to_csv(ROOT / "data" / "labels" / fname, index=False)
+        rdf.to_csv(ROOT / "data" / "labels" / fname, index=False, encoding="utf-8")
         out[role] = rdf
         print(f"  done in {(time.time()-t0)/60:.1f} min, cost ${rdf['cost_usd'].sum():.3f}, label counts {rdf['label'].value_counts(dropna=False).to_dict()}")
 
@@ -91,7 +91,7 @@ def main() -> None:
         else:
             final_rows.append({"pair_id": pid, "label": int(r["label_a"]), "source": "agreed", "rationale": r["rationale_a"], "label_a": int(r["label_a"]), "label_b": int(r["label_b"])})
     final = pd.DataFrame(final_rows).merge(pairs, on="pair_id")
-    final.to_csv(ROOT / "data" / "labels" / "final.csv", index=False)
+    final.to_csv(ROOT / "data" / "labels" / "final.csv", index=False, encoding="utf-8")
     kappa["adjudicated"] = int(len(adj_df))
     kappa["adjudication_agree_with"] = adj_df["agree_with"].value_counts().to_dict() if len(adj_df) else {}
     kappa["final_label_dist"] = final["label"].value_counts().sort_index().to_dict()

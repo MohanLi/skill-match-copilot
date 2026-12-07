@@ -24,7 +24,7 @@ def _dir() -> Path:
 
 
 def load(subset: str, split: str) -> pd.DataFrame:
-    df = pd.read_csv(_dir() / FILES[(subset, split)], keep_default_na=False)
+    df = pd.read_csv(_dir() / FILES[(subset, split)], keep_default_na=False, encoding="utf-8")
     df["subset"], df["split"] = subset, split
     df["status"] = df["label"].map(lambda x: x if x in NIL_LABELS else "ESCO")
     return df

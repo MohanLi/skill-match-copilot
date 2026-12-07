@@ -154,7 +154,7 @@ def main() -> None:
         rows = [by_sid[s] for s in sorted(common[col], key=lambda x: (x.split("-")[0], int(x.split("-")[1])))]
         m = score_rows(rows)
         meta_p = PRED_DIR / f"{approach}_{col}_seed{seed}_{args.split}.meta.json"
-        meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+        meta = json.loads(meta_p.read_text(encoding="utf-8")) if meta_p.exists() else {}
         for k, v in m.items():
             long_rows.append({"approach": approach, "column": col, "seed": seed, "split": args.split, "n_common": len(rows), "metric": k, "value": v})
         for k in ("latency_ms_per_sentence", "cost_usd_per_1000_sentences", "hallucination_rate", "model"):

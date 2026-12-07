@@ -22,7 +22,7 @@ def _rel(p: Path) -> str:
 def write_results(df: pd.DataFrame, rel_path: str, meta: dict[str, Any] | None = None, index: bool = False) -> Path:
     out = ROOT / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(out, index=index)
+    df.to_csv(out, index=index, encoding="utf-8")
     side = out.with_suffix(out.suffix + ".meta.json")
     payload = {
         "file": _rel(out),
@@ -32,19 +32,19 @@ def write_results(df: pd.DataFrame, rel_path: str, meta: dict[str, Any] | None =
         "git_commit": git_commit(),
         **(meta or {}),
     }
-    side.write_text(json.dumps(payload, indent=2, default=str))
+    side.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     return out
 
 
 def write_json(obj: Any, rel_path: str) -> Path:
     out = ROOT / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(obj, indent=2, default=str, ensure_ascii=False))
+    out.write_text(json.dumps(obj, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
     return out
 
 
 def read_json(rel_path: str) -> Any:
-    return json.loads((ROOT / rel_path).read_text())
+    return json.loads((ROOT / rel_path).read_text(encoding="utf-8"))
 
 
 def append_jsonl(obj: Any, rel_path: str) -> None:

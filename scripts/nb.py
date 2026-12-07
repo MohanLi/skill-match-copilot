@@ -60,7 +60,8 @@ def run(src: Path, execute: bool = True, timeout: int = 7200) -> Path:
         client = NotebookClient(nb, timeout=timeout, kernel_name="python3", resources={"metadata": {"path": str(ROOT)}}, allow_errors=False)
         client.execute()
         print(f"[nb] executed {name} in {(time.time() - t0) / 60:.1f} min")
-    nbformat.write(nb, out)
+    with out.open("w", encoding="utf-8") as notebook_file:
+        nbformat.write(nb, notebook_file)
     html_dir = ROOT / "notebooks" / "html"
     html_dir.mkdir(exist_ok=True)
     exporter = HTMLExporter()

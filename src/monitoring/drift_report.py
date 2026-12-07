@@ -88,7 +88,7 @@ def main() -> None:
         g = reqs.groupby("day").apply(lambda x: pd.Series({"unsupported_rate": float((x["hallucination_rate"] * x["n_claims"]).sum() / x["n_claims"].sum()), "requests": len(x)}))
         series = g.reset_index().to_dict("records")
     for p in sorted((ROOT / "results" / "p3").glob("per_cv_*.csv")):
-        d = pd.read_csv(p)
+        d = pd.read_csv(p, encoding="utf-8")
         for app, x in d[d["n_claims"] > 0].groupby("approach"):
             series.append({"day": f"eval:{p.stem.replace('per_cv_', '')}:{app}", "unsupported_rate": float(1 - x["n_supported"].sum() / x["n_claims"].sum()), "requests": int(len(x))})
     report["unsupported_claim_rate"] = series

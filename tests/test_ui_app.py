@@ -16,6 +16,25 @@ def button(app, label):
     return next(item for item in app.button if item.label == label)
 
 
+def test_example_resume_loads_with_a_gbk_system_default(monkeypatch):
+    example = APP.parents[2] / 'data/demo/synthetic_resume.md'
+    expected = example.read_text(encoding='utf-8')
+    read_text = Path.read_text
+
+    def read_with_system_default(path, encoding=None, **kwargs):
+        if path == example and encoding is None:
+            encoding = 'gbk'
+        return read_text(path, encoding=encoding, **kwargs)
+
+    monkeypatch.setattr(Path, 'read_text', read_with_system_default)
+    monkeypatch.setattr(service, 'index_status', lambda name: (0, None))
+    monkeypatch.setattr(service, 'setup_issues', lambda mode: [])
+    monkeypatch.setattr(service, 'requirement_options', lambda name: {})
+    app = AppTest.from_file(str(APP), default_timeout=10).run()
+    assert not app.exception
+    assert app.session_state['resume_text'] == expected
+
+
 @pytest.fixture
 def ui(monkeypatch):
     st.cache_data.clear()

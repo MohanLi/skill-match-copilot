@@ -17,7 +17,7 @@ LABEL_SPACES = {
 def label_scheme_from_eda(default: str = "separate") -> str:
     p = ROOT / "results" / "eda" / "skillspan_summary.json"
     if p.exists():
-        return json.loads(p.read_text()).get("label_scheme_decision", default)
+        return json.loads(p.read_text(encoding="utf-8")).get("label_scheme_decision", default)
     return default
 
 

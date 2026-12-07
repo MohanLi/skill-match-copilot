@@ -55,7 +55,7 @@ def main() -> None:
         t0 = time.time()
         out = ROOT / "results" / "p1" / "preds" / f"dict_{column}_seed0_{args.split}.jsonl"
         out.parent.mkdir(parents=True, exist_ok=True)
-        with open(out, "w") as f:
+        with open(out, "w", encoding="utf-8") as f:
             for r in rows:
                 pred = tag_with_dictionary(r["tokens"], by_len, typ)
                 f.write(json.dumps({"sid": r["sid"], "source": r["source"], "tokens": r["tokens"], "gold": r["labels"], "pred": pred}) + "\n")

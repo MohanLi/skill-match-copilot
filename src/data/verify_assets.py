@@ -37,7 +37,7 @@ def main() -> None:
     sk = esco.load_skills()
     rows.append({"dataset": f"ESCO {cfg['esco']['version']} skills", "status": "OK" if esco.available() else "STAND-IN (benchmark label list)", "found": len(sk), "expected": cfg["esco"]["expected_skills_approx"]})
     if esco.available():
-        raw = pd.read_csv(esco.csv_dir() / "skills_en.csv", nrows=5)
+        raw = pd.read_csv(esco.csv_dir() / "skills_en.csv", nrows=5, encoding="utf-8")
         schema += [f"## ESCO v{cfg['esco']['version']} (`{cfg['esco']['local']}`)", "", f"`skills_en.csv` columns: {list(raw.columns)}; {len(sk):,} skills; files: {sorted(p.name for p in esco.csv_dir().glob('*.csv'))}", ""]
     else:
         schema += ["## ESCO", "", "Official CSVs not present — using the benchmark's label list as a stand-in vocabulary (results provisional).", ""]
@@ -82,9 +82,9 @@ def main() -> None:
 
     out = pd.DataFrame(rows)
     (ROOT / "docs").mkdir(exist_ok=True)
-    (ROOT / "docs" / "data_schema.md").write_text("\n".join(schema))
+    (ROOT / "docs" / "data_schema.md").write_text("\n".join(schema), encoding="utf-8")
     (ROOT / "results" / "eda").mkdir(parents=True, exist_ok=True)
-    (ROOT / "results" / "eda" / "asset_check.json").write_text(json.dumps(rows, indent=2, default=str))
+    (ROOT / "results" / "eda" / "asset_check.json").write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
     print(out.to_string())
 
 

@@ -44,7 +44,7 @@ def main() -> None:
     cat_of = dict(zip(jobs["job_id"], jobs["category"]))
     cats = jobs["category"].value_counts().head(models_cfg()["p3_agent"]["n_categories"]).index.tolist()
     cvs, _ = djinni.load_cvs()
-    gold_ids = set(pd.read_csv(ROOT / "data" / "labels" / "pairs_to_label.csv")["cv_id"]) if (ROOT / "data" / "labels" / "pairs_to_label.csv").exists() else set()
+    gold_ids = set(pd.read_csv(ROOT / "data" / "labels" / "pairs_to_label.csv", encoding="utf-8")["cv_id"]) if (ROOT / "data" / "labels" / "pairs_to_label.csv").exists() else set()
     cvs = cvs[(cvs["n_chars"] >= data_cfg()["datasets"]["djinni_cvs"]["min_cv_chars"]) & cvs["category"].isin(cats) & ~cvs["cv_id"].isin(gold_ids)]
     sample = cvs.sample(n=min(args.n, len(cvs)), random_state=42).reset_index(drop=True)
     tb = ToolBox("djinni_jobs")
