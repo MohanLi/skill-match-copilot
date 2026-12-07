@@ -6,7 +6,7 @@
 > **How to read this draft.** Sections follow the grading rubric: problem → data and EDA → the three NLP
 > problems (each with two competing approaches, a champion and a challenger) → model ops → conclusion.
 > Figures live in `reports/figures/` as PNG (for slides) and HTML (interactive); captions are in
-> `reports/figures/CAPTIONS.md`. Where a number is still being produced, the placeholder says so.
+> `reports/figures/CAPTIONS.md`.
 
 ---
 

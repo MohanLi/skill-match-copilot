@@ -25,10 +25,15 @@
 
 WorkRB (Apache-2.0, https://github.com/techwolf-ai/workrb) · Hugging Face `transformers`, `datasets`, `sentence-transformers` (Apache-2.0) · seqeval (MIT) · LangGraph (MIT) · Chroma (Apache-2.0) · FastAPI, Streamlit (MIT / Apache-2.0) · Plotly (MIT) · spaCy (MIT) · UMAP-learn (BSD) · wordcloud (MIT) · pandas / scikit-learn / NumPy (BSD).
 
+**Follow-up studies.** Google Colab (T4 GPU) for the five-seed tagger study (training logs in `results/p1/repro_e4/` and
+`results/p1/train_study/`). For the semantic verifier study the matched claims were annotated by two models, with no
+human review: OpenAI Codex (fresh session, primary) and Claude (chat) — `results/p3_verifier/PROTOCOL.md`.
+
 ## Reused code, prompts and ideas
 
 - The `RetrieveThenLLM` model follows WorkRB's `ModelInterface` contract (`workrb/models/base.py`); our local-CSV task loaders mirror `workrb/tasks/ranking/skill_extraction.py` (Apache-2.0).
 - Skill/knowledge definitions and span conventions in `prompts/p1_extract_v1.yaml` follow the SkillSpan annotation guidelines (Zhang et al., 2022).
 - The LLM-vs-supervised hypothesis for Problem 1 follows Nguyen, K. C., et al. (2024). *Rethinking Skill Extraction in the Job Market Domain using Large Language Models.* NLP4HR 2024. https://aclanthology.org/2024.nlp4hr-1.3
 - Chart palette and rules follow a validated, brand-neutral data-visualization reference (categorical hues in fixed order, one-hue sequential ramps).
-- All prompts are our own and live in `prompts/` with version ids.
+- All prompts are our own and live in `prompts/` with version ids; the optional semantic verifier's prompt is versioned
+  in code (`src/p3_agent/semantic_verifier.py`, `p3_semantic_matched` v2).
