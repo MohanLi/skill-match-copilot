@@ -82,6 +82,18 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
 | **Djinni recruitment dataset** (lang-uk) | job index for the matching evaluation; anonymised CVs as resumes | 141,897 English IT postings; 210,250 CVs | MIT |
 | **open-apply-jobs** daily snapshot (2026-10-20) | live demo index, drift report | 1,162,694 postings; 21,157 data/AI/ML titles | — (raw text not redistributed) |
 
+**Schema** (verified columns; the full listing is in `docs/data_schema.md`):
+
+| Dataset | One record is | Fields used |
+|---|---|---|
+| SkillSpan | a sentence | `tokens` (list of words), `tags_skill` and `tags_knowledge` (B/I/O per token), `source` (tech or house) |
+| Skill-Extraction benchmark | an annotated phrase | `sentence`, `span`, `label` (an ESCO 1.1.0 preferred label, LABEL NOT PRESENT or UNDERSPECIFIED) |
+| ESCO 1.1.0 skills | a skill | `conceptUri`, `preferredLabel`, `altLabels`, `skillType`, `description` |
+| Synthetic ESCO sentences | a sentence–skill pair | `sentence`, `skill` |
+| Djinni postings | a posting | title, description, company, category, experience years, English level, published date |
+| Djinni profiles | a candidate profile | title, category, experience years, English level, four free-text sections (more info, looking for, highlights, CV) |
+| Live postings | a posting | title, description (HTML), source, department, employment type, locations, remote flag, posted date, salary fields, apply URL |
+
 ### 2.1 SkillSpan (notebook 01, figures `eda01_*`)
 
 * Sentences are short — median 11 tokens, 99 % under 83 tokens — so a 128-token window loses nothing
@@ -139,6 +151,8 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
 * spaCy's generic NER mislabels technologies as organisations and places ("JavaScript", "SQL", "AWS" as
   ORG; "React", "NoSQL" as GPE) (`eda03_entities`) — one more reason to train a domain tagger instead of
   reusing a general-purpose entity model.
+* Word clouds of the six largest categories show how sharply the vocabulary differs between stacks
+  (`eda03_wordclouds`).
 * The PII scrubber removed **14,830** e-mails, phone numbers, URLs and handles from the CV texts before
   any further processing.
 * The matching evaluation pool is a stratified sample of **6,000 postings** from the 10 largest categories
@@ -415,6 +429,16 @@ prompts and the same on-disk cache:
 | `multi_noverify` | ablation | the same pipeline with the verifier removed |
 | `single_verified` | **single ReAct agent + the same verifier** | added after the first results showed the two arms win on different axes |
 
+<p align="center"><img src="reports/figures/p3_agent_workflows.png" width="95%"></p>
+
+**Prompts and orchestration.** The agent prompts are versioned files: `prompts/p3_single_agent_v1.yaml` (system prompt of
+the ReAct agent: the tools, the quoting rules, the JSON answer), `p3_planner_v1.yaml`, `p3_matcher_v1.yaml` and
+`p3_verifier_v1.yaml`; the prompt of the optional semantic check is versioned in `src/p3_agent/semantic_verifier.py`.
+*Tool use*: the five tools are passed to the model as tool definitions and executed by the tools node. *Planning*: the
+ReAct agent decides its next tool call from the results so far, up to 12 steps; the pipeline's planner writes target titles,
+must-have skills and search queries once. *Memory*: the conversation and the tool results of the current request; nothing
+is carried from one request to the next.
+
 **Metrics.** nDCG@10 (graded gains 0/1/2) over the 28 pools with a relevant job; Precision@3 and MRR with
 "strong fit" and with "partial or better" as relevance; *coverage* (share of the 10 pool jobs the agent actually
 ranked — unranked jobs are appended in baseline order); **faithfulness** = share of matched/missing-skill claims
@@ -510,6 +534,17 @@ The replay pooled and deduplicated pre-repair proposals from NEW `single_verifie
 
 See `docs/architecture.md` for the diagram and the maintenance plan; the pieces below all exist and were
 exercised end to end (`results/monitoring/`, figure `ops_dashboard`).
+
+<p align="center"><img src="reports/figures/architecture.png" width="95%"></p>
+
+**Deployment architecture.**
+
+| Part | How it is built |
+|---|---|
+| LLM integration | Anthropic Messages API (Claude Haiku for extraction, re-ranking and the agents; Sonnet and Opus for the labels and the ablation) behind one wrapper, `src/utils/llm.py`: disk cache, call log with tokens, latency and cost, and a budget stop. The taggers and the encoders are local models that run on CPU. |
+| Retrieval pipeline | Postings are cleaned, tagged, normalized to ESCO and embedded with `all-MiniLM-L6-v2`. Vectors and metadata (title, company, category, posted date, locations, remote flag, ESCO skills) are stored in a persistent Chroma vector database: one collection for the Djinni evaluation pool (6,000 postings) and one for live postings (2,000). `search_jobs` embeds the query and returns the nearest postings by cosine similarity, inside the user's role and location requirements. The ESCO skill vectors of the normalizer are cached next to the encoder. |
+| Agent orchestration | LangGraph state graphs (`src/p3_agent/single_agent.py`, `multi_agent.py`) with tool use, planning and per-request memory as described in Section 5; the verifier runs as a post-processing node. |
+| Serving | FastAPI (`/extract`, `/normalize`, `/search`, `/match`, `/health`) and a Streamlit app on the same matching service; `Dockerfile` builds the service. |
 
 * **Serving.** FastAPI (`src/api/app.py`: `/extract`, `/normalize`, `/search`, `/match`, `/health`) and a
   Streamlit demo (`src/ui/app.py`); `Dockerfile` builds the service. Models load once at start-up. Smoke test

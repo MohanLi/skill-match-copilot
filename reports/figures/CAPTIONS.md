@@ -70,3 +70,5 @@ Every figure exists as `<name>.png` (for slides/report) and `<name>.html` (inter
 | 64 | `p3_efficiency_sonnet.png` | Problem 3: LLM calls, cost and latency per resume for each approach (same model and tools). | src/p3_agent/evaluate.py |
 | 65 | `ops_dashboard.png` | Model Ops dashboard: share of phrases outside ESCO per period (new skills), unsupported-claim rate per evaluation run and API day with the 2 % alert line, live posting volume by department and the emerging-skills review queue. | src/monitoring/drift_report.py |
 | 66 | `eda04_top_esco_skills_live.png` | Most frequent ESCO skills extracted from this week's data/AI/ML postings by the champion pipeline (tagger → bi-encoder). | notebooks/04_eda_live_jobs |
+| 67 | `architecture.png` | Deployment architecture: the online request path (app, API, agents, tools, LLM wrapper, faithfulness checker, logs) and the scheduled jobs (ingest, training, drift report). | docs/architecture.md |
+| 68 | `p3_agent_workflows.png` | Problem 3 agent workflows: the single ReAct agent loop with the verifier (champion) and the planner → retriever → matcher → verifier chain (challenger). | src/p3_agent |
