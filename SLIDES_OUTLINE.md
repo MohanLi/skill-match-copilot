@@ -1,5 +1,8 @@
 # Slide outline — Skill-Match Copilot (15 minutes, ~14 slides)
 
+> Early planning outline from October, kept for history. The presentation the team submitted is a separate
+> PowerPoint file (ten minutes, twelve slides plus an appendix).
+
 Each slide lists its figure(s) from `reports/figures/` (PNG for slides, HTML to demo interactively), the
 one-sentence message, and speaker notes. Timings add up to 14 min, leaving a minute for the hand-over.
 Every number is traceable to `results/` (see `REPORT.md`).

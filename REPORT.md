@@ -1,12 +1,48 @@
-# Skill-Match Copilot — project report (draft)
+# Skill-Match Copilot — final report
 
 *ADSP 32018 NLP and Agentic AI · University of Chicago MS-ADS · Autumn 2026*
-*Mohan (Kevin) Li, Rachel (Yiran) Fu, Andy Jiang, William Niu — draft written from the build logs; every number below is traceable to a file under `results/`.*
 
-> **How to read this draft.** Sections follow the grading rubric: problem → data and EDA → the three NLP
-> problems (each with two competing approaches, a champion and a challenger) → model ops → conclusion.
-> Figures live in `reports/figures/` as PNG (for slides) and HTML (interactive); captions are in
-> `reports/figures/CAPTIONS.md`.
+**Authors:** Mohan (Kevin) Li, Rachel (Yiran) Fu, Andy Jiang, William Niu
+
+Code, prompts, pipelines and results: <https://github.com/MohanLi/skill-match-copilot>. Every number in this report
+is traceable to a file under `results/`; figures are in `reports/figures/` (PNG and interactive HTML, captions in
+`reports/figures/CAPTIONS.md`).
+
+## Abstract
+
+Job postings and resumes describe the same skills in different words, so keyword matching misses real matches, and a
+chatbot's explanation cannot be trusted unless it can be checked. Skill-Match Copilot ranks job postings for a resume
+and supports every reason with verbatim quotes. We split the task into three NLP problems, each solved with a champion
+and at least one challenger and measured on labeled data. **(1) Skill extraction** (span tagging): a fine-tuned JobBERT
+tagger reaches strict span F1 0.47 for skills and 0.63 for knowledge on SkillSpan (0.54 / 0.67 after longer training
+with constrained decoding, mean of five seeds), against 0.29 / 0.53 for a few-shot LLM, 7 % of whose phrases are not
+in the text. **(2) Normalization to ESCO** (entity linking with a reject option): a dense encoder (ConTeXT) reaches
+MAP 0.54 against 0.28 for BM25; about 40 % of real phrases have no ESCO label, and one tuned similarity threshold lifts
+joint accuracy from 34 % to 60 %, while LLM re-ranking adds at most 0.02 MAP. **(3) Agentic matching**: a single
+tool-using ReAct agent (LangGraph, Claude Haiku) ranks ten labeled jobs per resume with nDCG@10 0.96, against 0.89 for
+both a multi-agent pipeline and plain embedding similarity; a verifier that requires verbatim quotes takes the share of
+unsupported claims from 17.8 % to 0 %, at a total cost of about one cent per resume. Two follow-up checks temper these
+results: the better extractor does not change the ranking on 100 resumes, and a stricter semantic check estimates that
+82 % of displayed matches are supported on both sides (87 % with the check on). The system is served through FastAPI
+and Streamlit, with cached, logged and budget-capped LLM calls, versioned prompts, and monitoring of hallucinations and
+vocabulary drift. The main limitation is that the relevance labels are produced by LLMs, not by people.
+
+## Contents
+
+- **Abstract**
+- **1** · Problem and business framing
+- **2** · Data and exploratory analysis — 2.1 SkillSpan · 2.2 Skill-Extraction benchmark and ESCO · 2.3 Djinni jobs
+  and CVs · 2.4 Live postings · 2.5 Generated data
+- **3** · Problem 1 — skill extraction as span tagging
+- **4** · Problem 2 — normalizing phrases to ESCO (with a reject option)
+- **5** · Problem 3 — matching and explaining with a tool-using agent
+- **6** · Model ops — deployment architecture · maintenance plan
+- **7** · Conclusion — findings · limitations · next steps
+- **8** · Reproducibility
+- **9** · References, datasets and tools
+
+Sections 3–5 each compare a champion with at least one challenger, print the evaluation metrics, and end with the
+pros and cons of every approach.
 
 ---
 
@@ -62,6 +98,12 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
   frequent knowledge phrases are "English", "JavaScript", "Python", "Java" (`eda01_top_*`).
 * 19.7 % of sentences contain an anonymisation placeholder (`<ORGANIZATION>`, `<LOCATION>`), confirming the
   entity view (`eda01_entities`): named entities are already scrubbed, dates and numbers ("3+ years") remain.
+* The training split has a vocabulary of **8,219 distinct tokens**, and no value is missing in the token, tag or source
+  columns. The most frequent bigrams differ by source: tech ads talk about software development and experience, house
+  ads carry application boilerplate ("further information", "please contact") (`eda01_ngrams_tech_vs_house`).
+
+<p align="center"><img src="reports/figures/eda01_tokens_per_sentence.png" width="49%"> <img src="reports/figures/eda01_span_length_hist.png" width="49%"></p>
+<p align="center"><img src="reports/figures/eda01_pos_patterns.png" width="49%"> <img src="reports/figures/eda01_ngrams_tech_vs_house.png" width="49%"></p>
 
 ### 2.2 Skill-Extraction benchmark and ESCO (notebook 02, figures `eda02_*`)
 
@@ -74,6 +116,8 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
   staff"), so lexical matching is weak by construction (`eda02_esco_label_length`).
 * TECH sentences are shortest (median 10 tokens), HOUSE sentences longest (15–18 tokens); sentences carry
   1–3 phrases, a few list-style sentences 10+ (`eda02_sentence_length`, `eda02_spans_per_sentence`).
+
+<p align="center"><img src="reports/figures/eda02_label_status_by_subset.png" width="49%"> <img src="reports/figures/eda02_unmapped_terms.png" width="49%"></p>
 
 ### 2.3 Djinni jobs and CVs (notebook 03, figures `eda03_*`)
 
@@ -100,6 +144,9 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
 * The matching evaluation pool is a stratified sample of **6,000 postings** from the 10 largest categories
   (≥ 300 characters), and resumes are drawn from the same categories.
 
+<p align="center"><img src="reports/figures/eda03_umap_market_map.png" width="49%"> <img src="reports/figures/eda03_category_similarity.png" width="49%"></p>
+<p align="center"><img src="reports/figures/eda03_missing_values.png" width="49%"> <img src="reports/figures/eda03_wordclouds.png" width="49%"></p>
+
 ### 2.4 Live postings (notebook 04, figures `eda04_*`)
 
 * One daily snapshot holds **1,162,694 open postings** from seven applicant-tracking systems; Workday
@@ -118,6 +165,35 @@ Four public datasets and one live feed (`docs/data_schema.md` has the verified c
   HTML-formatted; Greenhouse delivers *escaped* HTML (`&lt;p&gt;`), which the cleaner now unescapes before
   parsing. Compensation fields are filled for 3.9 % of postings and the remote flag for 7 %, so the matcher
   cannot rely on structured metadata (`eda04_salary_missingness`).
+
+<p align="center"><img src="reports/figures/eda04_description_coverage_by_source.png" width="49%"> <img src="reports/figures/eda04_ai_role_families.png" width="49%"></p>
+
+### 2.5 Generated data (notebook 05, figures `eda05_*`)
+
+Four kinds of generated text enter the project; each was inspected for quality, diversity, bias and anomalies
+(`results/eda/generated_summary.json`).
+
+* **Synthetic training sentences** (TechWolf, used to fine-tune the in-house encoder): 138,260 sentences for 13,826
+  ESCO skills (10 per skill), median 15 words, almost no exact duplicates. They are fluent but **templated**: one
+  opening, "the ideal candidate", starts 8 % of them and the fifteen most frequent three-word openings start 40 %
+  (`eda05_synthetic_openings`); they are also uniformly short, unlike real job-ad sentences (`eda05_synthetic_length`).
+  This is a domain gap and a bias; training uses a batch sampler without duplicate skills, and all evaluation is on
+  human-annotated sentences.
+* **LLM extractions** (Problem 1 challenger): 3,877 phrases for 3,569 test sentences — 1.09 per sentence against
+  0.63 in the gold annotation, i.e. systematic over-generation (`eda05_llm_phrases_per_sentence`). **271 phrases
+  (7.0 %) do not occur verbatim in the sentence**: paraphrases presented as extractions. One response could not be
+  parsed.
+* **LLM re-ranking outputs** (Problem 2 challenger): on 926 sentences the selector keeps 3.4 candidates on average and
+  none for 1.4 %; **37 returned labels were not among the candidates** it was given — an invalid-output edge case that
+  the pipeline discards (`eda05_rtl_selected`).
+* **LLM fit labels and agent explanations** (Problem 3): the two LLM raters agree on 91 % of the 300 pairs (linear
+  κ 0.83) and never disagree by more than one level (`eda05_rater_agreement`). Agent fit scores drop sharply from
+  same-category jobs to related and random ones, and rise with the gold label (`eda05_fit_by_relation`, `eda05_fit_by_label`). Before
+  verification, **17.8 % of the agents' claims fail the quote check**; the reasons are mostly a skill that is not named
+  in the quoted text or a "missing" skill that the posting never asks for, and rarely an invented quote
+  (`eda05_unsupported_reasons`).
+
+<p align="center"><img src="reports/figures/eda05_synthetic_openings.png" width="49%"> <img src="reports/figures/eda05_unsupported_reasons.png" width="49%"></p>
 
 **Data-cleaning summary.** HTML → text with block-aware newlines (`src/utils/text.strip_html`), PII
 scrubbing (`src/utils/pii.py`), sentence splitting that keeps bullet items, de-duplication on
@@ -167,6 +243,16 @@ What the numbers say:
   disagreements on long verb-phrase skills, consistent with the EDA (median skill span 4 tokens).
 * Knowledge is easier than skills for every approach (short noun phrases vs long verb phrases), and the
   house source is harder than tech for knowledge (0.55 vs 0.67), matching its longer, more varied sentences.
+
+<p align="center"><img src="reports/figures/p1_f1_comparison_test.png" width="49%"> <img src="reports/figures/p1_false_positives_test.png" width="49%"></p>
+
+**Pros and cons.**
+
+| Approach | Pros | Cons |
+|---|---|---|
+| Fine-tuned JobBERT tagger (champion) | Best strict and loose F1; 39 ms per sentence on a CPU; returns exact spans, never a paraphrase; no API cost | Needs labeled data and about 1.5 hours of CPU training; boundary errors on long skill phrases |
+| Few-shot Claude Haiku (challenger) | No training; competitive recall on knowledge (0.68); changed by editing a prompt | Over-extracts on empty sentences (25–30 false spans per 100); 7 % of its phrases are not in the text; 754 ms and $0.13 per 1,000 sentences |
+| Dictionary lookup (baseline) | Instant and transparent | Cannot find unseen or reworded phrases (F1 0.11–0.21) |
 
 The five-seed study ran on a Colab T4 GPU with a different software environment from the original CPU pipeline (Colab versions recorded in `7ab109d`). With the same 4-epoch, seed-42 configuration, Colab test F1 was 0.4912 for skill and 0.6435 for knowledge (0.472 and 0.632 in the CPU table above), so all paired comparisons below use seed-matched Colab baselines. [Seed-42 reproduction scores](results/p1/repro_e4/repro_scores.json)
 
@@ -278,6 +364,18 @@ the in-house encoder; figures `p2_nil_threshold_sweep`, `p2_nil_results`):
   rejecting is rejecting some true mentions. The pipeline keeps the thresholded encoder as champion and
   surfaces the rejected phrases to the review queue (Section 6), where the LLM can be run on demand.
 
+<p align="center"><img src="reports/figures/p2_workrb_map_test.png" width="90%"></p>
+<p align="center"><img src="reports/figures/p2_nil_threshold_sweep.png" width="49%"> <img src="reports/figures/p2_nil_results.png" width="49%"></p>
+
+**Pros and cons.**
+
+| Approach | Pros | Cons |
+|---|---|---|
+| BM25 (baseline) | No model, instant | ESCO labels are verb phrases; a phrase like "k8s" shares no token with "Kubernetes" |
+| MiniLM fine-tuned in-house | Fully owned and reproducible; +0.06–0.08 test MAP over zero-shot after one CPU epoch | Below ConTeXT; trained on templated synthetic sentences (Section 2.5) |
+| ConTeXT encoder + similarity threshold (champion) | Best validation MAP; free; about 30 ms per phrase; the threshold nearly doubles joint accuracy | The threshold also rejects some true mentions (accuracy on mappable phrases 0.58 → 0.52) |
+| Retrieve-then-LLM (challenger) | Lifts a weak retriever (+0.09 MAP); more precise rejections (NIL precision 0.71 against 0.64) | At most +0.02 MAP on a strong retriever; about one second and $0.11 per 1,000 sentences |
+
 ---
 
 ## 5. Problem 3 — matching and explaining with a tool-using agent
@@ -357,6 +455,17 @@ What the numbers say:
   under $1 — but latency is 13–30 s per resume for the agentic arms versus 0.7 s for the baseline, which is
   why the baseline remains the first-pass ranker in the API and the agent is invoked for the top-k only.
 
+<p align="center"><img src="reports/figures/p3_ranking_quality_agent.png" width="90%"></p>
+<p align="center"><img src="reports/figures/p3_hallucination_agent.png" width="49%"> <img src="reports/figures/p3_efficiency_agent.png" width="49%"></p>
+
+**Pros and cons.**
+
+| Approach | Pros | Cons |
+|---|---|---|
+| Embedding baseline | 0.7 s, no LLM cost, ranks every job | No explanation; weakest at putting a strong fit first (MRR strong 0.70) |
+| Multi-agent pipeline + verifier (challenger) | Predictable, fixed flow; 40 % of the champion's cost; 0 % flagged claims | One LLM call orders all candidates at once and ranks no better than the baseline (0.887) |
+| Single ReAct agent + verifier (champion) | Best ranking (0.961); reads each posting with the tools; 0 % flagged claims | Slowest and dearest (8 LLM calls, 30 s, $0.010 per resume); the order of tool calls is not fixed |
+
 **Model ablation** — the same evaluation on the first 12 CVs with `claude-sonnet-5-5`
 (`results/p3/metrics_sonnet.csv`, same 12 CVs with Haiku in brackets):
 
@@ -433,7 +542,20 @@ exercised end to end (`results/monitoring/`, figure `ops_dashboard`).
     queue also exposes tagger noise to clean up ("hands-on", "and", "ownership").
 * **Spend**: LLM cost of the whole project ≈ $14.3 of the $25 budget (`logs/llm_calls.jsonl`): gold labels
   $7.4, Sonnet ablation $2.3, everything else with Haiku (P1 extractor, P2 re-ranking and reject decisions,
-  agents, silver set, smoke tests) ≈ $4.6.
+  agents, silver set, smoke tests) ≈ $4.6. The follow-up studies in Sections 3 and 5 were metered separately:
+  ≈ $21 against a $30 ceiling (`results/p3_ext/RESULT.md`).
+
+<p align="center"><img src="reports/figures/ops_dashboard.png" width="70%"></p>
+
+**Maintenance plan** (the full table is in `docs/architecture.md`):
+
+| Concern | What runs |
+|---|---|
+| Prompt updates and versioning | Prompts are YAML files with an explicit version, and every LLM call logs the prompt version it used. A prompt change must re-run the fixed evaluation sets before it is merged; the cache makes the unchanged parts free. `scripts/check_eval_replay.py` replays part of the saved Problem 3 evaluation from the cache and fails if a ranking changed. |
+| Model updates and fine-tuning | Champion–challenger gate. A retrained tagger replaces the champion only if dev strict F1 improves. A retrained or newly published encoder becomes the champion only if WorkRB validation MAP improves and nDCG@10 on the labelled set does not regress; the reject threshold is re-tuned for every encoder change. |
+| Monitoring hallucinations, drift and degradation | The quote checker runs on every match; the unsupported-claim rate is logged per request and aggregated per day, with an alert above 2 %. The weekly drift report tracks the share of phrases outside ESCO, the similarity of new postings to the tagger's training data, and posting volume per category. |
+| Feedback loops and human in the loop | Frequent phrases outside ESCO go to a review queue (`results/monitoring/emerging_skills.csv`); approved terms join a custom skill list and become training pairs for the encoder. A labelling sheet for human raters is generated with the fit pairs, so that a human pass can replace the LLM labels. Logging explicit user feedback from the UI (thumbs up / down) is planned, not built. |
+| Data refresh, privacy, cost | Live postings are re-pulled daily; ESCO is pinned at 1.1.0 and checked quarterly. E-mails, phones, URLs and handles are scrubbed before any LLM call. All LLM calls go through one wrapper with a disk cache and a hard budget stop. |
 
 ---
 
@@ -475,8 +597,28 @@ human-labelled subset to validate the LLM labels; newer ESCO; prompt-cached agen
 python scripts/download_assets.py        # on a machine that reaches huggingface.co (Kevin's Mac)
 python scripts/import_transfer.py        # in the build workspace
 scripts/run_stages.sh                    # resumable: every stage writes logs/runs/<stage>.done
-python -m pytest tests                   # 33 tests
+python -m pytest tests                   # 156 tests; no models, API key or network needed
 ```
 
 Every results table has a `.meta.json` sibling with the git commit, timestamp and configuration; every
-figure has a caption in `reports/figures/CAPTIONS.md`; `PROGRESS.md` is the build log.
+figure has a caption in `reports/figures/CAPTIONS.md`; `PROGRESS.md` is the build log. `requirements-lock.txt` pins
+the exact package versions the results were produced with.
+
+---
+
+## 9. References, datasets and tools
+
+Full list with links and licences: [`REFERENCES.md`](REFERENCES.md).
+
+* **Datasets.** SkillSpan (Zhang, Jensen, Sonniks & Plank, NAACL 2022); Skill-Extraction benchmark TECH / HOUSE /
+  TECHWOLF (Decorte et al., RecSys in HR 2022), read through WorkRB; Synthetic ESCO skill sentences (Decorte et al.,
+  2023, arXiv:2307.10778); ESCO v1.1.0 (European Commission, 2022); Djinni recruitment dataset (lang-uk, 2024);
+  open-apply-jobs daily snapshots (Gao, 2025–2026).
+* **Models.** `jjzha/jobbert-base-cased`; `TechWolf/ConTeXT-Skill-Extraction-base`;
+  `sentence-transformers/all-MiniLM-L6-v2`; Anthropic Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5; spaCy
+  `en_core_web_sm`.
+* **Tools.** LangGraph, Chroma, FastAPI, Streamlit, WorkRB, Hugging Face `transformers`, `datasets` and
+  `sentence-transformers`, seqeval, Plotly, UMAP-learn; Google Colab (T4 GPU) for the five-seed tagger study.
+* **Reused code, prompts and ideas.** The retrieve-then-LLM model follows WorkRB's model interface; the span
+  definitions in the extraction prompt follow the SkillSpan annotation guidelines; the LLM-versus-supervised question
+  for extraction follows Nguyen et al. (NLP4HR 2024). All prompts are our own and are versioned in `prompts/`.
