@@ -1,0 +1,75 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 4724.85it/s]
+[transformers] [1mBertForTokenClassification LOAD REPORT[0m from: jjzha/jobbert-base-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  step 25/1200 loss 0.9925 lr 6.25e-06 elapsed 0.1 min
+  step 50/1200 loss 0.5020 lr 1.25e-05 elapsed 0.2 min
+  step 75/1200 loss 0.2540 lr 1.88e-05 elapsed 0.2 min
+  step 100/1200 loss 0.1771 lr 2.50e-05 elapsed 0.3 min
+  step 125/1200 loss 0.1513 lr 2.99e-05 elapsed 0.3 min
+  step 150/1200 loss 0.1131 lr 2.92e-05 elapsed 0.4 min
+  step 175/1200 loss 0.0754 lr 2.85e-05 elapsed 0.4 min
+  step 200/1200 loss 0.1391 lr 2.78e-05 elapsed 0.5 min
+  step 225/1200 loss 0.0738 lr 2.71e-05 elapsed 0.6 min
+  step 250/1200 loss 0.0806 lr 2.64e-05 elapsed 0.6 min
+  step 275/1200 loss 0.0840 lr 2.57e-05 elapsed 0.7 min
+  step 300/1200 loss 0.0744 lr 2.50e-05 elapsed 0.7 min
+epoch 1: dev P 0.5203 R 0.6084 F1 0.5609 (0.7 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.34s/it]
+  step 325/1200 loss 0.0516 lr 2.43e-05 elapsed 0.9 min
+  step 350/1200 loss 0.0466 lr 2.36e-05 elapsed 1.0 min
+  step 375/1200 loss 0.0771 lr 2.29e-05 elapsed 1.0 min
+  step 400/1200 loss 0.0463 lr 2.22e-05 elapsed 1.1 min
+  step 425/1200 loss 0.0480 lr 2.15e-05 elapsed 1.2 min
+  step 450/1200 loss 0.0721 lr 2.08e-05 elapsed 1.2 min
+  step 475/1200 loss 0.0542 lr 2.01e-05 elapsed 1.3 min
+  step 500/1200 loss 0.0433 lr 1.94e-05 elapsed 1.3 min
+  step 525/1200 loss 0.0382 lr 1.88e-05 elapsed 1.3 min
+  step 550/1200 loss 0.0414 lr 1.81e-05 elapsed 1.4 min
+  step 575/1200 loss 0.0652 lr 1.74e-05 elapsed 1.5 min
+  step 600/1200 loss 0.0550 lr 1.67e-05 elapsed 1.5 min
+epoch 2: dev P 0.5269 R 0.6532 F1 0.5833 (0.7 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.56s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.56s/it]
+  step 625/1200 loss 0.0263 lr 1.60e-05 elapsed 1.7 min
+  step 650/1200 loss 0.0280 lr 1.53e-05 elapsed 1.7 min
+  step 675/1200 loss 0.0212 lr 1.46e-05 elapsed 1.8 min
+  step 700/1200 loss 0.0164 lr 1.39e-05 elapsed 1.8 min
+  step 725/1200 loss 0.0311 lr 1.32e-05 elapsed 1.9 min
+  step 750/1200 loss 0.0229 lr 1.25e-05 elapsed 1.9 min
+  step 775/1200 loss 0.0178 lr 1.18e-05 elapsed 2.0 min
+  step 800/1200 loss 0.0385 lr 1.11e-05 elapsed 2.0 min
+  step 825/1200 loss 0.0207 lr 1.04e-05 elapsed 2.1 min
+  step 850/1200 loss 0.0291 lr 9.72e-06 elapsed 2.2 min
+  step 875/1200 loss 0.0224 lr 9.03e-06 elapsed 2.2 min
+  step 900/1200 loss 0.0218 lr 8.33e-06 elapsed 2.3 min
+epoch 3: dev P 0.5492 R 0.6532 F1 0.5967 (0.7 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.60s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.60s/it]
+  step 925/1200 loss 0.0144 lr 7.64e-06 elapsed 2.4 min
+  step 950/1200 loss 0.0152 lr 6.94e-06 elapsed 2.5 min
+  step 975/1200 loss 0.0169 lr 6.25e-06 elapsed 2.5 min
+  step 1000/1200 loss 0.0111 lr 5.56e-06 elapsed 2.6 min
+  step 1025/1200 loss 0.0121 lr 4.86e-06 elapsed 2.6 min
+  step 1050/1200 loss 0.0111 lr 4.17e-06 elapsed 2.7 min
+  step 1075/1200 loss 0.0157 lr 3.47e-06 elapsed 2.8 min
+  step 1100/1200 loss 0.0134 lr 2.78e-06 elapsed 2.8 min
+  step 1125/1200 loss 0.0137 lr 2.08e-06 elapsed 2.9 min
+  step 1150/1200 loss 0.0128 lr 1.39e-06 elapsed 2.9 min
+  step 1175/1200 loss 0.0134 lr 6.94e-07 elapsed 3.0 min
+  step 1200/1200 loss 0.0142 lr 0.00e+00 elapsed 3.0 min
+epoch 4: dev P 0.5631 R 0.6532 F1 0.6048 (0.7 min)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]
+{"eval_precision": 0.5631, "eval_recall": 0.6532, "eval_f1": 0.6048} train_time=3.1 min
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2409.48it/s]
+wrote repro_e4_knowledge_seed42_dev.jsonl (4.1 ms/sentence)
+wrote repro_e4_knowledge_seed42_test.jsonl (4.4 ms/sentence)

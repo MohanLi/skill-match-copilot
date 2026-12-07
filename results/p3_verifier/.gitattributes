@@ -1,0 +1,2 @@
+# Preserve the archived audit script byte-for-byte.
+p3_verifier_gap.py -text

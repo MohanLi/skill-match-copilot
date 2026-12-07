@@ -1,0 +1,123 @@
+{
+  "original": {
+    "n": 300,
+    "agreements": 273,
+    "agreement": 0.91,
+    "confusion_rows_primary": [
+      [
+        189,
+        20,
+        0
+      ],
+      [
+        1,
+        72,
+        3
+      ],
+      [
+        0,
+        3,
+        12
+      ]
+    ],
+    "kappa": {
+      "unweighted": 0.8109464348231998,
+      "linear": 0.8341183698545975,
+      "quadratic": 0.8667763157894737
+    },
+    "adjudications": 27,
+    "fallback_ids": [
+      "djinni-cv-70150__djinni-job-84953"
+    ],
+    "final_counts": [
+      205,
+      82,
+      13
+    ],
+    "final_percent": [
+      68.33333333333333,
+      27.333333333333332,
+      4.333333333333333
+    ]
+  },
+  "new": {
+    "n": 700,
+    "agreements": 620,
+    "agreement": 0.8857142857142857,
+    "confusion_rows_primary": [
+      [
+        428,
+        54,
+        1
+      ],
+      [
+        5,
+        161,
+        14
+      ],
+      [
+        0,
+        6,
+        31
+      ]
+    ],
+    "kappa": {
+      "unweighted": 0.7660613504108548,
+      "linear": 0.7957625226030013,
+      "quadratic": 0.8359202024309792
+    },
+    "adjudications": 80,
+    "fallback_ids": [],
+    "final_counts": [
+      468,
+      197,
+      35
+    ],
+    "final_percent": [
+      66.85714285714286,
+      28.142857142857142,
+      5.0
+    ]
+  },
+  "combined": {
+    "n": 1000,
+    "agreements": 893,
+    "agreement": 0.893,
+    "confusion_rows_primary": [
+      [
+        617,
+        74,
+        1
+      ],
+      [
+        6,
+        233,
+        17
+      ],
+      [
+        0,
+        9,
+        43
+      ]
+    ],
+    "kappa": {
+      "unweighted": 0.7792977129467674,
+      "linear": 0.8069442855508523,
+      "quadratic": 0.8447730864755023
+    },
+    "adjudications": 107,
+    "fallback_ids": [
+      "djinni-cv-70150__djinni-job-84953"
+    ],
+    "final_counts": [
+      673,
+      279,
+      48
+    ],
+    "final_percent": [
+      67.3,
+      27.9,
+      4.8
+    ]
+  }
+}

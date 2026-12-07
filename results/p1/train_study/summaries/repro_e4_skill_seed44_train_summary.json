@@ -1,0 +1,57 @@
+{
+  "column": "skill",
+  "labels": [
+    "O",
+    "B-SKILL",
+    "I-SKILL"
+  ],
+  "seed": 44,
+  "base_model": "jjzha/jobbert-base-cased",
+  "device": "cuda",
+  "epochs": 4,
+  "lr": 3e-05,
+  "batch_size": 16,
+  "max_length": 128,
+  "n_train": 4800,
+  "n_dev": 3174,
+  "subsample": 0,
+  "train_time_s": 192.5,
+  "dev_best": {
+    "eval_precision": 0.4571,
+    "eval_recall": 0.5682,
+    "eval_f1": 0.5067
+  },
+  "dev_history": [
+    {
+      "eval_precision": 0.3517,
+      "eval_recall": 0.4056,
+      "eval_f1": 0.3767,
+      "epoch": 1.0,
+      "epoch_time_s": 44.2
+    },
+    {
+      "eval_precision": 0.4438,
+      "eval_recall": 0.4981,
+      "eval_f1": 0.4694,
+      "epoch": 2.0,
+      "epoch_time_s": 42.3
+    },
+    {
+      "eval_precision": 0.4571,
+      "eval_recall": 0.5682,
+      "eval_f1": 0.5067,
+      "epoch": 3.0,
+      "epoch_time_s": 43.8
+    },
+    {
+      "eval_precision": 0.4604,
+      "eval_recall": 0.5486,
+      "eval_f1": 0.5006,
+      "epoch": 4.0,
+      "epoch_time_s": 42.4
+    }
+  ],
+  "best_epoch": 3,
+  "git_commit": "dd9dc9e",
+  "finished_utc": "2026-11-30T21:09:06Z"
+}

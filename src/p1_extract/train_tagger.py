@@ -30,6 +30,19 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
 
 
+def prediction_splits(value: str) -> tuple[str, ...]:
+    splits = tuple(part.strip() for part in value.split(","))
+    if not set(splits) <= {"dev", "test"} or len(set(splits)) != len(splits):
+        raise argparse.ArgumentTypeError("use dev, test or dev,test without repetitions")
+    return splits
+
+
+def prediction_rows(splits, column, dev, subsample):
+    for split in splits:
+        rows = dev if split == "dev" else records_with_labels(split, column)
+        yield split, rows[:max(50, subsample // 4)] if subsample else rows
+
+
 def main() -> None:
     cfg = models_cfg()["p1_extract"]
     ap = argparse.ArgumentParser()
@@ -43,11 +56,12 @@ def main() -> None:
     ap.add_argument("--subsample", type=int, default=0, help="use only N train sentences (smoke test)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--tag", default="tagger", help="name prefix for prediction files")
+    ap.add_argument("--pred-splits", type=prediction_splits, default="dev,test",
+                    help="comma-separated splits to export (default: dev,test)")
     args = ap.parse_args()
 
-    from datasets import Dataset
     from transformers import AutoModelForTokenClassification, AutoTokenizer
-    from seqeval.metrics import classification_report, f1_score, precision_score, recall_score
+    from seqeval.metrics import f1_score, precision_score, recall_score
 
     torch.set_num_threads(cpu_threads())
     set_seed(args.seed)
@@ -64,10 +78,9 @@ def main() -> None:
 
         train = records_with_labels("train", column)
         dev = records_with_labels("dev", column)
-        test = records_with_labels("test", column)
         if args.subsample:
             random.Random(args.seed).shuffle(train)
-            train, dev, test = train[: args.subsample], dev[: max(50, args.subsample // 4)], test[: max(50, args.subsample // 4)]
+            train, dev = train[: args.subsample], dev[: max(50, args.subsample // 4)]
 
         tok = AutoTokenizer.from_pretrained(args.base_model)
         model = AutoModelForTokenClassification.from_pretrained(args.base_model, num_labels=len(labels), id2label=id2label, label2id=label2id, ignore_mismatched_sizes=True)
@@ -181,7 +194,7 @@ def main() -> None:
         from .predict import Tagger
 
         tagger = Tagger(str(out_dir), device=device)
-        for split_name, rows in [("dev", dev), ("test", test)]:
+        for split_name, rows in prediction_rows(args.pred_splits, column, dev, args.subsample):
             t1 = time.time()
             preds = tagger.tag_batch([r["tokens"] for r in rows], max_length=args.max_length)
             lat = (time.time() - t1) / max(1, len(rows)) * 1000

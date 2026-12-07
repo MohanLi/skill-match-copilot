@@ -1,0 +1,1001 @@
+pair_id,cv_id,cv_category,job_id,job_category,relation,pool_position
+djinni-cv-28678__djinni-job-1715,djinni-cv-28678,DevOps,djinni-job-1715,Marketing,random,0
+djinni-cv-28678__djinni-job-50601,djinni-cv-28678,DevOps,djinni-job-50601,Java,related,1
+djinni-cv-28678__djinni-job-50356,djinni-cv-28678,DevOps,djinni-job-50356,Java,related,2
+djinni-cv-28678__djinni-job-4647,djinni-cv-28678,DevOps,djinni-job-4647,QA Automation,random,3
+djinni-cv-28678__djinni-job-104660,djinni-cv-28678,DevOps,djinni-job-104660,DevOps,same,4
+djinni-cv-28678__djinni-job-29246,djinni-cv-28678,DevOps,djinni-job-29246,DevOps,same,5
+djinni-cv-28678__djinni-job-93578,djinni-cv-28678,DevOps,djinni-job-93578,Marketing,random,6
+djinni-cv-28678__djinni-job-66586,djinni-cv-28678,DevOps,djinni-job-66586,Java,related,7
+djinni-cv-28678__djinni-job-68432,djinni-cv-28678,DevOps,djinni-job-68432,DevOps,same,8
+djinni-cv-28678__djinni-job-110831,djinni-cv-28678,DevOps,djinni-job-110831,DevOps,same,9
+djinni-cv-28988__djinni-job-25235,djinni-cv-28988,DevOps,djinni-job-25235,DevOps,same,0
+djinni-cv-28988__djinni-job-5259,djinni-cv-28988,DevOps,djinni-job-5259,Node.js,random,1
+djinni-cv-28988__djinni-job-69930,djinni-cv-28988,DevOps,djinni-job-69930,Java,related,2
+djinni-cv-28988__djinni-job-87038,djinni-cv-28988,DevOps,djinni-job-87038,Other,related,3
+djinni-cv-28988__djinni-job-130668,djinni-cv-28988,DevOps,djinni-job-130668,Java,related,4
+djinni-cv-28988__djinni-job-68383,djinni-cv-28988,DevOps,djinni-job-68383,DevOps,same,5
+djinni-cv-28988__djinni-job-67884,djinni-cv-28988,DevOps,djinni-job-67884,.NET,random,6
+djinni-cv-28988__djinni-job-26163,djinni-cv-28988,DevOps,djinni-job-26163,DevOps,same,7
+djinni-cv-28988__djinni-job-85842,djinni-cv-28988,DevOps,djinni-job-85842,Node.js,random,8
+djinni-cv-28988__djinni-job-129582,djinni-cv-28988,DevOps,djinni-job-129582,DevOps,same,9
+djinni-cv-27425__djinni-job-36138,djinni-cv-27425,DevOps,djinni-job-36138,Node.js,random,0
+djinni-cv-27425__djinni-job-120888,djinni-cv-27425,DevOps,djinni-job-120888,DevOps,same,1
+djinni-cv-27425__djinni-job-117580,djinni-cv-27425,DevOps,djinni-job-117580,Java,related,2
+djinni-cv-27425__djinni-job-104002,djinni-cv-27425,DevOps,djinni-job-104002,Other,related,3
+djinni-cv-27425__djinni-job-36253,djinni-cv-27425,DevOps,djinni-job-36253,.NET,random,4
+djinni-cv-27425__djinni-job-26476,djinni-cv-27425,DevOps,djinni-job-26476,DevOps,same,5
+djinni-cv-27425__djinni-job-77954,djinni-cv-27425,DevOps,djinni-job-77954,DevOps,same,6
+djinni-cv-27425__djinni-job-118180,djinni-cv-27425,DevOps,djinni-job-118180,Java,related,7
+djinni-cv-27425__djinni-job-25470,djinni-cv-27425,DevOps,djinni-job-25470,DevOps,same,8
+djinni-cv-27425__djinni-job-121973,djinni-cv-27425,DevOps,djinni-job-121973,PHP,random,9
+djinni-cv-30477__djinni-job-127688,djinni-cv-30477,Marketing,djinni-job-127688,QA Automation,random,0
+djinni-cv-30477__djinni-job-1006,djinni-cv-30477,Marketing,djinni-job-1006,Marketing,same,1
+djinni-cv-30477__djinni-job-137681,djinni-cv-30477,Marketing,djinni-job-137681,Java,related,2
+djinni-cv-30477__djinni-job-45525,djinni-cv-30477,Marketing,djinni-job-45525,Other,related,3
+djinni-cv-30477__djinni-job-45248,djinni-cv-30477,Marketing,djinni-job-45248,DevOps,random,4
+djinni-cv-30477__djinni-job-50094,djinni-cv-30477,Marketing,djinni-job-50094,Java,related,5
+djinni-cv-30477__djinni-job-16520,djinni-cv-30477,Marketing,djinni-job-16520,Marketing,same,6
+djinni-cv-30477__djinni-job-15880,djinni-cv-30477,Marketing,djinni-job-15880,Marketing,same,7
+djinni-cv-30477__djinni-job-134827,djinni-cv-30477,Marketing,djinni-job-134827,JavaScript,random,8
+djinni-cv-30477__djinni-job-129946,djinni-cv-30477,Marketing,djinni-job-129946,Marketing,same,9
+djinni-cv-109824__djinni-job-54244,djinni-cv-109824,Marketing,djinni-job-54244,Java,related,0
+djinni-cv-109824__djinni-job-129860,djinni-cv-109824,Marketing,djinni-job-129860,Marketing,same,1
+djinni-cv-109824__djinni-job-24362,djinni-cv-109824,Marketing,djinni-job-24362,DevOps,random,2
+djinni-cv-109824__djinni-job-56284,djinni-cv-109824,Marketing,djinni-job-56284,Marketing,same,3
+djinni-cv-109824__djinni-job-129112,djinni-cv-109824,Marketing,djinni-job-129112,Marketing,same,4
+djinni-cv-109824__djinni-job-48739,djinni-cv-109824,Marketing,djinni-job-48739,Java,related,5
+djinni-cv-109824__djinni-job-137681,djinni-cv-109824,Marketing,djinni-job-137681,Java,related,6
+djinni-cv-109824__djinni-job-1563,djinni-cv-109824,Marketing,djinni-job-1563,Node.js,random,7
+djinni-cv-109824__djinni-job-76054,djinni-cv-109824,Marketing,djinni-job-76054,QA,random,8
+djinni-cv-109824__djinni-job-135560,djinni-cv-109824,Marketing,djinni-job-135560,Marketing,same,9
+djinni-cv-124531__djinni-job-16484,djinni-cv-124531,Marketing,djinni-job-16484,Marketing,same,0
+djinni-cv-124531__djinni-job-129819,djinni-cv-124531,Marketing,djinni-job-129819,Marketing,same,1
+djinni-cv-124531__djinni-job-56961,djinni-cv-124531,Marketing,djinni-job-56961,QA,random,2
+djinni-cv-124531__djinni-job-116442,djinni-cv-124531,Marketing,djinni-job-116442,Java,related,3
+djinni-cv-124531__djinni-job-133023,djinni-cv-124531,Marketing,djinni-job-133023,JavaScript,random,4
+djinni-cv-124531__djinni-job-127009,djinni-cv-124531,Marketing,djinni-job-127009,Java,related,5
+djinni-cv-124531__djinni-job-27217,djinni-cv-124531,Marketing,djinni-job-27217,Marketing,same,6
+djinni-cv-124531__djinni-job-61114,djinni-cv-124531,Marketing,djinni-job-61114,Java,related,7
+djinni-cv-124531__djinni-job-141380,djinni-cv-124531,Marketing,djinni-job-141380,PHP,random,8
+djinni-cv-124531__djinni-job-42304,djinni-cv-124531,Marketing,djinni-job-42304,Marketing,same,9
+djinni-cv-81405__djinni-job-53559,djinni-cv-81405,JavaScript,djinni-job-53559,JavaScript,same,0
+djinni-cv-81405__djinni-job-197,djinni-cv-81405,JavaScript,djinni-job-197,Other,random,1
+djinni-cv-81405__djinni-job-8857,djinni-cv-81405,JavaScript,djinni-job-8857,Node.js,related,2
+djinni-cv-81405__djinni-job-76004,djinni-cv-81405,JavaScript,djinni-job-76004,QA,random,3
+djinni-cv-81405__djinni-job-38800,djinni-cv-81405,JavaScript,djinni-job-38800,PHP,related,4
+djinni-cv-81405__djinni-job-34253,djinni-cv-81405,JavaScript,djinni-job-34253,JavaScript,same,5
+djinni-cv-81405__djinni-job-117572,djinni-cv-81405,JavaScript,djinni-job-117572,Java,random,6
+djinni-cv-81405__djinni-job-63562,djinni-cv-81405,JavaScript,djinni-job-63562,PHP,related,7
+djinni-cv-81405__djinni-job-30792,djinni-cv-81405,JavaScript,djinni-job-30792,JavaScript,same,8
+djinni-cv-81405__djinni-job-141305,djinni-cv-81405,JavaScript,djinni-job-141305,JavaScript,same,9
+djinni-cv-79928__djinni-job-59954,djinni-cv-79928,JavaScript,djinni-job-59954,Node.js,related,0
+djinni-cv-79928__djinni-job-76794,djinni-cv-79928,JavaScript,djinni-job-76794,JavaScript,same,1
+djinni-cv-79928__djinni-job-100876,djinni-cv-79928,JavaScript,djinni-job-100876,Marketing,random,2
+djinni-cv-79928__djinni-job-15218,djinni-cv-79928,JavaScript,djinni-job-15218,DevOps,random,3
+djinni-cv-79928__djinni-job-69680,djinni-cv-79928,JavaScript,djinni-job-69680,JavaScript,same,4
+djinni-cv-79928__djinni-job-36121,djinni-cv-79928,JavaScript,djinni-job-36121,JavaScript,same,5
+djinni-cv-79928__djinni-job-114725,djinni-cv-79928,JavaScript,djinni-job-114725,PHP,related,6
+djinni-cv-79928__djinni-job-37981,djinni-cv-79928,JavaScript,djinni-job-37981,Node.js,related,7
+djinni-cv-79928__djinni-job-85156,djinni-cv-79928,JavaScript,djinni-job-85156,.NET,random,8
+djinni-cv-79928__djinni-job-113271,djinni-cv-79928,JavaScript,djinni-job-113271,JavaScript,same,9
+djinni-cv-47119__djinni-job-71827,djinni-cv-47119,JavaScript,djinni-job-71827,JavaScript,same,0
+djinni-cv-47119__djinni-job-36747,djinni-cv-47119,JavaScript,djinni-job-36747,Node.js,related,1
+djinni-cv-47119__djinni-job-111855,djinni-cv-47119,JavaScript,djinni-job-111855,JavaScript,same,2
+djinni-cv-47119__djinni-job-54336,djinni-cv-47119,JavaScript,djinni-job-54336,Java,random,3
+djinni-cv-47119__djinni-job-27839,djinni-cv-47119,JavaScript,djinni-job-27839,PHP,related,4
+djinni-cv-47119__djinni-job-120942,djinni-cv-47119,JavaScript,djinni-job-120942,Node.js,related,5
+djinni-cv-47119__djinni-job-26435,djinni-cv-47119,JavaScript,djinni-job-26435,DevOps,random,6
+djinni-cv-47119__djinni-job-72565,djinni-cv-47119,JavaScript,djinni-job-72565,JavaScript,same,7
+djinni-cv-47119__djinni-job-70281,djinni-cv-47119,JavaScript,djinni-job-70281,.NET,random,8
+djinni-cv-47119__djinni-job-99239,djinni-cv-47119,JavaScript,djinni-job-99239,JavaScript,same,9
+djinni-cv-7960__djinni-job-55454,djinni-cv-7960,.NET,djinni-job-55454,PHP,random,0
+djinni-cv-7960__djinni-job-29457,djinni-cv-7960,.NET,djinni-job-29457,Other,related,1
+djinni-cv-7960__djinni-job-114811,djinni-cv-7960,.NET,djinni-job-114811,.NET,same,2
+djinni-cv-7960__djinni-job-70281,djinni-cv-7960,.NET,djinni-job-70281,.NET,same,3
+djinni-cv-7960__djinni-job-85156,djinni-cv-7960,.NET,djinni-job-85156,.NET,same,4
+djinni-cv-7960__djinni-job-96375,djinni-cv-7960,.NET,djinni-job-96375,QA,random,5
+djinni-cv-7960__djinni-job-38288,djinni-cv-7960,.NET,djinni-job-38288,.NET,same,6
+djinni-cv-7960__djinni-job-71824,djinni-cv-7960,.NET,djinni-job-71824,JavaScript,related,7
+djinni-cv-7960__djinni-job-106688,djinni-cv-7960,.NET,djinni-job-106688,Other,related,8
+djinni-cv-7960__djinni-job-137489,djinni-cv-7960,.NET,djinni-job-137489,QA,random,9
+djinni-cv-164185__djinni-job-24375,djinni-cv-164185,.NET,djinni-job-24375,DevOps,random,0
+djinni-cv-164185__djinni-job-132449,djinni-cv-164185,.NET,djinni-job-132449,Other,related,1
+djinni-cv-164185__djinni-job-27751,djinni-cv-164185,.NET,djinni-job-27751,Other,related,2
+djinni-cv-164185__djinni-job-108361,djinni-cv-164185,.NET,djinni-job-108361,.NET,same,3
+djinni-cv-164185__djinni-job-29919,djinni-cv-164185,.NET,djinni-job-29919,Other,related,4
+djinni-cv-164185__djinni-job-7108,djinni-cv-164185,.NET,djinni-job-7108,DevOps,random,5
+djinni-cv-164185__djinni-job-16104,djinni-cv-164185,.NET,djinni-job-16104,.NET,same,6
+djinni-cv-164185__djinni-job-13879,djinni-cv-164185,.NET,djinni-job-13879,.NET,same,7
+djinni-cv-164185__djinni-job-59423,djinni-cv-164185,.NET,djinni-job-59423,.NET,same,8
+djinni-cv-164185__djinni-job-96494,djinni-cv-164185,.NET,djinni-job-96494,QA,random,9
+djinni-cv-48345__djinni-job-112652,djinni-cv-48345,.NET,djinni-job-112652,JavaScript,related,0
+djinni-cv-48345__djinni-job-67866,djinni-cv-48345,.NET,djinni-job-67866,.NET,same,1
+djinni-cv-48345__djinni-job-132833,djinni-cv-48345,.NET,djinni-job-132833,.NET,same,2
+djinni-cv-48345__djinni-job-65658,djinni-cv-48345,.NET,djinni-job-65658,Marketing,random,3
+djinni-cv-48345__djinni-job-41819,djinni-cv-48345,.NET,djinni-job-41819,Other,related,4
+djinni-cv-48345__djinni-job-87718,djinni-cv-48345,.NET,djinni-job-87718,PHP,random,5
+djinni-cv-48345__djinni-job-66019,djinni-cv-48345,.NET,djinni-job-66019,Other,related,6
+djinni-cv-48345__djinni-job-68037,djinni-cv-48345,.NET,djinni-job-68037,.NET,same,7
+djinni-cv-48345__djinni-job-120916,djinni-cv-48345,.NET,djinni-job-120916,.NET,same,8
+djinni-cv-48345__djinni-job-75678,djinni-cv-48345,.NET,djinni-job-75678,QA,random,9
+djinni-cv-119381__djinni-job-52163,djinni-cv-119381,Node.js,djinni-job-52163,JavaScript,related,0
+djinni-cv-119381__djinni-job-67616,djinni-cv-119381,Node.js,djinni-job-67616,Node.js,same,1
+djinni-cv-119381__djinni-job-95520,djinni-cv-119381,Node.js,djinni-job-95520,QA Automation,random,2
+djinni-cv-119381__djinni-job-36044,djinni-cv-119381,Node.js,djinni-job-36044,PHP,random,3
+djinni-cv-119381__djinni-job-135164,djinni-cv-119381,Node.js,djinni-job-135164,Node.js,same,4
+djinni-cv-119381__djinni-job-36458,djinni-cv-119381,Node.js,djinni-job-36458,Node.js,same,5
+djinni-cv-119381__djinni-job-111951,djinni-cv-119381,Node.js,djinni-job-111951,JavaScript,related,6
+djinni-cv-119381__djinni-job-36350,djinni-cv-119381,Node.js,djinni-job-36350,Node.js,same,7
+djinni-cv-119381__djinni-job-35602,djinni-cv-119381,Node.js,djinni-job-35602,JavaScript,related,8
+djinni-cv-119381__djinni-job-74370,djinni-cv-119381,Node.js,djinni-job-74370,PHP,random,9
+djinni-cv-120581__djinni-job-25661,djinni-cv-120581,Node.js,djinni-job-25661,DevOps,random,0
+djinni-cv-120581__djinni-job-121396,djinni-cv-120581,Node.js,djinni-job-121396,Node.js,same,1
+djinni-cv-120581__djinni-job-3763,djinni-cv-120581,Node.js,djinni-job-3763,Node.js,same,2
+djinni-cv-120581__djinni-job-101071,djinni-cv-120581,Node.js,djinni-job-101071,Other,random,3
+djinni-cv-120581__djinni-job-50191,djinni-cv-120581,Node.js,djinni-job-50191,Java,related,4
+djinni-cv-120581__djinni-job-37376,djinni-cv-120581,Node.js,djinni-job-37376,Node.js,same,5
+djinni-cv-120581__djinni-job-82859,djinni-cv-120581,Node.js,djinni-job-82859,QA Automation,random,6
+djinni-cv-120581__djinni-job-62301,djinni-cv-120581,Node.js,djinni-job-62301,Node.js,same,7
+djinni-cv-120581__djinni-job-69206,djinni-cv-120581,Node.js,djinni-job-69206,JavaScript,related,8
+djinni-cv-120581__djinni-job-49735,djinni-cv-120581,Node.js,djinni-job-49735,Java,related,9
+djinni-cv-119860__djinni-job-14990,djinni-cv-119860,Node.js,djinni-job-14990,Java,related,0
+djinni-cv-119860__djinni-job-100595,djinni-cv-119860,Node.js,djinni-job-100595,QA,random,1
+djinni-cv-119860__djinni-job-9332,djinni-cv-119860,Node.js,djinni-job-9332,Node.js,same,2
+djinni-cv-119860__djinni-job-120989,djinni-cv-119860,Node.js,djinni-job-120989,Node.js,same,3
+djinni-cv-119860__djinni-job-8899,djinni-cv-119860,Node.js,djinni-job-8899,Node.js,same,4
+djinni-cv-119860__djinni-job-141599,djinni-cv-119860,Node.js,djinni-job-141599,.NET,random,5
+djinni-cv-119860__djinni-job-57340,djinni-cv-119860,Node.js,djinni-job-57340,JavaScript,related,6
+djinni-cv-119860__djinni-job-126943,djinni-cv-119860,Node.js,djinni-job-126943,JavaScript,related,7
+djinni-cv-119860__djinni-job-26274,djinni-cv-119860,Node.js,djinni-job-26274,DevOps,random,8
+djinni-cv-119860__djinni-job-59309,djinni-cv-119860,Node.js,djinni-job-59309,Node.js,same,9
+djinni-cv-70150__djinni-job-50565,djinni-cv-70150,Java,djinni-job-50565,Java,same,0
+djinni-cv-70150__djinni-job-18963,djinni-cv-70150,Java,djinni-job-18963,Other,related,1
+djinni-cv-70150__djinni-job-66461,djinni-cv-70150,Java,djinni-job-66461,Other,related,2
+djinni-cv-70150__djinni-job-50265,djinni-cv-70150,Java,djinni-job-50265,Java,same,3
+djinni-cv-70150__djinni-job-70198,djinni-cv-70150,Java,djinni-job-70198,Java,same,4
+djinni-cv-70150__djinni-job-77772,djinni-cv-70150,Java,djinni-job-77772,Other,related,5
+djinni-cv-70150__djinni-job-84953,djinni-cv-70150,Java,djinni-job-84953,.NET,random,6
+djinni-cv-70150__djinni-job-74443,djinni-cv-70150,Java,djinni-job-74443,PHP,random,7
+djinni-cv-70150__djinni-job-50728,djinni-cv-70150,Java,djinni-job-50728,Java,same,8
+djinni-cv-70150__djinni-job-99041,djinni-cv-70150,Java,djinni-job-99041,JavaScript,random,9
+djinni-cv-71744__djinni-job-117422,djinni-cv-71744,Java,djinni-job-117422,Java,same,0
+djinni-cv-71744__djinni-job-69318,djinni-cv-71744,Java,djinni-job-69318,Node.js,related,1
+djinni-cv-71744__djinni-job-50251,djinni-cv-71744,Java,djinni-job-50251,Java,same,2
+djinni-cv-71744__djinni-job-136508,djinni-cv-71744,Java,djinni-job-136508,Other,related,3
+djinni-cv-71744__djinni-job-79173,djinni-cv-71744,Java,djinni-job-79173,Java,same,4
+djinni-cv-71744__djinni-job-70348,djinni-cv-71744,Java,djinni-job-70348,Node.js,related,5
+djinni-cv-71744__djinni-job-21636,djinni-cv-71744,Java,djinni-job-21636,QA,random,6
+djinni-cv-71744__djinni-job-70198,djinni-cv-71744,Java,djinni-job-70198,Java,same,7
+djinni-cv-71744__djinni-job-120246,djinni-cv-71744,Java,djinni-job-120246,.NET,random,8
+djinni-cv-71744__djinni-job-6096,djinni-cv-71744,Java,djinni-job-6096,QA Automation,random,9
+djinni-cv-84559__djinni-job-16971,djinni-cv-84559,Java,djinni-job-16971,Other,related,0
+djinni-cv-84559__djinni-job-108933,djinni-cv-84559,Java,djinni-job-108933,Marketing,random,1
+djinni-cv-84559__djinni-job-50601,djinni-cv-84559,Java,djinni-job-50601,Java,same,2
+djinni-cv-84559__djinni-job-71812,djinni-cv-84559,Java,djinni-job-71812,Node.js,related,3
+djinni-cv-84559__djinni-job-64810,djinni-cv-84559,Java,djinni-job-64810,QA,random,4
+djinni-cv-84559__djinni-job-79044,djinni-cv-84559,Java,djinni-job-79044,Java,same,5
+djinni-cv-84559__djinni-job-49592,djinni-cv-84559,Java,djinni-job-49592,Java,same,6
+djinni-cv-84559__djinni-job-120730,djinni-cv-84559,Java,djinni-job-120730,.NET,random,7
+djinni-cv-84559__djinni-job-86533,djinni-cv-84559,Java,djinni-job-86533,Other,related,8
+djinni-cv-84559__djinni-job-55666,djinni-cv-84559,Java,djinni-job-55666,Java,same,9
+djinni-cv-57041__djinni-job-77371,djinni-cv-57041,Other,djinni-job-77371,JavaScript,random,0
+djinni-cv-57041__djinni-job-114354,djinni-cv-57041,Other,djinni-job-114354,JavaScript,random,1
+djinni-cv-57041__djinni-job-10445,djinni-cv-57041,Other,djinni-job-10445,Other,same,2
+djinni-cv-57041__djinni-job-50431,djinni-cv-57041,Other,djinni-job-50431,Java,related,3
+djinni-cv-57041__djinni-job-91415,djinni-cv-57041,Other,djinni-job-91415,Other,same,4
+djinni-cv-57041__djinni-job-66305,djinni-cv-57041,Other,djinni-job-66305,Other,same,5
+djinni-cv-57041__djinni-job-86115,djinni-cv-57041,Other,djinni-job-86115,Node.js,random,6
+djinni-cv-57041__djinni-job-136919,djinni-cv-57041,Other,djinni-job-136919,Marketing,related,7
+djinni-cv-57041__djinni-job-90872,djinni-cv-57041,Other,djinni-job-90872,Marketing,related,8
+djinni-cv-57041__djinni-job-1058,djinni-cv-57041,Other,djinni-job-1058,Other,same,9
+djinni-cv-161393__djinni-job-119225,djinni-cv-161393,Other,djinni-job-119225,QA,random,0
+djinni-cv-161393__djinni-job-131076,djinni-cv-161393,Other,djinni-job-131076,Other,same,1
+djinni-cv-161393__djinni-job-122854,djinni-cv-161393,Other,djinni-job-122854,Marketing,related,2
+djinni-cv-161393__djinni-job-130430,djinni-cv-161393,Other,djinni-job-130430,Node.js,random,3
+djinni-cv-161393__djinni-job-9663,djinni-cv-161393,Other,djinni-job-9663,Other,same,4
+djinni-cv-161393__djinni-job-27427,djinni-cv-161393,Other,djinni-job-27427,Marketing,related,5
+djinni-cv-161393__djinni-job-130016,djinni-cv-161393,Other,djinni-job-130016,Marketing,related,6
+djinni-cv-161393__djinni-job-103756,djinni-cv-161393,Other,djinni-job-103756,Other,same,7
+djinni-cv-161393__djinni-job-73564,djinni-cv-161393,Other,djinni-job-73564,Node.js,random,8
+djinni-cv-161393__djinni-job-29329,djinni-cv-161393,Other,djinni-job-29329,Other,same,9
+djinni-cv-9058__djinni-job-118582,djinni-cv-9058,Other,djinni-job-118582,Node.js,random,0
+djinni-cv-9058__djinni-job-128853,djinni-cv-9058,Other,djinni-job-128853,Marketing,related,1
+djinni-cv-9058__djinni-job-610,djinni-cv-9058,Other,djinni-job-610,Other,same,2
+djinni-cv-9058__djinni-job-111613,djinni-cv-9058,Other,djinni-job-111613,Other,same,3
+djinni-cv-9058__djinni-job-14594,djinni-cv-9058,Other,djinni-job-14594,Other,same,4
+djinni-cv-9058__djinni-job-14768,djinni-cv-9058,Other,djinni-job-14768,Other,same,5
+djinni-cv-9058__djinni-job-87220,djinni-cv-9058,Other,djinni-job-87220,Marketing,related,6
+djinni-cv-9058__djinni-job-79968,djinni-cv-9058,Other,djinni-job-79968,PHP,random,7
+djinni-cv-9058__djinni-job-38702,djinni-cv-9058,Other,djinni-job-38702,PHP,random,8
+djinni-cv-9058__djinni-job-116292,djinni-cv-9058,Other,djinni-job-116292,Java,related,9
+djinni-cv-77004__djinni-job-67211,djinni-cv-77004,QA Automation,djinni-job-67211,QA Automation,same,0
+djinni-cv-77004__djinni-job-106293,djinni-cv-77004,QA Automation,djinni-job-106293,QA Automation,same,1
+djinni-cv-77004__djinni-job-93014,djinni-cv-77004,QA Automation,djinni-job-93014,Other,related,2
+djinni-cv-77004__djinni-job-106385,djinni-cv-77004,QA Automation,djinni-job-106385,QA Automation,same,3
+djinni-cv-77004__djinni-job-141514,djinni-cv-77004,QA Automation,djinni-job-141514,Other,related,4
+djinni-cv-77004__djinni-job-101218,djinni-cv-77004,QA Automation,djinni-job-101218,Other,related,5
+djinni-cv-77004__djinni-job-5653,djinni-cv-77004,QA Automation,djinni-job-5653,QA Automation,same,6
+djinni-cv-77004__djinni-job-34047,djinni-cv-77004,QA Automation,djinni-job-34047,JavaScript,random,7
+djinni-cv-77004__djinni-job-141194,djinni-cv-77004,QA Automation,djinni-job-141194,PHP,random,8
+djinni-cv-77004__djinni-job-70097,djinni-cv-77004,QA Automation,djinni-job-70097,.NET,random,9
+djinni-cv-6976__djinni-job-14810,djinni-cv-6976,QA Automation,djinni-job-14810,Other,related,0
+djinni-cv-6976__djinni-job-77482,djinni-cv-6976,QA Automation,djinni-job-77482,QA Automation,same,1
+djinni-cv-6976__djinni-job-75659,djinni-cv-6976,QA Automation,djinni-job-75659,QA Automation,same,2
+djinni-cv-6976__djinni-job-48961,djinni-cv-6976,QA Automation,djinni-job-48961,Java,random,3
+djinni-cv-6976__djinni-job-51175,djinni-cv-6976,QA Automation,djinni-job-51175,JavaScript,random,4
+djinni-cv-6976__djinni-job-54635,djinni-cv-6976,QA Automation,djinni-job-54635,Other,related,5
+djinni-cv-6976__djinni-job-124060,djinni-cv-6976,QA Automation,djinni-job-124060,QA Automation,same,6
+djinni-cv-6976__djinni-job-97634,djinni-cv-6976,QA Automation,djinni-job-97634,QA Automation,same,7
+djinni-cv-6976__djinni-job-111811,djinni-cv-6976,QA Automation,djinni-job-111811,JavaScript,random,8
+djinni-cv-6976__djinni-job-130965,djinni-cv-6976,QA Automation,djinni-job-130965,Other,related,9
+djinni-cv-143738__djinni-job-31297,djinni-cv-143738,QA Automation,djinni-job-31297,JavaScript,random,0
+djinni-cv-143738__djinni-job-110369,djinni-cv-143738,QA Automation,djinni-job-110369,DevOps,random,1
+djinni-cv-143738__djinni-job-22287,djinni-cv-143738,QA Automation,djinni-job-22287,QA Automation,same,2
+djinni-cv-143738__djinni-job-129198,djinni-cv-143738,QA Automation,djinni-job-129198,QA,related,3
+djinni-cv-143738__djinni-job-125358,djinni-cv-143738,QA Automation,djinni-job-125358,Other,related,4
+djinni-cv-143738__djinni-job-4808,djinni-cv-143738,QA Automation,djinni-job-4808,QA Automation,same,5
+djinni-cv-143738__djinni-job-56946,djinni-cv-143738,QA Automation,djinni-job-56946,QA,related,6
+djinni-cv-143738__djinni-job-127662,djinni-cv-143738,QA Automation,djinni-job-127662,QA Automation,same,7
+djinni-cv-143738__djinni-job-105889,djinni-cv-143738,QA Automation,djinni-job-105889,QA Automation,same,8
+djinni-cv-143738__djinni-job-68689,djinni-cv-143738,QA Automation,djinni-job-68689,DevOps,random,9
+djinni-cv-87548__djinni-job-122215,djinni-cv-87548,PHP,djinni-job-122215,PHP,same,0
+djinni-cv-87548__djinni-job-30547,djinni-cv-87548,PHP,djinni-job-30547,Other,related,1
+djinni-cv-87548__djinni-job-117864,djinni-cv-87548,PHP,djinni-job-117864,Node.js,random,2
+djinni-cv-87548__djinni-job-36986,djinni-cv-87548,PHP,djinni-job-36986,JavaScript,related,3
+djinni-cv-87548__djinni-job-8815,djinni-cv-87548,PHP,djinni-job-8815,.NET,random,4
+djinni-cv-87548__djinni-job-16779,djinni-cv-87548,PHP,djinni-job-16779,Marketing,random,5
+djinni-cv-87548__djinni-job-55448,djinni-cv-87548,PHP,djinni-job-55448,PHP,same,6
+djinni-cv-87548__djinni-job-114737,djinni-cv-87548,PHP,djinni-job-114737,PHP,same,7
+djinni-cv-87548__djinni-job-112738,djinni-cv-87548,PHP,djinni-job-112738,JavaScript,related,8
+djinni-cv-87548__djinni-job-87928,djinni-cv-87548,PHP,djinni-job-87928,PHP,same,9
+djinni-cv-188695__djinni-job-14732,djinni-cv-188695,PHP,djinni-job-14732,Marketing,random,0
+djinni-cv-188695__djinni-job-74469,djinni-cv-188695,PHP,djinni-job-74469,PHP,same,1
+djinni-cv-188695__djinni-job-86429,djinni-cv-188695,PHP,djinni-job-86429,.NET,random,2
+djinni-cv-188695__djinni-job-138014,djinni-cv-188695,PHP,djinni-job-138014,PHP,same,3
+djinni-cv-188695__djinni-job-82421,djinni-cv-188695,PHP,djinni-job-82421,JavaScript,related,4
+djinni-cv-188695__djinni-job-63575,djinni-cv-188695,PHP,djinni-job-63575,PHP,same,5
+djinni-cv-188695__djinni-job-45516,djinni-cv-188695,PHP,djinni-job-45516,Other,related,6
+djinni-cv-188695__djinni-job-17382,djinni-cv-188695,PHP,djinni-job-17382,Marketing,random,7
+djinni-cv-188695__djinni-job-37420,djinni-cv-188695,PHP,djinni-job-37420,PHP,same,8
+djinni-cv-188695__djinni-job-34238,djinni-cv-188695,PHP,djinni-job-34238,JavaScript,related,9
+djinni-cv-48346__djinni-job-15970,djinni-cv-48346,PHP,djinni-job-15970,Other,related,0
+djinni-cv-48346__djinni-job-19321,djinni-cv-48346,PHP,djinni-job-19321,Other,related,1
+djinni-cv-48346__djinni-job-9091,djinni-cv-48346,PHP,djinni-job-9091,PHP,same,2
+djinni-cv-48346__djinni-job-118619,djinni-cv-48346,PHP,djinni-job-118619,.NET,random,3
+djinni-cv-48346__djinni-job-121965,djinni-cv-48346,PHP,djinni-job-121965,PHP,same,4
+djinni-cv-48346__djinni-job-71109,djinni-cv-48346,PHP,djinni-job-71109,Java,random,5
+djinni-cv-48346__djinni-job-87956,djinni-cv-48346,PHP,djinni-job-87956,PHP,same,6
+djinni-cv-48346__djinni-job-130199,djinni-cv-48346,PHP,djinni-job-130199,Marketing,random,7
+djinni-cv-48346__djinni-job-141359,djinni-cv-48346,PHP,djinni-job-141359,PHP,same,8
+djinni-cv-48346__djinni-job-17020,djinni-cv-48346,PHP,djinni-job-17020,Other,related,9
+djinni-cv-90969__djinni-job-64153,djinni-cv-90969,QA,djinni-job-64153,QA,same,0
+djinni-cv-90969__djinni-job-70028,djinni-cv-90969,QA,djinni-job-70028,PHP,random,1
+djinni-cv-90969__djinni-job-57241,djinni-cv-90969,QA,djinni-job-57241,QA,same,2
+djinni-cv-90969__djinni-job-41837,djinni-cv-90969,QA,djinni-job-41837,Other,related,3
+djinni-cv-90969__djinni-job-62606,djinni-cv-90969,QA,djinni-job-62606,Other,related,4
+djinni-cv-90969__djinni-job-15787,djinni-cv-90969,QA,djinni-job-15787,.NET,random,5
+djinni-cv-90969__djinni-job-97413,djinni-cv-90969,QA,djinni-job-97413,QA,same,6
+djinni-cv-90969__djinni-job-105998,djinni-cv-90969,QA,djinni-job-105998,QA Automation,related,7
+djinni-cv-90969__djinni-job-37127,djinni-cv-90969,QA,djinni-job-37127,Node.js,random,8
+djinni-cv-90969__djinni-job-137994,djinni-cv-90969,QA,djinni-job-137994,QA,same,9
+djinni-cv-105449__djinni-job-133260,djinni-cv-105449,QA,djinni-job-133260,JavaScript,random,0
+djinni-cv-105449__djinni-job-57266,djinni-cv-105449,QA,djinni-job-57266,QA,same,1
+djinni-cv-105449__djinni-job-82781,djinni-cv-105449,QA,djinni-job-82781,QA,same,2
+djinni-cv-105449__djinni-job-114944,djinni-cv-105449,QA,djinni-job-114944,QA,same,3
+djinni-cv-105449__djinni-job-76159,djinni-cv-105449,QA,djinni-job-76159,QA,same,4
+djinni-cv-105449__djinni-job-18067,djinni-cv-105449,QA,djinni-job-18067,Marketing,random,5
+djinni-cv-105449__djinni-job-86493,djinni-cv-105449,QA,djinni-job-86493,Other,related,6
+djinni-cv-105449__djinni-job-120284,djinni-cv-105449,QA,djinni-job-120284,.NET,random,7
+djinni-cv-105449__djinni-job-103928,djinni-cv-105449,QA,djinni-job-103928,Other,related,8
+djinni-cv-105449__djinni-job-22609,djinni-cv-105449,QA,djinni-job-22609,Other,related,9
+djinni-cv-145696__djinni-job-30238,djinni-cv-145696,QA,djinni-job-30238,Other,related,0
+djinni-cv-145696__djinni-job-23613,djinni-cv-145696,QA,djinni-job-23613,DevOps,random,1
+djinni-cv-145696__djinni-job-132263,djinni-cv-145696,QA,djinni-job-132263,QA,same,2
+djinni-cv-145696__djinni-job-114309,djinni-cv-145696,QA,djinni-job-114309,JavaScript,random,3
+djinni-cv-145696__djinni-job-119223,djinni-cv-145696,QA,djinni-job-119223,QA,same,4
+djinni-cv-145696__djinni-job-75682,djinni-cv-145696,QA,djinni-job-75682,QA,same,5
+djinni-cv-145696__djinni-job-72739,djinni-cv-145696,QA,djinni-job-72739,.NET,random,6
+djinni-cv-145696__djinni-job-64453,djinni-cv-145696,QA,djinni-job-64453,QA,same,7
+djinni-cv-145696__djinni-job-105950,djinni-cv-145696,QA,djinni-job-105950,QA Automation,related,8
+djinni-cv-145696__djinni-job-89053,djinni-cv-145696,QA,djinni-job-89053,Other,related,9
+djinni-cv-27319__djinni-job-102733,djinni-cv-27319,DevOps,djinni-job-102733,Other,related,0
+djinni-cv-27319__djinni-job-25470,djinni-cv-27319,DevOps,djinni-job-25470,DevOps,same,1
+djinni-cv-27319__djinni-job-135117,djinni-cv-27319,DevOps,djinni-job-135117,Java,related,2
+djinni-cv-27319__djinni-job-83335,djinni-cv-27319,DevOps,djinni-job-83335,QA,random,3
+djinni-cv-27319__djinni-job-78017,djinni-cv-27319,DevOps,djinni-job-78017,DevOps,same,4
+djinni-cv-27319__djinni-job-79366,djinni-cv-27319,DevOps,djinni-job-79366,QA,random,5
+djinni-cv-27319__djinni-job-110899,djinni-cv-27319,DevOps,djinni-job-110899,DevOps,same,6
+djinni-cv-27319__djinni-job-64406,djinni-cv-27319,DevOps,djinni-job-64406,QA,random,7
+djinni-cv-27319__djinni-job-26213,djinni-cv-27319,DevOps,djinni-job-26213,DevOps,same,8
+djinni-cv-27319__djinni-job-14589,djinni-cv-27319,DevOps,djinni-job-14589,Other,related,9
+djinni-cv-29651__djinni-job-106527,djinni-cv-29651,DevOps,djinni-job-106527,DevOps,same,0
+djinni-cv-29651__djinni-job-1287,djinni-cv-29651,DevOps,djinni-job-1287,Other,related,1
+djinni-cv-29651__djinni-job-68553,djinni-cv-29651,DevOps,djinni-job-68553,DevOps,same,2
+djinni-cv-29651__djinni-job-53878,djinni-cv-29651,DevOps,djinni-job-53878,Other,related,3
+djinni-cv-29651__djinni-job-69206,djinni-cv-29651,DevOps,djinni-job-69206,JavaScript,random,4
+djinni-cv-29651__djinni-job-17816,djinni-cv-29651,DevOps,djinni-job-17816,Marketing,random,5
+djinni-cv-29651__djinni-job-102417,djinni-cv-29651,DevOps,djinni-job-102417,Other,related,6
+djinni-cv-29651__djinni-job-79614,djinni-cv-29651,DevOps,djinni-job-79614,.NET,random,7
+djinni-cv-29651__djinni-job-110265,djinni-cv-29651,DevOps,djinni-job-110265,DevOps,same,8
+djinni-cv-29651__djinni-job-23342,djinni-cv-29651,DevOps,djinni-job-23342,DevOps,same,9
+djinni-cv-27282__djinni-job-71868,djinni-cv-27282,DevOps,djinni-job-71868,Java,related,0
+djinni-cv-27282__djinni-job-24213,djinni-cv-27282,DevOps,djinni-job-24213,DevOps,same,1
+djinni-cv-27282__djinni-job-15041,djinni-cv-27282,DevOps,djinni-job-15041,Java,related,2
+djinni-cv-27282__djinni-job-103881,djinni-cv-27282,DevOps,djinni-job-103881,Other,related,3
+djinni-cv-27282__djinni-job-110278,djinni-cv-27282,DevOps,djinni-job-110278,DevOps,same,4
+djinni-cv-27282__djinni-job-78011,djinni-cv-27282,DevOps,djinni-job-78011,DevOps,same,5
+djinni-cv-27282__djinni-job-32274,djinni-cv-27282,DevOps,djinni-job-32274,JavaScript,random,6
+djinni-cv-27282__djinni-job-6985,djinni-cv-27282,DevOps,djinni-job-6985,DevOps,same,7
+djinni-cv-27282__djinni-job-51300,djinni-cv-27282,DevOps,djinni-job-51300,JavaScript,random,8
+djinni-cv-27282__djinni-job-63565,djinni-cv-27282,DevOps,djinni-job-63565,PHP,random,9
+djinni-cv-27935__djinni-job-110678,djinni-cv-27935,DevOps,djinni-job-110678,DevOps,same,0
+djinni-cv-27935__djinni-job-41044,djinni-cv-27935,DevOps,djinni-job-41044,Marketing,random,1
+djinni-cv-27935__djinni-job-130341,djinni-cv-27935,DevOps,djinni-job-130341,.NET,random,2
+djinni-cv-27935__djinni-job-29925,djinni-cv-27935,DevOps,djinni-job-29925,Other,related,3
+djinni-cv-27935__djinni-job-37579,djinni-cv-27935,DevOps,djinni-job-37579,Java,related,4
+djinni-cv-27935__djinni-job-7177,djinni-cv-27935,DevOps,djinni-job-7177,Other,related,5
+djinni-cv-27935__djinni-job-25159,djinni-cv-27935,DevOps,djinni-job-25159,DevOps,same,6
+djinni-cv-27935__djinni-job-23406,djinni-cv-27935,DevOps,djinni-job-23406,DevOps,same,7
+djinni-cv-27935__djinni-job-110363,djinni-cv-27935,DevOps,djinni-job-110363,DevOps,same,8
+djinni-cv-27935__djinni-job-74318,djinni-cv-27935,DevOps,djinni-job-74318,PHP,random,9
+djinni-cv-27186__djinni-job-108863,djinni-cv-27186,DevOps,djinni-job-108863,.NET,random,0
+djinni-cv-27186__djinni-job-110301,djinni-cv-27186,DevOps,djinni-job-110301,DevOps,same,1
+djinni-cv-27186__djinni-job-26085,djinni-cv-27186,DevOps,djinni-job-26085,DevOps,same,2
+djinni-cv-27186__djinni-job-23539,djinni-cv-27186,DevOps,djinni-job-23539,DevOps,same,3
+djinni-cv-27186__djinni-job-22820,djinni-cv-27186,DevOps,djinni-job-22820,Other,related,4
+djinni-cv-27186__djinni-job-25309,djinni-cv-27186,DevOps,djinni-job-25309,DevOps,same,5
+djinni-cv-27186__djinni-job-67486,djinni-cv-27186,DevOps,djinni-job-67486,Node.js,random,6
+djinni-cv-27186__djinni-job-30202,djinni-cv-27186,DevOps,djinni-job-30202,Marketing,random,7
+djinni-cv-27186__djinni-job-29908,djinni-cv-27186,DevOps,djinni-job-29908,Other,related,8
+djinni-cv-27186__djinni-job-9859,djinni-cv-27186,DevOps,djinni-job-9859,Java,related,9
+djinni-cv-29380__djinni-job-23526,djinni-cv-29380,DevOps,djinni-job-23526,DevOps,same,0
+djinni-cv-29380__djinni-job-50502,djinni-cv-29380,DevOps,djinni-job-50502,Java,related,1
+djinni-cv-29380__djinni-job-129962,djinni-cv-29380,DevOps,djinni-job-129962,Marketing,random,2
+djinni-cv-29380__djinni-job-41596,djinni-cv-29380,DevOps,djinni-job-41596,Java,related,3
+djinni-cv-29380__djinni-job-83617,djinni-cv-29380,DevOps,djinni-job-83617,Other,related,4
+djinni-cv-29380__djinni-job-25545,djinni-cv-29380,DevOps,djinni-job-25545,DevOps,same,5
+djinni-cv-29380__djinni-job-25038,djinni-cv-29380,DevOps,djinni-job-25038,DevOps,same,6
+djinni-cv-29380__djinni-job-85353,djinni-cv-29380,DevOps,djinni-job-85353,Node.js,random,7
+djinni-cv-29380__djinni-job-23579,djinni-cv-29380,DevOps,djinni-job-23579,DevOps,same,8
+djinni-cv-29380__djinni-job-35838,djinni-cv-29380,DevOps,djinni-job-35838,PHP,random,9
+djinni-cv-27018__djinni-job-39087,djinni-cv-27018,DevOps,djinni-job-39087,Other,related,0
+djinni-cv-27018__djinni-job-5619,djinni-cv-27018,DevOps,djinni-job-5619,QA Automation,random,1
+djinni-cv-27018__djinni-job-129642,djinni-cv-27018,DevOps,djinni-job-129642,DevOps,same,2
+djinni-cv-27018__djinni-job-50153,djinni-cv-27018,DevOps,djinni-job-50153,Java,related,3
+djinni-cv-27018__djinni-job-134175,djinni-cv-27018,DevOps,djinni-job-134175,DevOps,same,4
+djinni-cv-27018__djinni-job-17222,djinni-cv-27018,DevOps,djinni-job-17222,Other,related,5
+djinni-cv-27018__djinni-job-25993,djinni-cv-27018,DevOps,djinni-job-25993,DevOps,same,6
+djinni-cv-27018__djinni-job-41281,djinni-cv-27018,DevOps,djinni-job-41281,Marketing,random,7
+djinni-cv-27018__djinni-job-25586,djinni-cv-27018,DevOps,djinni-job-25586,DevOps,same,8
+djinni-cv-27018__djinni-job-59869,djinni-cv-27018,DevOps,djinni-job-59869,JavaScript,random,9
+djinni-cv-109156__djinni-job-40155,djinni-cv-109156,Marketing,djinni-job-40155,Other,related,0
+djinni-cv-109156__djinni-job-89074,djinni-cv-109156,Marketing,djinni-job-89074,Marketing,same,1
+djinni-cv-109156__djinni-job-24803,djinni-cv-109156,Marketing,djinni-job-24803,DevOps,random,2
+djinni-cv-109156__djinni-job-17483,djinni-cv-109156,Marketing,djinni-job-17483,Marketing,same,3
+djinni-cv-109156__djinni-job-15296,djinni-cv-109156,Marketing,djinni-job-15296,DevOps,random,4
+djinni-cv-109156__djinni-job-1448,djinni-cv-109156,Marketing,djinni-job-1448,Marketing,same,5
+djinni-cv-109156__djinni-job-65163,djinni-cv-109156,Marketing,djinni-job-65163,Marketing,same,6
+djinni-cv-109156__djinni-job-116611,djinni-cv-109156,Marketing,djinni-job-116611,Java,related,7
+djinni-cv-109156__djinni-job-110598,djinni-cv-109156,Marketing,djinni-job-110598,DevOps,random,8
+djinni-cv-109156__djinni-job-10129,djinni-cv-109156,Marketing,djinni-job-10129,Other,related,9
+djinni-cv-57865__djinni-job-49166,djinni-cv-57865,Marketing,djinni-job-49166,Java,related,0
+djinni-cv-57865__djinni-job-1695,djinni-cv-57865,Marketing,djinni-job-1695,Marketing,same,1
+djinni-cv-57865__djinni-job-9192,djinni-cv-57865,Marketing,djinni-job-9192,.NET,random,2
+djinni-cv-57865__djinni-job-130147,djinni-cv-57865,Marketing,djinni-job-130147,Marketing,same,3
+djinni-cv-57865__djinni-job-129962,djinni-cv-57865,Marketing,djinni-job-129962,Marketing,same,4
+djinni-cv-57865__djinni-job-83686,djinni-cv-57865,Marketing,djinni-job-83686,Other,related,5
+djinni-cv-57865__djinni-job-28290,djinni-cv-57865,Marketing,djinni-job-28290,Marketing,same,6
+djinni-cv-57865__djinni-job-136912,djinni-cv-57865,Marketing,djinni-job-136912,QA Automation,random,7
+djinni-cv-57865__djinni-job-5015,djinni-cv-57865,Marketing,djinni-job-5015,Other,related,8
+djinni-cv-57865__djinni-job-9787,djinni-cv-57865,Marketing,djinni-job-9787,.NET,random,9
+djinni-cv-108973__djinni-job-44213,djinni-cv-108973,Marketing,djinni-job-44213,Java,related,0
+djinni-cv-108973__djinni-job-84162,djinni-cv-108973,Marketing,djinni-job-84162,.NET,random,1
+djinni-cv-108973__djinni-job-127376,djinni-cv-108973,Marketing,djinni-job-127376,Marketing,same,2
+djinni-cv-108973__djinni-job-16546,djinni-cv-108973,Marketing,djinni-job-16546,Marketing,same,3
+djinni-cv-108973__djinni-job-26213,djinni-cv-108973,Marketing,djinni-job-26213,DevOps,random,4
+djinni-cv-108973__djinni-job-115457,djinni-cv-108973,Marketing,djinni-job-115457,Marketing,same,5
+djinni-cv-108973__djinni-job-34847,djinni-cv-108973,Marketing,djinni-job-34847,JavaScript,random,6
+djinni-cv-108973__djinni-job-65461,djinni-cv-108973,Marketing,djinni-job-65461,Marketing,same,7
+djinni-cv-108973__djinni-job-20375,djinni-cv-108973,Marketing,djinni-job-20375,Other,related,8
+djinni-cv-108973__djinni-job-50518,djinni-cv-108973,Marketing,djinni-job-50518,Java,related,9
+djinni-cv-108327__djinni-job-36249,djinni-cv-108327,Marketing,djinni-job-36249,.NET,random,0
+djinni-cv-108327__djinni-job-4137,djinni-cv-108327,Marketing,djinni-job-4137,Other,related,1
+djinni-cv-108327__djinni-job-70196,djinni-cv-108327,Marketing,djinni-job-70196,Java,related,2
+djinni-cv-108327__djinni-job-28372,djinni-cv-108327,Marketing,djinni-job-28372,Marketing,same,3
+djinni-cv-108327__djinni-job-41360,djinni-cv-108327,Marketing,djinni-job-41360,Marketing,same,4
+djinni-cv-108327__djinni-job-126271,djinni-cv-108327,Marketing,djinni-job-126271,Marketing,same,5
+djinni-cv-108327__djinni-job-85115,djinni-cv-108327,Marketing,djinni-job-85115,QA,random,6
+djinni-cv-108327__djinni-job-28836,djinni-cv-108327,Marketing,djinni-job-28836,Marketing,same,7
+djinni-cv-108327__djinni-job-49669,djinni-cv-108327,Marketing,djinni-job-49669,Java,related,8
+djinni-cv-108327__djinni-job-98124,djinni-cv-108327,Marketing,djinni-job-98124,QA,random,9
+djinni-cv-107746__djinni-job-113667,djinni-cv-107746,Marketing,djinni-job-113667,Java,related,0
+djinni-cv-107746__djinni-job-23574,djinni-cv-107746,Marketing,djinni-job-23574,DevOps,random,1
+djinni-cv-107746__djinni-job-36363,djinni-cv-107746,Marketing,djinni-job-36363,JavaScript,random,2
+djinni-cv-107746__djinni-job-5885,djinni-cv-107746,Marketing,djinni-job-5885,QA Automation,random,3
+djinni-cv-107746__djinni-job-86533,djinni-cv-107746,Marketing,djinni-job-86533,Other,related,4
+djinni-cv-107746__djinni-job-79265,djinni-cv-107746,Marketing,djinni-job-79265,Java,related,5
+djinni-cv-107746__djinni-job-18025,djinni-cv-107746,Marketing,djinni-job-18025,Marketing,same,6
+djinni-cv-107746__djinni-job-29201,djinni-cv-107746,Marketing,djinni-job-29201,Marketing,same,7
+djinni-cv-107746__djinni-job-65728,djinni-cv-107746,Marketing,djinni-job-65728,Marketing,same,8
+djinni-cv-107746__djinni-job-130016,djinni-cv-107746,Marketing,djinni-job-130016,Marketing,same,9
+djinni-cv-170462__djinni-job-50214,djinni-cv-170462,Marketing,djinni-job-50214,Java,related,0
+djinni-cv-170462__djinni-job-135986,djinni-cv-170462,Marketing,djinni-job-135986,QA Automation,random,1
+djinni-cv-170462__djinni-job-57656,djinni-cv-170462,Marketing,djinni-job-57656,Other,related,2
+djinni-cv-170462__djinni-job-132301,djinni-cv-170462,Marketing,djinni-job-132301,JavaScript,random,3
+djinni-cv-170462__djinni-job-15621,djinni-cv-170462,Marketing,djinni-job-15621,Marketing,same,4
+djinni-cv-170462__djinni-job-17686,djinni-cv-170462,Marketing,djinni-job-17686,Other,related,5
+djinni-cv-170462__djinni-job-4198,djinni-cv-170462,Marketing,djinni-job-4198,JavaScript,random,6
+djinni-cv-170462__djinni-job-27385,djinni-cv-170462,Marketing,djinni-job-27385,Marketing,same,7
+djinni-cv-170462__djinni-job-15622,djinni-cv-170462,Marketing,djinni-job-15622,Marketing,same,8
+djinni-cv-170462__djinni-job-126251,djinni-cv-170462,Marketing,djinni-job-126251,Marketing,same,9
+djinni-cv-109218__djinni-job-41329,djinni-cv-109218,Marketing,djinni-job-41329,Marketing,same,0
+djinni-cv-109218__djinni-job-22609,djinni-cv-109218,Marketing,djinni-job-22609,Other,related,1
+djinni-cv-109218__djinni-job-1740,djinni-cv-109218,Marketing,djinni-job-1740,Marketing,same,2
+djinni-cv-109218__djinni-job-119331,djinni-cv-109218,Marketing,djinni-job-119331,Marketing,same,3
+djinni-cv-109218__djinni-job-50802,djinni-cv-109218,Marketing,djinni-job-50802,Java,related,4
+djinni-cv-109218__djinni-job-34517,djinni-cv-109218,Marketing,djinni-job-34517,JavaScript,random,5
+djinni-cv-109218__djinni-job-95184,djinni-cv-109218,Marketing,djinni-job-95184,QA,random,6
+djinni-cv-109218__djinni-job-57745,djinni-cv-109218,Marketing,djinni-job-57745,Other,related,7
+djinni-cv-109218__djinni-job-27090,djinni-cv-109218,Marketing,djinni-job-27090,Marketing,same,8
+djinni-cv-109218__djinni-job-31045,djinni-cv-109218,Marketing,djinni-job-31045,JavaScript,random,9
+djinni-cv-38223__djinni-job-69884,djinni-cv-38223,JavaScript,djinni-job-69884,Node.js,related,0
+djinni-cv-38223__djinni-job-81561,djinni-cv-38223,JavaScript,djinni-job-81561,.NET,random,1
+djinni-cv-38223__djinni-job-112730,djinni-cv-38223,JavaScript,djinni-job-112730,JavaScript,same,2
+djinni-cv-38223__djinni-job-39282,djinni-cv-38223,JavaScript,djinni-job-39282,JavaScript,same,3
+djinni-cv-38223__djinni-job-77772,djinni-cv-38223,JavaScript,djinni-job-77772,Other,random,4
+djinni-cv-38223__djinni-job-54451,djinni-cv-38223,JavaScript,djinni-job-54451,JavaScript,same,5
+djinni-cv-38223__djinni-job-74308,djinni-cv-38223,JavaScript,djinni-job-74308,PHP,related,6
+djinni-cv-38223__djinni-job-85512,djinni-cv-38223,JavaScript,djinni-job-85512,Node.js,related,7
+djinni-cv-38223__djinni-job-51177,djinni-cv-38223,JavaScript,djinni-job-51177,JavaScript,same,8
+djinni-cv-38223__djinni-job-83862,djinni-cv-38223,JavaScript,djinni-job-83862,.NET,random,9
+djinni-cv-192263__djinni-job-125159,djinni-cv-192263,JavaScript,djinni-job-125159,JavaScript,same,0
+djinni-cv-192263__djinni-job-126943,djinni-cv-192263,JavaScript,djinni-job-126943,JavaScript,same,1
+djinni-cv-192263__djinni-job-97762,djinni-cv-192263,JavaScript,djinni-job-97762,QA,random,2
+djinni-cv-192263__djinni-job-136474,djinni-cv-192263,JavaScript,djinni-job-136474,Other,random,3
+djinni-cv-192263__djinni-job-64179,djinni-cv-192263,JavaScript,djinni-job-64179,QA,random,4
+djinni-cv-192263__djinni-job-113465,djinni-cv-192263,JavaScript,djinni-job-113465,Node.js,related,5
+djinni-cv-192263__djinni-job-117931,djinni-cv-192263,JavaScript,djinni-job-117931,JavaScript,same,6
+djinni-cv-192263__djinni-job-7418,djinni-cv-192263,JavaScript,djinni-job-7418,Node.js,related,7
+djinni-cv-192263__djinni-job-76348,djinni-cv-192263,JavaScript,djinni-job-76348,JavaScript,same,8
+djinni-cv-192263__djinni-job-133230,djinni-cv-192263,JavaScript,djinni-job-133230,PHP,related,9
+djinni-cv-52955__djinni-job-58817,djinni-cv-52955,JavaScript,djinni-job-58817,DevOps,random,0
+djinni-cv-52955__djinni-job-38498,djinni-cv-52955,JavaScript,djinni-job-38498,Node.js,related,1
+djinni-cv-52955__djinni-job-72565,djinni-cv-52955,JavaScript,djinni-job-72565,JavaScript,same,2
+djinni-cv-52955__djinni-job-101818,djinni-cv-52955,JavaScript,djinni-job-101818,Other,random,3
+djinni-cv-52955__djinni-job-32171,djinni-cv-52955,JavaScript,djinni-job-32171,JavaScript,same,4
+djinni-cv-52955__djinni-job-103928,djinni-cv-52955,JavaScript,djinni-job-103928,Other,random,5
+djinni-cv-52955__djinni-job-78495,djinni-cv-52955,JavaScript,djinni-job-78495,Node.js,related,6
+djinni-cv-52955__djinni-job-141227,djinni-cv-52955,JavaScript,djinni-job-141227,JavaScript,same,7
+djinni-cv-52955__djinni-job-121663,djinni-cv-52955,JavaScript,djinni-job-121663,PHP,related,8
+djinni-cv-52955__djinni-job-53528,djinni-cv-52955,JavaScript,djinni-job-53528,JavaScript,same,9
+djinni-cv-34976__djinni-job-51213,djinni-cv-34976,JavaScript,djinni-job-51213,JavaScript,same,0
+djinni-cv-34976__djinni-job-102508,djinni-cv-34976,JavaScript,djinni-job-102508,JavaScript,same,1
+djinni-cv-34976__djinni-job-74232,djinni-cv-34976,JavaScript,djinni-job-74232,PHP,related,2
+djinni-cv-34976__djinni-job-98137,djinni-cv-34976,JavaScript,djinni-job-98137,QA,random,3
+djinni-cv-34976__djinni-job-80556,djinni-cv-34976,JavaScript,djinni-job-80556,JavaScript,same,4
+djinni-cv-34976__djinni-job-45314,djinni-cv-34976,JavaScript,djinni-job-45314,Java,random,5
+djinni-cv-34976__djinni-job-3844,djinni-cv-34976,JavaScript,djinni-job-3844,JavaScript,same,6
+djinni-cv-34976__djinni-job-85801,djinni-cv-34976,JavaScript,djinni-job-85801,Node.js,related,7
+djinni-cv-34976__djinni-job-37163,djinni-cv-34976,JavaScript,djinni-job-37163,Node.js,related,8
+djinni-cv-34976__djinni-job-29792,djinni-cv-34976,JavaScript,djinni-job-29792,Java,random,9
+djinni-cv-40795__djinni-job-643,djinni-cv-40795,JavaScript,djinni-job-643,JavaScript,same,0
+djinni-cv-40795__djinni-job-76796,djinni-cv-40795,JavaScript,djinni-job-76796,JavaScript,same,1
+djinni-cv-40795__djinni-job-61220,djinni-cv-40795,JavaScript,djinni-job-61220,JavaScript,same,2
+djinni-cv-40795__djinni-job-74454,djinni-cv-40795,JavaScript,djinni-job-74454,PHP,related,3
+djinni-cv-40795__djinni-job-108388,djinni-cv-40795,JavaScript,djinni-job-108388,.NET,random,4
+djinni-cv-40795__djinni-job-28785,djinni-cv-40795,JavaScript,djinni-job-28785,JavaScript,same,5
+djinni-cv-40795__djinni-job-129281,djinni-cv-40795,JavaScript,djinni-job-129281,Other,random,6
+djinni-cv-40795__djinni-job-110566,djinni-cv-40795,JavaScript,djinni-job-110566,DevOps,random,7
+djinni-cv-40795__djinni-job-74455,djinni-cv-40795,JavaScript,djinni-job-74455,PHP,related,8
+djinni-cv-40795__djinni-job-113397,djinni-cv-40795,JavaScript,djinni-job-113397,Node.js,related,9
+djinni-cv-154599__djinni-job-59300,djinni-cv-154599,JavaScript,djinni-job-59300,Node.js,related,0
+djinni-cv-154599__djinni-job-84045,djinni-cv-154599,JavaScript,djinni-job-84045,.NET,random,1
+djinni-cv-154599__djinni-job-128652,djinni-cv-154599,JavaScript,djinni-job-128652,PHP,related,2
+djinni-cv-154599__djinni-job-36363,djinni-cv-154599,JavaScript,djinni-job-36363,JavaScript,same,3
+djinni-cv-154599__djinni-job-86054,djinni-cv-154599,JavaScript,djinni-job-86054,Node.js,related,4
+djinni-cv-154599__djinni-job-120888,djinni-cv-154599,JavaScript,djinni-job-120888,DevOps,random,5
+djinni-cv-154599__djinni-job-118311,djinni-cv-154599,JavaScript,djinni-job-118311,QA Automation,random,6
+djinni-cv-154599__djinni-job-83353,djinni-cv-154599,JavaScript,djinni-job-83353,JavaScript,same,7
+djinni-cv-154599__djinni-job-112214,djinni-cv-154599,JavaScript,djinni-job-112214,JavaScript,same,8
+djinni-cv-154599__djinni-job-33468,djinni-cv-154599,JavaScript,djinni-job-33468,JavaScript,same,9
+djinni-cv-36576__djinni-job-99114,djinni-cv-36576,JavaScript,djinni-job-99114,JavaScript,same,0
+djinni-cv-36576__djinni-job-4186,djinni-cv-36576,JavaScript,djinni-job-4186,QA Automation,random,1
+djinni-cv-36576__djinni-job-87292,djinni-cv-36576,JavaScript,djinni-job-87292,Other,random,2
+djinni-cv-36576__djinni-job-73306,djinni-cv-36576,JavaScript,djinni-job-73306,.NET,random,3
+djinni-cv-36576__djinni-job-99056,djinni-cv-36576,JavaScript,djinni-job-99056,JavaScript,same,4
+djinni-cv-36576__djinni-job-135243,djinni-cv-36576,JavaScript,djinni-job-135243,PHP,related,5
+djinni-cv-36576__djinni-job-36121,djinni-cv-36576,JavaScript,djinni-job-36121,JavaScript,same,6
+djinni-cv-36576__djinni-job-55221,djinni-cv-36576,JavaScript,djinni-job-55221,JavaScript,same,7
+djinni-cv-36576__djinni-job-56005,djinni-cv-36576,JavaScript,djinni-job-56005,Node.js,related,8
+djinni-cv-36576__djinni-job-73697,djinni-cv-36576,JavaScript,djinni-job-73697,Node.js,related,9
+djinni-cv-112689__djinni-job-48829,djinni-cv-112689,.NET,djinni-job-48829,Java,random,0
+djinni-cv-112689__djinni-job-105727,djinni-cv-112689,.NET,djinni-job-105727,JavaScript,related,1
+djinni-cv-112689__djinni-job-84890,djinni-cv-112689,.NET,djinni-job-84890,Other,related,2
+djinni-cv-112689__djinni-job-51108,djinni-cv-112689,.NET,djinni-job-51108,JavaScript,related,3
+djinni-cv-112689__djinni-job-132827,djinni-cv-112689,.NET,djinni-job-132827,.NET,same,4
+djinni-cv-112689__djinni-job-126594,djinni-cv-112689,.NET,djinni-job-126594,.NET,same,5
+djinni-cv-112689__djinni-job-132209,djinni-cv-112689,.NET,djinni-job-132209,.NET,same,6
+djinni-cv-112689__djinni-job-61823,djinni-cv-112689,.NET,djinni-job-61823,QA Automation,random,7
+djinni-cv-112689__djinni-job-77485,djinni-cv-112689,.NET,djinni-job-77485,QA Automation,random,8
+djinni-cv-112689__djinni-job-141549,djinni-cv-112689,.NET,djinni-job-141549,.NET,same,9
+djinni-cv-50871__djinni-job-96126,djinni-cv-50871,.NET,djinni-job-96126,QA Automation,random,0
+djinni-cv-50871__djinni-job-132467,djinni-cv-50871,.NET,djinni-job-132467,.NET,same,1
+djinni-cv-50871__djinni-job-38229,djinni-cv-50871,.NET,djinni-job-38229,.NET,same,2
+djinni-cv-50871__djinni-job-140823,djinni-cv-50871,.NET,djinni-job-140823,PHP,random,3
+djinni-cv-50871__djinni-job-72968,djinni-cv-50871,.NET,djinni-job-72968,.NET,same,4
+djinni-cv-50871__djinni-job-72861,djinni-cv-50871,.NET,djinni-job-72861,.NET,same,5
+djinni-cv-50871__djinni-job-12768,djinni-cv-50871,.NET,djinni-job-12768,Other,related,6
+djinni-cv-50871__djinni-job-36557,djinni-cv-50871,.NET,djinni-job-36557,PHP,random,7
+djinni-cv-50871__djinni-job-112979,djinni-cv-50871,.NET,djinni-job-112979,JavaScript,related,8
+djinni-cv-50871__djinni-job-126004,djinni-cv-50871,.NET,djinni-job-126004,Other,related,9
+djinni-cv-112757__djinni-job-6063,djinni-cv-112757,.NET,djinni-job-6063,QA Automation,random,0
+djinni-cv-112757__djinni-job-38482,djinni-cv-112757,.NET,djinni-job-38482,.NET,same,1
+djinni-cv-112757__djinni-job-111613,djinni-cv-112757,.NET,djinni-job-111613,Other,related,2
+djinni-cv-112757__djinni-job-105962,djinni-cv-112757,.NET,djinni-job-105962,QA Automation,random,3
+djinni-cv-112757__djinni-job-68706,djinni-cv-112757,.NET,djinni-job-68706,DevOps,random,4
+djinni-cv-112757__djinni-job-62229,djinni-cv-112757,.NET,djinni-job-62229,.NET,same,5
+djinni-cv-112757__djinni-job-62567,djinni-cv-112757,.NET,djinni-job-62567,Other,related,6
+djinni-cv-112757__djinni-job-54464,djinni-cv-112757,.NET,djinni-job-54464,JavaScript,related,7
+djinni-cv-112757__djinni-job-73208,djinni-cv-112757,.NET,djinni-job-73208,.NET,same,8
+djinni-cv-112757__djinni-job-73406,djinni-cv-112757,.NET,djinni-job-73406,.NET,same,9
+djinni-cv-189600__djinni-job-9354,djinni-cv-189600,.NET,djinni-job-9354,Node.js,random,0
+djinni-cv-189600__djinni-job-8812,djinni-cv-189600,.NET,djinni-job-8812,.NET,same,1
+djinni-cv-189600__djinni-job-84578,djinni-cv-189600,.NET,djinni-job-84578,.NET,same,2
+djinni-cv-189600__djinni-job-106597,djinni-cv-189600,.NET,djinni-job-106597,.NET,same,3
+djinni-cv-189600__djinni-job-62368,djinni-cv-189600,.NET,djinni-job-62368,Other,related,4
+djinni-cv-189600__djinni-job-107316,djinni-cv-189600,.NET,djinni-job-107316,JavaScript,related,5
+djinni-cv-189600__djinni-job-48925,djinni-cv-189600,.NET,djinni-job-48925,Java,random,6
+djinni-cv-189600__djinni-job-55809,djinni-cv-189600,.NET,djinni-job-55809,.NET,same,7
+djinni-cv-189600__djinni-job-37619,djinni-cv-189600,.NET,djinni-job-37619,Java,random,8
+djinni-cv-189600__djinni-job-53559,djinni-cv-189600,.NET,djinni-job-53559,JavaScript,related,9
+djinni-cv-87022__djinni-job-15757,djinni-cv-87022,.NET,djinni-job-15757,.NET,same,0
+djinni-cv-87022__djinni-job-84759,djinni-cv-87022,.NET,djinni-job-84759,Other,related,1
+djinni-cv-87022__djinni-job-114557,djinni-cv-87022,.NET,djinni-job-114557,.NET,same,2
+djinni-cv-87022__djinni-job-38027,djinni-cv-87022,.NET,djinni-job-38027,JavaScript,related,3
+djinni-cv-87022__djinni-job-131455,djinni-cv-87022,.NET,djinni-job-131455,Java,random,4
+djinni-cv-87022__djinni-job-21495,djinni-cv-87022,.NET,djinni-job-21495,Other,related,5
+djinni-cv-87022__djinni-job-111013,djinni-cv-87022,.NET,djinni-job-111013,DevOps,random,6
+djinni-cv-87022__djinni-job-84519,djinni-cv-87022,.NET,djinni-job-84519,.NET,same,7
+djinni-cv-87022__djinni-job-56033,djinni-cv-87022,.NET,djinni-job-56033,Node.js,random,8
+djinni-cv-87022__djinni-job-72982,djinni-cv-87022,.NET,djinni-job-72982,.NET,same,9
+djinni-cv-116943__djinni-job-113615,djinni-cv-116943,.NET,djinni-job-113615,.NET,same,0
+djinni-cv-116943__djinni-job-121992,djinni-cv-116943,.NET,djinni-job-121992,PHP,random,1
+djinni-cv-116943__djinni-job-84707,djinni-cv-116943,.NET,djinni-job-84707,.NET,same,2
+djinni-cv-116943__djinni-job-34561,djinni-cv-116943,.NET,djinni-job-34561,JavaScript,related,3
+djinni-cv-116943__djinni-job-128099,djinni-cv-116943,.NET,djinni-job-128099,.NET,same,4
+djinni-cv-116943__djinni-job-124791,djinni-cv-116943,.NET,djinni-job-124791,JavaScript,related,5
+djinni-cv-116943__djinni-job-84652,djinni-cv-116943,.NET,djinni-job-84652,.NET,same,6
+djinni-cv-116943__djinni-job-72136,djinni-cv-116943,.NET,djinni-job-72136,QA,random,7
+djinni-cv-116943__djinni-job-42459,djinni-cv-116943,.NET,djinni-job-42459,Other,related,8
+djinni-cv-116943__djinni-job-8093,djinni-cv-116943,.NET,djinni-job-8093,PHP,random,9
+djinni-cv-118555__djinni-job-23858,djinni-cv-118555,.NET,djinni-job-23858,DevOps,random,0
+djinni-cv-118555__djinni-job-113615,djinni-cv-118555,.NET,djinni-job-113615,.NET,same,1
+djinni-cv-118555__djinni-job-110440,djinni-cv-118555,.NET,djinni-job-110440,DevOps,random,2
+djinni-cv-118555__djinni-job-72391,djinni-cv-118555,.NET,djinni-job-72391,QA,random,3
+djinni-cv-118555__djinni-job-99052,djinni-cv-118555,.NET,djinni-job-99052,JavaScript,related,4
+djinni-cv-118555__djinni-job-99780,djinni-cv-118555,.NET,djinni-job-99780,.NET,same,5
+djinni-cv-118555__djinni-job-2137,djinni-cv-118555,.NET,djinni-job-2137,.NET,same,6
+djinni-cv-118555__djinni-job-36986,djinni-cv-118555,.NET,djinni-job-36986,JavaScript,related,7
+djinni-cv-118555__djinni-job-137768,djinni-cv-118555,.NET,djinni-job-137768,.NET,same,8
+djinni-cv-118555__djinni-job-98780,djinni-cv-118555,.NET,djinni-job-98780,JavaScript,related,9
+djinni-cv-113085__djinni-job-73671,djinni-cv-113085,Node.js,djinni-job-73671,Node.js,same,0
+djinni-cv-113085__djinni-job-116565,djinni-cv-113085,Node.js,djinni-job-116565,Java,related,1
+djinni-cv-113085__djinni-job-129695,djinni-cv-113085,Node.js,djinni-job-129695,DevOps,random,2
+djinni-cv-113085__djinni-job-66525,djinni-cv-113085,Node.js,djinni-job-66525,PHP,random,3
+djinni-cv-113085__djinni-job-85010,djinni-cv-113085,Node.js,djinni-job-85010,.NET,random,4
+djinni-cv-113085__djinni-job-126988,djinni-cv-113085,Node.js,djinni-job-126988,Node.js,same,5
+djinni-cv-113085__djinni-job-35704,djinni-cv-113085,Node.js,djinni-job-35704,Node.js,same,6
+djinni-cv-113085__djinni-job-71374,djinni-cv-113085,Node.js,djinni-job-71374,Java,related,7
+djinni-cv-113085__djinni-job-128589,djinni-cv-113085,Node.js,djinni-job-128589,JavaScript,related,8
+djinni-cv-113085__djinni-job-131907,djinni-cv-113085,Node.js,djinni-job-131907,Node.js,same,9
+djinni-cv-166133__djinni-job-134780,djinni-cv-166133,Node.js,djinni-job-134780,JavaScript,related,0
+djinni-cv-166133__djinni-job-36299,djinni-cv-166133,Node.js,djinni-job-36299,Node.js,same,1
+djinni-cv-166133__djinni-job-54517,djinni-cv-166133,Node.js,djinni-job-54517,JavaScript,related,2
+djinni-cv-166133__djinni-job-33468,djinni-cv-166133,Node.js,djinni-job-33468,JavaScript,related,3
+djinni-cv-166133__djinni-job-67534,djinni-cv-166133,Node.js,djinni-job-67534,Node.js,same,4
+djinni-cv-166133__djinni-job-77602,djinni-cv-166133,Node.js,djinni-job-77602,Node.js,same,5
+djinni-cv-166133__djinni-job-22274,djinni-cv-166133,Node.js,djinni-job-22274,DevOps,random,6
+djinni-cv-166133__djinni-job-85968,djinni-cv-166133,Node.js,djinni-job-85968,Node.js,same,7
+djinni-cv-166133__djinni-job-138100,djinni-cv-166133,Node.js,djinni-job-138100,QA,random,8
+djinni-cv-166133__djinni-job-14762,djinni-cv-166133,Node.js,djinni-job-14762,Marketing,random,9
+djinni-cv-119653__djinni-job-70153,djinni-cv-119653,Node.js,djinni-job-70153,Node.js,same,0
+djinni-cv-119653__djinni-job-79716,djinni-cv-119653,Node.js,djinni-job-79716,Node.js,same,1
+djinni-cv-119653__djinni-job-50904,djinni-cv-119653,Node.js,djinni-job-50904,QA Automation,random,2
+djinni-cv-119653__djinni-job-111124,djinni-cv-119653,Node.js,djinni-job-111124,DevOps,random,3
+djinni-cv-119653__djinni-job-69006,djinni-cv-119653,Node.js,djinni-job-69006,JavaScript,related,4
+djinni-cv-119653__djinni-job-113340,djinni-cv-119653,Node.js,djinni-job-113340,Node.js,same,5
+djinni-cv-119653__djinni-job-78956,djinni-cv-119653,Node.js,djinni-job-78956,Java,related,6
+djinni-cv-119653__djinni-job-87331,djinni-cv-119653,Node.js,djinni-job-87331,PHP,random,7
+djinni-cv-119653__djinni-job-127787,djinni-cv-119653,Node.js,djinni-job-127787,Node.js,same,8
+djinni-cv-119653__djinni-job-8606,djinni-cv-119653,Node.js,djinni-job-8606,Java,related,9
+djinni-cv-83395__djinni-job-113491,djinni-cv-83395,Node.js,djinni-job-113491,Node.js,same,0
+djinni-cv-83395__djinni-job-34291,djinni-cv-83395,Node.js,djinni-job-34291,JavaScript,related,1
+djinni-cv-83395__djinni-job-102608,djinni-cv-83395,Node.js,djinni-job-102608,Node.js,same,2
+djinni-cv-83395__djinni-job-84161,djinni-cv-83395,Node.js,djinni-job-84161,.NET,random,3
+djinni-cv-83395__djinni-job-54258,djinni-cv-83395,Node.js,djinni-job-54258,Java,related,4
+djinni-cv-83395__djinni-job-37982,djinni-cv-83395,Node.js,djinni-job-37982,Node.js,same,5
+djinni-cv-83395__djinni-job-1772,djinni-cv-83395,Node.js,djinni-job-1772,Marketing,random,6
+djinni-cv-83395__djinni-job-71900,djinni-cv-83395,Node.js,djinni-job-71900,Java,related,7
+djinni-cv-83395__djinni-job-36751,djinni-cv-83395,Node.js,djinni-job-36751,Node.js,same,8
+djinni-cv-83395__djinni-job-5015,djinni-cv-83395,Node.js,djinni-job-5015,Other,random,9
+djinni-cv-8675__djinni-job-5259,djinni-cv-8675,Node.js,djinni-job-5259,Node.js,same,0
+djinni-cv-8675__djinni-job-45369,djinni-cv-8675,Node.js,djinni-job-45369,JavaScript,related,1
+djinni-cv-8675__djinni-job-38789,djinni-cv-8675,Node.js,djinni-job-38789,PHP,random,2
+djinni-cv-8675__djinni-job-28158,djinni-cv-8675,Node.js,djinni-job-28158,Other,random,3
+djinni-cv-8675__djinni-job-135115,djinni-cv-8675,Node.js,djinni-job-135115,Node.js,same,4
+djinni-cv-8675__djinni-job-23584,djinni-cv-8675,Node.js,djinni-job-23584,DevOps,random,5
+djinni-cv-8675__djinni-job-37427,djinni-cv-8675,Node.js,djinni-job-37427,Node.js,same,6
+djinni-cv-8675__djinni-job-51300,djinni-cv-8675,Node.js,djinni-job-51300,JavaScript,related,7
+djinni-cv-8675__djinni-job-39147,djinni-cv-8675,Node.js,djinni-job-39147,Node.js,same,8
+djinni-cv-8675__djinni-job-45450,djinni-cv-8675,Node.js,djinni-job-45450,JavaScript,related,9
+djinni-cv-119717__djinni-job-8852,djinni-cv-119717,Node.js,djinni-job-8852,Node.js,same,0
+djinni-cv-119717__djinni-job-3723,djinni-cv-119717,Node.js,djinni-job-3723,JavaScript,related,1
+djinni-cv-119717__djinni-job-84373,djinni-cv-119717,Node.js,djinni-job-84373,.NET,random,2
+djinni-cv-119717__djinni-job-108522,djinni-cv-119717,Node.js,djinni-job-108522,.NET,random,3
+djinni-cv-119717__djinni-job-98882,djinni-cv-119717,Node.js,djinni-job-98882,JavaScript,related,4
+djinni-cv-119717__djinni-job-66412,djinni-cv-119717,Node.js,djinni-job-66412,Other,random,5
+djinni-cv-119717__djinni-job-51399,djinni-cv-119717,Node.js,djinni-job-51399,Node.js,same,6
+djinni-cv-119717__djinni-job-124791,djinni-cv-119717,Node.js,djinni-job-124791,JavaScript,related,7
+djinni-cv-119717__djinni-job-62301,djinni-cv-119717,Node.js,djinni-job-62301,Node.js,same,8
+djinni-cv-119717__djinni-job-8857,djinni-cv-119717,Node.js,djinni-job-8857,Node.js,same,9
+djinni-cv-177462__djinni-job-100825,djinni-cv-177462,Node.js,djinni-job-100825,Other,random,0
+djinni-cv-177462__djinni-job-76176,djinni-cv-177462,Node.js,djinni-job-76176,QA,random,1
+djinni-cv-177462__djinni-job-8458,djinni-cv-177462,Node.js,djinni-job-8458,Node.js,same,2
+djinni-cv-177462__djinni-job-34088,djinni-cv-177462,Node.js,djinni-job-34088,JavaScript,related,3
+djinni-cv-177462__djinni-job-5529,djinni-cv-177462,Node.js,djinni-job-5529,QA Automation,random,4
+djinni-cv-177462__djinni-job-8308,djinni-cv-177462,Node.js,djinni-job-8308,Java,related,5
+djinni-cv-177462__djinni-job-79733,djinni-cv-177462,Node.js,djinni-job-79733,Node.js,same,6
+djinni-cv-177462__djinni-job-79836,djinni-cv-177462,Node.js,djinni-job-79836,Node.js,same,7
+djinni-cv-177462__djinni-job-119723,djinni-cv-177462,Node.js,djinni-job-119723,Node.js,same,8
+djinni-cv-177462__djinni-job-17641,djinni-cv-177462,Node.js,djinni-job-17641,Java,related,9
+djinni-cv-84322__djinni-job-37163,djinni-cv-84322,Java,djinni-job-37163,Node.js,related,0
+djinni-cv-84322__djinni-job-110925,djinni-cv-84322,Java,djinni-job-110925,DevOps,random,1
+djinni-cv-84322__djinni-job-51869,djinni-cv-84322,Java,djinni-job-51869,Java,same,2
+djinni-cv-84322__djinni-job-25686,djinni-cv-84322,Java,djinni-job-25686,DevOps,random,3
+djinni-cv-84322__djinni-job-114309,djinni-cv-84322,Java,djinni-job-114309,JavaScript,random,4
+djinni-cv-84322__djinni-job-30804,djinni-cv-84322,Java,djinni-job-30804,Other,related,5
+djinni-cv-84322__djinni-job-132797,djinni-cv-84322,Java,djinni-job-132797,Java,same,6
+djinni-cv-84322__djinni-job-49724,djinni-cv-84322,Java,djinni-job-49724,Java,same,7
+djinni-cv-84322__djinni-job-62548,djinni-cv-84322,Java,djinni-job-62548,Other,related,8
+djinni-cv-84322__djinni-job-8632,djinni-cv-84322,Java,djinni-job-8632,Java,same,9
+djinni-cv-85069__djinni-job-24469,djinni-cv-85069,Java,djinni-job-24469,DevOps,random,0
+djinni-cv-85069__djinni-job-23406,djinni-cv-85069,Java,djinni-job-23406,DevOps,random,1
+djinni-cv-85069__djinni-job-128264,djinni-cv-85069,Java,djinni-job-128264,Marketing,random,2
+djinni-cv-85069__djinni-job-50484,djinni-cv-85069,Java,djinni-job-50484,Java,same,3
+djinni-cv-85069__djinni-job-51912,djinni-cv-85069,Java,djinni-job-51912,Java,same,4
+djinni-cv-85069__djinni-job-42818,djinni-cv-85069,Java,djinni-job-42818,Other,related,5
+djinni-cv-85069__djinni-job-106734,djinni-cv-85069,Java,djinni-job-106734,Node.js,related,6
+djinni-cv-85069__djinni-job-111536,djinni-cv-85069,Java,djinni-job-111536,Java,same,7
+djinni-cv-85069__djinni-job-126738,djinni-cv-85069,Java,djinni-job-126738,Java,same,8
+djinni-cv-85069__djinni-job-37425,djinni-cv-85069,Java,djinni-job-37425,Other,related,9
+djinni-cv-70718__djinni-job-49843,djinni-cv-70718,Java,djinni-job-49843,Java,same,0
+djinni-cv-70718__djinni-job-22567,djinni-cv-70718,Java,djinni-job-22567,Other,related,1
+djinni-cv-70718__djinni-job-116976,djinni-cv-70718,Java,djinni-job-116976,Java,same,2
+djinni-cv-70718__djinni-job-49889,djinni-cv-70718,Java,djinni-job-49889,Java,same,3
+djinni-cv-70718__djinni-job-49660,djinni-cv-70718,Java,djinni-job-49660,Java,same,4
+djinni-cv-70718__djinni-job-111135,djinni-cv-70718,Java,djinni-job-111135,DevOps,random,5
+djinni-cv-70718__djinni-job-15962,djinni-cv-70718,Java,djinni-job-15962,Other,related,6
+djinni-cv-70718__djinni-job-73427,djinni-cv-70718,Java,djinni-job-73427,.NET,random,7
+djinni-cv-70718__djinni-job-66831,djinni-cv-70718,Java,djinni-job-66831,.NET,random,8
+djinni-cv-70718__djinni-job-70522,djinni-cv-70718,Java,djinni-job-70522,Other,related,9
+djinni-cv-70018__djinni-job-26676,djinni-cv-70018,Java,djinni-job-26676,PHP,random,0
+djinni-cv-70018__djinni-job-49914,djinni-cv-70018,Java,djinni-job-49914,Java,same,1
+djinni-cv-70018__djinni-job-106903,djinni-cv-70018,Java,djinni-job-106903,Node.js,related,2
+djinni-cv-70018__djinni-job-140096,djinni-cv-70018,Java,djinni-job-140096,Other,related,3
+djinni-cv-70018__djinni-job-52039,djinni-cv-70018,Java,djinni-job-52039,Java,same,4
+djinni-cv-70018__djinni-job-81598,djinni-cv-70018,Java,djinni-job-81598,QA,random,5
+djinni-cv-70018__djinni-job-23431,djinni-cv-70018,Java,djinni-job-23431,Node.js,related,6
+djinni-cv-70018__djinni-job-61244,djinni-cv-70018,Java,djinni-job-61244,Java,same,7
+djinni-cv-70018__djinni-job-40209,djinni-cv-70018,Java,djinni-job-40209,QA Automation,random,8
+djinni-cv-70018__djinni-job-35760,djinni-cv-70018,Java,djinni-job-35760,Java,same,9
+djinni-cv-112150__djinni-job-66162,djinni-cv-112150,Java,djinni-job-66162,Marketing,random,0
+djinni-cv-112150__djinni-job-63869,djinni-cv-112150,Java,djinni-job-63869,QA,random,1
+djinni-cv-112150__djinni-job-113706,djinni-cv-112150,Java,djinni-job-113706,Java,same,2
+djinni-cv-112150__djinni-job-48758,djinni-cv-112150,Java,djinni-job-48758,Java,same,3
+djinni-cv-112150__djinni-job-136702,djinni-cv-112150,Java,djinni-job-136702,Other,related,4
+djinni-cv-112150__djinni-job-119566,djinni-cv-112150,Java,djinni-job-119566,Node.js,related,5
+djinni-cv-112150__djinni-job-127777,djinni-cv-112150,Java,djinni-job-127777,JavaScript,random,6
+djinni-cv-112150__djinni-job-72677,djinni-cv-112150,Java,djinni-job-72677,Java,same,7
+djinni-cv-112150__djinni-job-116637,djinni-cv-112150,Java,djinni-job-116637,Java,same,8
+djinni-cv-112150__djinni-job-137572,djinni-cv-112150,Java,djinni-job-137572,Other,related,9
+djinni-cv-70286__djinni-job-120668,djinni-cv-70286,Java,djinni-job-120668,.NET,random,0
+djinni-cv-70286__djinni-job-130471,djinni-cv-70286,Java,djinni-job-130471,Node.js,related,1
+djinni-cv-70286__djinni-job-50472,djinni-cv-70286,Java,djinni-job-50472,Java,same,2
+djinni-cv-70286__djinni-job-61762,djinni-cv-70286,Java,djinni-job-61762,QA Automation,random,3
+djinni-cv-70286__djinni-job-56802,djinni-cv-70286,Java,djinni-job-56802,QA,random,4
+djinni-cv-70286__djinni-job-106508,djinni-cv-70286,Java,djinni-job-106508,Node.js,related,5
+djinni-cv-70286__djinni-job-50121,djinni-cv-70286,Java,djinni-job-50121,Java,same,6
+djinni-cv-70286__djinni-job-48701,djinni-cv-70286,Java,djinni-job-48701,Java,same,7
+djinni-cv-70286__djinni-job-116808,djinni-cv-70286,Java,djinni-job-116808,Java,same,8
+djinni-cv-70286__djinni-job-118485,djinni-cv-70286,Java,djinni-job-118485,Node.js,related,9
+djinni-cv-84315__djinni-job-49166,djinni-cv-84315,Java,djinni-job-49166,Java,same,0
+djinni-cv-84315__djinni-job-116377,djinni-cv-84315,Java,djinni-job-116377,Java,same,1
+djinni-cv-84315__djinni-job-82524,djinni-cv-84315,Java,djinni-job-82524,PHP,random,2
+djinni-cv-84315__djinni-job-114194,djinni-cv-84315,Java,djinni-job-114194,Node.js,related,3
+djinni-cv-84315__djinni-job-127430,djinni-cv-84315,Java,djinni-job-127430,PHP,random,4
+djinni-cv-84315__djinni-job-37127,djinni-cv-84315,Java,djinni-job-37127,Node.js,related,5
+djinni-cv-84315__djinni-job-49885,djinni-cv-84315,Java,djinni-job-49885,Java,same,6
+djinni-cv-84315__djinni-job-68816,djinni-cv-84315,Java,djinni-job-68816,QA Automation,random,7
+djinni-cv-84315__djinni-job-78346,djinni-cv-84315,Java,djinni-job-78346,Node.js,related,8
+djinni-cv-84315__djinni-job-71137,djinni-cv-84315,Java,djinni-job-71137,Java,same,9
+djinni-cv-57687__djinni-job-17094,djinni-cv-57687,Other,djinni-job-17094,Marketing,related,0
+djinni-cv-57687__djinni-job-17584,djinni-cv-57687,Other,djinni-job-17584,Marketing,related,1
+djinni-cv-57687__djinni-job-100825,djinni-cv-57687,Other,djinni-job-100825,Other,same,2
+djinni-cv-57687__djinni-job-24753,djinni-cv-57687,Other,djinni-job-24753,DevOps,random,3
+djinni-cv-57687__djinni-job-12465,djinni-cv-57687,Other,djinni-job-12465,Marketing,related,4
+djinni-cv-57687__djinni-job-52102,djinni-cv-57687,Other,djinni-job-52102,QA Automation,random,5
+djinni-cv-57687__djinni-job-5015,djinni-cv-57687,Other,djinni-job-5015,Other,same,6
+djinni-cv-57687__djinni-job-13237,djinni-cv-57687,Other,djinni-job-13237,Other,same,7
+djinni-cv-57687__djinni-job-57189,djinni-cv-57687,Other,djinni-job-57189,QA,random,8
+djinni-cv-57687__djinni-job-45204,djinni-cv-57687,Other,djinni-job-45204,Other,same,9
+djinni-cv-55390__djinni-job-86533,djinni-cv-55390,Other,djinni-job-86533,Other,same,0
+djinni-cv-55390__djinni-job-126525,djinni-cv-55390,Other,djinni-job-126525,Java,related,1
+djinni-cv-55390__djinni-job-122018,djinni-cv-55390,Other,djinni-job-122018,PHP,random,2
+djinni-cv-55390__djinni-job-39710,djinni-cv-55390,Other,djinni-job-39710,Other,same,3
+djinni-cv-55390__djinni-job-16758,djinni-cv-55390,Other,djinni-job-16758,Marketing,related,4
+djinni-cv-55390__djinni-job-116140,djinni-cv-55390,Other,djinni-job-116140,Java,related,5
+djinni-cv-55390__djinni-job-54766,djinni-cv-55390,Other,djinni-job-54766,QA,random,6
+djinni-cv-55390__djinni-job-25768,djinni-cv-55390,Other,djinni-job-25768,DevOps,random,7
+djinni-cv-55390__djinni-job-30273,djinni-cv-55390,Other,djinni-job-30273,Other,same,8
+djinni-cv-55390__djinni-job-106451,djinni-cv-55390,Other,djinni-job-106451,Other,same,9
+djinni-cv-235__djinni-job-140004,djinni-cv-235,Other,djinni-job-140004,Other,same,0
+djinni-cv-235__djinni-job-26724,djinni-cv-235,Other,djinni-job-26724,DevOps,random,1
+djinni-cv-235__djinni-job-7621,djinni-cv-235,Other,djinni-job-7621,Node.js,random,2
+djinni-cv-235__djinni-job-725,djinni-cv-235,Other,djinni-job-725,Other,same,3
+djinni-cv-235__djinni-job-140206,djinni-cv-235,Other,djinni-job-140206,Other,same,4
+djinni-cv-235__djinni-job-141313,djinni-cv-235,Other,djinni-job-141313,Other,same,5
+djinni-cv-235__djinni-job-61180,djinni-cv-235,Other,djinni-job-61180,Java,related,6
+djinni-cv-235__djinni-job-134958,djinni-cv-235,Other,djinni-job-134958,Java,related,7
+djinni-cv-235__djinni-job-137681,djinni-cv-235,Other,djinni-job-137681,Java,related,8
+djinni-cv-235__djinni-job-97448,djinni-cv-235,Other,djinni-job-97448,QA Automation,random,9
+djinni-cv-6195__djinni-job-16520,djinni-cv-6195,Other,djinni-job-16520,Marketing,related,0
+djinni-cv-6195__djinni-job-129583,djinni-cv-6195,Other,djinni-job-129583,Other,same,1
+djinni-cv-6195__djinni-job-17207,djinni-cv-6195,Other,djinni-job-17207,Other,same,2
+djinni-cv-6195__djinni-job-87193,djinni-cv-6195,Other,djinni-job-87193,QA Automation,random,3
+djinni-cv-6195__djinni-job-40155,djinni-cv-6195,Other,djinni-job-40155,Other,same,4
+djinni-cv-6195__djinni-job-54367,djinni-cv-6195,Other,djinni-job-54367,Java,related,5
+djinni-cv-6195__djinni-job-129860,djinni-cv-6195,Other,djinni-job-129860,Marketing,related,6
+djinni-cv-6195__djinni-job-76828,djinni-cv-6195,Other,djinni-job-76828,JavaScript,random,7
+djinni-cv-6195__djinni-job-15814,djinni-cv-6195,Other,djinni-job-15814,Other,same,8
+djinni-cv-6195__djinni-job-36138,djinni-cv-6195,Other,djinni-job-36138,Node.js,random,9
+djinni-cv-16449__djinni-job-8937,djinni-cv-16449,Other,djinni-job-8937,Node.js,random,0
+djinni-cv-16449__djinni-job-50772,djinni-cv-16449,Other,djinni-job-50772,Java,related,1
+djinni-cv-16449__djinni-job-1458,djinni-cv-16449,Other,djinni-job-1458,Marketing,related,2
+djinni-cv-16449__djinni-job-137510,djinni-cv-16449,Other,djinni-job-137510,JavaScript,random,3
+djinni-cv-16449__djinni-job-140459,djinni-cv-16449,Other,djinni-job-140459,Other,same,4
+djinni-cv-16449__djinni-job-40418,djinni-cv-16449,Other,djinni-job-40418,Other,same,5
+djinni-cv-16449__djinni-job-103757,djinni-cv-16449,Other,djinni-job-103757,Other,same,6
+djinni-cv-16449__djinni-job-117422,djinni-cv-16449,Other,djinni-job-117422,Java,related,7
+djinni-cv-16449__djinni-job-67120,djinni-cv-16449,Other,djinni-job-67120,QA Automation,random,8
+djinni-cv-16449__djinni-job-86570,djinni-cv-16449,Other,djinni-job-86570,Other,same,9
+djinni-cv-188707__djinni-job-44319,djinni-cv-188707,Other,djinni-job-44319,Other,same,0
+djinni-cv-188707__djinni-job-10262,djinni-cv-188707,Other,djinni-job-10262,Other,same,1
+djinni-cv-188707__djinni-job-6238,djinni-cv-188707,Other,djinni-job-6238,QA Automation,random,2
+djinni-cv-188707__djinni-job-90755,djinni-cv-188707,Other,djinni-job-90755,Marketing,related,3
+djinni-cv-188707__djinni-job-116152,djinni-cv-188707,Other,djinni-job-116152,QA Automation,random,4
+djinni-cv-188707__djinni-job-129399,djinni-cv-188707,Other,djinni-job-129399,Other,same,5
+djinni-cv-188707__djinni-job-133408,djinni-cv-188707,Other,djinni-job-133408,Other,same,6
+djinni-cv-188707__djinni-job-25586,djinni-cv-188707,Other,djinni-job-25586,DevOps,random,7
+djinni-cv-188707__djinni-job-117618,djinni-cv-188707,Other,djinni-job-117618,Java,related,8
+djinni-cv-188707__djinni-job-66586,djinni-cv-188707,Other,djinni-job-66586,Java,related,9
+djinni-cv-116984__djinni-job-106505,djinni-cv-116984,Other,djinni-job-106505,DevOps,random,0
+djinni-cv-116984__djinni-job-107188,djinni-cv-116984,Other,djinni-job-107188,Java,related,1
+djinni-cv-116984__djinni-job-55440,djinni-cv-116984,Other,djinni-job-55440,Marketing,related,2
+djinni-cv-116984__djinni-job-53117,djinni-cv-116984,Other,djinni-job-53117,.NET,random,3
+djinni-cv-116984__djinni-job-102733,djinni-cv-116984,Other,djinni-job-102733,Other,same,4
+djinni-cv-116984__djinni-job-27363,djinni-cv-116984,Other,djinni-job-27363,Marketing,related,5
+djinni-cv-116984__djinni-job-62662,djinni-cv-116984,Other,djinni-job-62662,Other,same,6
+djinni-cv-116984__djinni-job-128659,djinni-cv-116984,Other,djinni-job-128659,PHP,random,7
+djinni-cv-116984__djinni-job-21399,djinni-cv-116984,Other,djinni-job-21399,Other,same,8
+djinni-cv-116984__djinni-job-12525,djinni-cv-116984,Other,djinni-job-12525,Other,same,9
+djinni-cv-77045__djinni-job-133103,djinni-cv-77045,QA Automation,djinni-job-133103,.NET,random,0
+djinni-cv-77045__djinni-job-95684,djinni-cv-77045,QA Automation,djinni-job-95684,QA Automation,same,1
+djinni-cv-77045__djinni-job-123931,djinni-cv-77045,QA Automation,djinni-job-123931,QA Automation,same,2
+djinni-cv-77045__djinni-job-64589,djinni-cv-77045,QA Automation,djinni-job-64589,QA,related,3
+djinni-cv-77045__djinni-job-53697,djinni-cv-77045,QA Automation,djinni-job-53697,Node.js,random,4
+djinni-cv-77045__djinni-job-57036,djinni-cv-77045,QA Automation,djinni-job-57036,QA,related,5
+djinni-cv-77045__djinni-job-31853,djinni-cv-77045,QA Automation,djinni-job-31853,JavaScript,random,6
+djinni-cv-77045__djinni-job-64902,djinni-cv-77045,QA Automation,djinni-job-64902,QA,related,7
+djinni-cv-77045__djinni-job-127668,djinni-cv-77045,QA Automation,djinni-job-127668,QA Automation,same,8
+djinni-cv-77045__djinni-job-105972,djinni-cv-77045,QA Automation,djinni-job-105972,QA Automation,same,9
+djinni-cv-153323__djinni-job-15814,djinni-cv-153323,QA Automation,djinni-job-15814,Other,related,0
+djinni-cv-153323__djinni-job-18263,djinni-cv-153323,QA Automation,djinni-job-18263,QA Automation,same,1
+djinni-cv-153323__djinni-job-72902,djinni-cv-153323,QA Automation,djinni-job-72902,.NET,random,2
+djinni-cv-153323__djinni-job-97103,djinni-cv-153323,QA Automation,djinni-job-97103,QA Automation,same,3
+djinni-cv-153323__djinni-job-123989,djinni-cv-153323,QA Automation,djinni-job-123989,QA Automation,same,4
+djinni-cv-153323__djinni-job-96746,djinni-cv-153323,QA Automation,djinni-job-96746,QA,related,5
+djinni-cv-153323__djinni-job-95625,djinni-cv-153323,QA Automation,djinni-job-95625,QA Automation,same,6
+djinni-cv-153323__djinni-job-133126,djinni-cv-153323,QA Automation,djinni-job-133126,Node.js,random,7
+djinni-cv-153323__djinni-job-97471,djinni-cv-153323,QA Automation,djinni-job-97471,QA,related,8
+djinni-cv-153323__djinni-job-31567,djinni-cv-153323,QA Automation,djinni-job-31567,JavaScript,random,9
+djinni-cv-7188__djinni-job-71144,djinni-cv-7188,QA Automation,djinni-job-71144,Java,random,0
+djinni-cv-7188__djinni-job-99423,djinni-cv-7188,QA Automation,djinni-job-99423,JavaScript,random,1
+djinni-cv-7188__djinni-job-67260,djinni-cv-7188,QA Automation,djinni-job-67260,QA Automation,same,2
+djinni-cv-7188__djinni-job-4501,djinni-cv-7188,QA Automation,djinni-job-4501,QA Automation,same,3
+djinni-cv-7188__djinni-job-76173,djinni-cv-7188,QA Automation,djinni-job-76173,QA,related,4
+djinni-cv-7188__djinni-job-106351,djinni-cv-7188,QA Automation,djinni-job-106351,QA Automation,same,5
+djinni-cv-7188__djinni-job-137051,djinni-cv-7188,QA Automation,djinni-job-137051,QA Automation,same,6
+djinni-cv-7188__djinni-job-113805,djinni-cv-7188,QA Automation,djinni-job-113805,Node.js,random,7
+djinni-cv-7188__djinni-job-124517,djinni-cv-7188,QA Automation,djinni-job-124517,QA,related,8
+djinni-cv-7188__djinni-job-136702,djinni-cv-7188,QA Automation,djinni-job-136702,Other,related,9
+djinni-cv-91669__djinni-job-134899,djinni-cv-91669,QA Automation,djinni-job-134899,PHP,random,0
+djinni-cv-91669__djinni-job-52874,djinni-cv-91669,QA Automation,djinni-job-52874,.NET,random,1
+djinni-cv-91669__djinni-job-6127,djinni-cv-91669,QA Automation,djinni-job-6127,QA Automation,same,2
+djinni-cv-91669__djinni-job-64162,djinni-cv-91669,QA Automation,djinni-job-64162,QA,related,3
+djinni-cv-91669__djinni-job-4806,djinni-cv-91669,QA Automation,djinni-job-4806,QA Automation,same,4
+djinni-cv-91669__djinni-job-6374,djinni-cv-91669,QA Automation,djinni-job-6374,QA Automation,same,5
+djinni-cv-91669__djinni-job-5408,djinni-cv-91669,QA Automation,djinni-job-5408,QA Automation,same,6
+djinni-cv-91669__djinni-job-5082,djinni-cv-91669,QA Automation,djinni-job-5082,.NET,random,7
+djinni-cv-91669__djinni-job-135495,djinni-cv-91669,QA Automation,djinni-job-135495,Other,related,8
+djinni-cv-91669__djinni-job-57228,djinni-cv-91669,QA Automation,djinni-job-57228,QA,related,9
+djinni-cv-94940__djinni-job-54757,djinni-cv-94940,QA Automation,djinni-job-54757,QA,related,0
+djinni-cv-94940__djinni-job-6127,djinni-cv-94940,QA Automation,djinni-job-6127,QA Automation,same,1
+djinni-cv-94940__djinni-job-110622,djinni-cv-94940,QA Automation,djinni-job-110622,DevOps,random,2
+djinni-cv-94940__djinni-job-141313,djinni-cv-94940,QA Automation,djinni-job-141313,Other,related,3
+djinni-cv-94940__djinni-job-141131,djinni-cv-94940,QA Automation,djinni-job-141131,PHP,random,4
+djinni-cv-94940__djinni-job-56931,djinni-cv-94940,QA Automation,djinni-job-56931,QA Automation,same,5
+djinni-cv-94940__djinni-job-98067,djinni-cv-94940,QA Automation,djinni-job-98067,QA Automation,same,6
+djinni-cv-94940__djinni-job-73090,djinni-cv-94940,QA Automation,djinni-job-73090,.NET,random,7
+djinni-cv-94940__djinni-job-119718,djinni-cv-94940,QA Automation,djinni-job-119718,QA Automation,same,8
+djinni-cv-94940__djinni-job-119756,djinni-cv-94940,QA Automation,djinni-job-119756,Other,related,9
+djinni-cv-174103__djinni-job-7352,djinni-cv-174103,QA Automation,djinni-job-7352,Other,related,0
+djinni-cv-174103__djinni-job-62964,djinni-cv-174103,QA Automation,djinni-job-62964,DevOps,random,1
+djinni-cv-174103__djinni-job-124408,djinni-cv-174103,QA Automation,djinni-job-124408,QA,related,2
+djinni-cv-174103__djinni-job-73897,djinni-cv-174103,QA Automation,djinni-job-73897,Node.js,random,3
+djinni-cv-174103__djinni-job-95520,djinni-cv-174103,QA Automation,djinni-job-95520,QA Automation,same,4
+djinni-cv-174103__djinni-job-5763,djinni-cv-174103,QA Automation,djinni-job-5763,QA Automation,same,5
+djinni-cv-174103__djinni-job-6964,djinni-cv-174103,QA Automation,djinni-job-6964,.NET,random,6
+djinni-cv-174103__djinni-job-130965,djinni-cv-174103,QA Automation,djinni-job-130965,Other,related,7
+djinni-cv-174103__djinni-job-83298,djinni-cv-174103,QA Automation,djinni-job-83298,QA Automation,same,8
+djinni-cv-174103__djinni-job-106293,djinni-cv-174103,QA Automation,djinni-job-106293,QA Automation,same,9
+djinni-cv-148251__djinni-job-131967,djinni-cv-148251,QA Automation,djinni-job-131967,QA,related,0
+djinni-cv-148251__djinni-job-4560,djinni-cv-148251,QA Automation,djinni-job-4560,QA Automation,same,1
+djinni-cv-148251__djinni-job-79684,djinni-cv-148251,QA Automation,djinni-job-79684,.NET,random,2
+djinni-cv-148251__djinni-job-80349,djinni-cv-148251,QA Automation,djinni-job-80349,QA Automation,same,3
+djinni-cv-148251__djinni-job-107140,djinni-cv-148251,QA Automation,djinni-job-107140,.NET,random,4
+djinni-cv-148251__djinni-job-63994,djinni-cv-148251,QA Automation,djinni-job-63994,QA,related,5
+djinni-cv-148251__djinni-job-6256,djinni-cv-148251,QA Automation,djinni-job-6256,QA Automation,same,6
+djinni-cv-148251__djinni-job-88015,djinni-cv-148251,QA Automation,djinni-job-88015,PHP,random,7
+djinni-cv-148251__djinni-job-765,djinni-cv-148251,QA Automation,djinni-job-765,Other,related,8
+djinni-cv-148251__djinni-job-123931,djinni-cv-148251,QA Automation,djinni-job-123931,QA Automation,same,9
+djinni-cv-186829__djinni-job-127429,djinni-cv-186829,PHP,djinni-job-127429,PHP,same,0
+djinni-cv-186829__djinni-job-86316,djinni-cv-186829,PHP,djinni-job-86316,Other,related,1
+djinni-cv-186829__djinni-job-15997,djinni-cv-186829,PHP,djinni-job-15997,Marketing,random,2
+djinni-cv-186829__djinni-job-70413,djinni-cv-186829,PHP,djinni-job-70413,.NET,random,3
+djinni-cv-186829__djinni-job-121834,djinni-cv-186829,PHP,djinni-job-121834,PHP,same,4
+djinni-cv-186829__djinni-job-74455,djinni-cv-186829,PHP,djinni-job-74455,PHP,same,5
+djinni-cv-186829__djinni-job-74111,djinni-cv-186829,PHP,djinni-job-74111,PHP,same,6
+djinni-cv-186829__djinni-job-96826,djinni-cv-186829,PHP,djinni-job-96826,QA,random,7
+djinni-cv-186829__djinni-job-1058,djinni-cv-186829,PHP,djinni-job-1058,Other,related,8
+djinni-cv-186829__djinni-job-72565,djinni-cv-186829,PHP,djinni-job-72565,JavaScript,related,9
+djinni-cv-122100__djinni-job-121181,djinni-cv-122100,PHP,djinni-job-121181,Node.js,random,0
+djinni-cv-122100__djinni-job-122191,djinni-cv-122100,PHP,djinni-job-122191,PHP,same,1
+djinni-cv-122100__djinni-job-88037,djinni-cv-122100,PHP,djinni-job-88037,PHP,same,2
+djinni-cv-122100__djinni-job-81836,djinni-cv-122100,PHP,djinni-job-81836,QA Automation,random,3
+djinni-cv-122100__djinni-job-87833,djinni-cv-122100,PHP,djinni-job-87833,PHP,same,4
+djinni-cv-122100__djinni-job-44945,djinni-cv-122100,PHP,djinni-job-44945,QA,random,5
+djinni-cv-122100__djinni-job-30994,djinni-cv-122100,PHP,djinni-job-30994,JavaScript,related,6
+djinni-cv-122100__djinni-job-7808,djinni-cv-122100,PHP,djinni-job-7808,PHP,same,7
+djinni-cv-122100__djinni-job-59869,djinni-cv-122100,PHP,djinni-job-59869,JavaScript,related,8
+djinni-cv-122100__djinni-job-119399,djinni-cv-122100,PHP,djinni-job-119399,Other,related,9
+djinni-cv-123946__djinni-job-122342,djinni-cv-123946,PHP,djinni-job-122342,Marketing,random,0
+djinni-cv-123946__djinni-job-12525,djinni-cv-123946,PHP,djinni-job-12525,Other,related,1
+djinni-cv-123946__djinni-job-32121,djinni-cv-123946,PHP,djinni-job-32121,JavaScript,related,2
+djinni-cv-123946__djinni-job-38774,djinni-cv-123946,PHP,djinni-job-38774,PHP,same,3
+djinni-cv-123946__djinni-job-87927,djinni-cv-123946,PHP,djinni-job-87927,PHP,same,4
+djinni-cv-123946__djinni-job-76205,djinni-cv-123946,PHP,djinni-job-76205,QA,random,5
+djinni-cv-123946__djinni-job-118969,djinni-cv-123946,PHP,djinni-job-118969,PHP,same,6
+djinni-cv-123946__djinni-job-13437,djinni-cv-123946,PHP,djinni-job-13437,Marketing,random,7
+djinni-cv-123946__djinni-job-89664,djinni-cv-123946,PHP,djinni-job-89664,Other,related,8
+djinni-cv-123946__djinni-job-63477,djinni-cv-123946,PHP,djinni-job-63477,PHP,same,9
+djinni-cv-122149__djinni-job-129289,djinni-cv-122149,PHP,djinni-job-129289,JavaScript,related,0
+djinni-cv-122149__djinni-job-69270,djinni-cv-122149,PHP,djinni-job-69270,JavaScript,related,1
+djinni-cv-122149__djinni-job-10493,djinni-cv-122149,PHP,djinni-job-10493,Marketing,random,2
+djinni-cv-122149__djinni-job-37403,djinni-cv-122149,PHP,djinni-job-37403,PHP,same,3
+djinni-cv-122149__djinni-job-125981,djinni-cv-122149,PHP,djinni-job-125981,Other,related,4
+djinni-cv-122149__djinni-job-122205,djinni-cv-122149,PHP,djinni-job-122205,PHP,same,5
+djinni-cv-122149__djinni-job-126446,djinni-cv-122149,PHP,djinni-job-126446,PHP,same,6
+djinni-cv-122149__djinni-job-124110,djinni-cv-122149,PHP,djinni-job-124110,QA Automation,random,7
+djinni-cv-122149__djinni-job-70421,djinni-cv-122149,PHP,djinni-job-70421,Node.js,random,8
+djinni-cv-122149__djinni-job-138155,djinni-cv-122149,PHP,djinni-job-138155,PHP,same,9
+djinni-cv-51108__djinni-job-82841,djinni-cv-51108,PHP,djinni-job-82841,PHP,same,0
+djinni-cv-51108__djinni-job-122176,djinni-cv-51108,PHP,djinni-job-122176,PHP,same,1
+djinni-cv-51108__djinni-job-112330,djinni-cv-51108,PHP,djinni-job-112330,JavaScript,related,2
+djinni-cv-51108__djinni-job-140044,djinni-cv-51108,PHP,djinni-job-140044,Other,related,3
+djinni-cv-51108__djinni-job-38826,djinni-cv-51108,PHP,djinni-job-38826,PHP,same,4
+djinni-cv-51108__djinni-job-65333,djinni-cv-51108,PHP,djinni-job-65333,Marketing,random,5
+djinni-cv-51108__djinni-job-50264,djinni-cv-51108,PHP,djinni-job-50264,Java,random,6
+djinni-cv-51108__djinni-job-136474,djinni-cv-51108,PHP,djinni-job-136474,Other,related,7
+djinni-cv-51108__djinni-job-117441,djinni-cv-51108,PHP,djinni-job-117441,Java,random,8
+djinni-cv-51108__djinni-job-88307,djinni-cv-51108,PHP,djinni-job-88307,PHP,same,9
+djinni-cv-172738__djinni-job-8093,djinni-cv-172738,PHP,djinni-job-8093,PHP,same,0
+djinni-cv-172738__djinni-job-121307,djinni-cv-172738,PHP,djinni-job-121307,Node.js,random,1
+djinni-cv-172738__djinni-job-128589,djinni-cv-172738,PHP,djinni-job-128589,JavaScript,related,2
+djinni-cv-172738__djinni-job-34165,djinni-cv-172738,PHP,djinni-job-34165,PHP,same,3
+djinni-cv-172738__djinni-job-59570,djinni-cv-172738,PHP,djinni-job-59570,DevOps,random,4
+djinni-cv-172738__djinni-job-121758,djinni-cv-172738,PHP,djinni-job-121758,PHP,same,5
+djinni-cv-172738__djinni-job-36382,djinni-cv-172738,PHP,djinni-job-36382,Node.js,random,6
+djinni-cv-172738__djinni-job-5015,djinni-cv-172738,PHP,djinni-job-5015,Other,related,7
+djinni-cv-172738__djinni-job-74544,djinni-cv-172738,PHP,djinni-job-74544,PHP,same,8
+djinni-cv-172738__djinni-job-77438,djinni-cv-172738,PHP,djinni-job-77438,JavaScript,related,9
+djinni-cv-123943__djinni-job-38868,djinni-cv-123943,PHP,djinni-job-38868,PHP,same,0
+djinni-cv-123943__djinni-job-52295,djinni-cv-123943,PHP,djinni-job-52295,Other,related,1
+djinni-cv-123943__djinni-job-73928,djinni-cv-123943,PHP,djinni-job-73928,QA,random,2
+djinni-cv-123943__djinni-job-49889,djinni-cv-123943,PHP,djinni-job-49889,Java,random,3
+djinni-cv-123943__djinni-job-9440,djinni-cv-123943,PHP,djinni-job-9440,PHP,same,4
+djinni-cv-123943__djinni-job-68767,djinni-cv-123943,PHP,djinni-job-68767,PHP,same,5
+djinni-cv-123943__djinni-job-116209,djinni-cv-123943,PHP,djinni-job-116209,Java,random,6
+djinni-cv-123943__djinni-job-111332,djinni-cv-123943,PHP,djinni-job-111332,Other,related,7
+djinni-cv-123943__djinni-job-59890,djinni-cv-123943,PHP,djinni-job-59890,JavaScript,related,8
+djinni-cv-123943__djinni-job-78576,djinni-cv-123943,PHP,djinni-job-78576,PHP,same,9
+djinni-cv-151379__djinni-job-96768,djinni-cv-151379,QA,djinni-job-96768,QA,same,0
+djinni-cv-151379__djinni-job-98139,djinni-cv-151379,QA,djinni-job-98139,QA,same,1
+djinni-cv-151379__djinni-job-57041,djinni-cv-151379,QA,djinni-job-57041,QA,same,2
+djinni-cv-151379__djinni-job-28367,djinni-cv-151379,QA,djinni-job-28367,Marketing,random,3
+djinni-cv-151379__djinni-job-5844,djinni-cv-151379,QA,djinni-job-5844,QA Automation,related,4
+djinni-cv-151379__djinni-job-111893,djinni-cv-151379,QA,djinni-job-111893,JavaScript,random,5
+djinni-cv-151379__djinni-job-125922,djinni-cv-151379,QA,djinni-job-125922,Other,related,6
+djinni-cv-151379__djinni-job-116351,djinni-cv-151379,QA,djinni-job-116351,Java,random,7
+djinni-cv-151379__djinni-job-17159,djinni-cv-151379,QA,djinni-job-17159,Other,related,8
+djinni-cv-151379__djinni-job-64237,djinni-cv-151379,QA,djinni-job-64237,QA,same,9
+djinni-cv-94517__djinni-job-96681,djinni-cv-94517,QA,djinni-job-96681,QA,same,0
+djinni-cv-94517__djinni-job-72290,djinni-cv-94517,QA,djinni-job-72290,QA,same,1
+djinni-cv-94517__djinni-job-68717,djinni-cv-94517,QA,djinni-job-68717,DevOps,random,2
+djinni-cv-94517__djinni-job-133270,djinni-cv-94517,QA,djinni-job-133270,Java,random,3
+djinni-cv-94517__djinni-job-45525,djinni-cv-94517,QA,djinni-job-45525,Other,related,4
+djinni-cv-94517__djinni-job-64351,djinni-cv-94517,QA,djinni-job-64351,QA,same,5
+djinni-cv-94517__djinni-job-103762,djinni-cv-94517,QA,djinni-job-103762,Other,related,6
+djinni-cv-94517__djinni-job-6528,djinni-cv-94517,QA,djinni-job-6528,QA Automation,related,7
+djinni-cv-94517__djinni-job-113436,djinni-cv-94517,QA,djinni-job-113436,Node.js,random,8
+djinni-cv-94517__djinni-job-119283,djinni-cv-94517,QA,djinni-job-119283,QA,same,9
+djinni-cv-95086__djinni-job-64300,djinni-cv-95086,QA,djinni-job-64300,QA,same,0
+djinni-cv-95086__djinni-job-97157,djinni-cv-95086,QA,djinni-job-97157,QA,same,1
+djinni-cv-95086__djinni-job-7418,djinni-cv-95086,QA,djinni-job-7418,Node.js,random,2
+djinni-cv-95086__djinni-job-77458,djinni-cv-95086,QA,djinni-job-77458,QA Automation,related,3
+djinni-cv-95086__djinni-job-118983,djinni-cv-95086,QA,djinni-job-118983,PHP,random,4
+djinni-cv-95086__djinni-job-50606,djinni-cv-95086,QA,djinni-job-50606,Java,random,5
+djinni-cv-95086__djinni-job-87041,djinni-cv-95086,QA,djinni-job-87041,Other,related,6
+djinni-cv-95086__djinni-job-64890,djinni-cv-95086,QA,djinni-job-64890,QA,same,7
+djinni-cv-95086__djinni-job-64636,djinni-cv-95086,QA,djinni-job-64636,QA,same,8
+djinni-cv-95086__djinni-job-129583,djinni-cv-95086,QA,djinni-job-129583,Other,related,9
+djinni-cv-148439__djinni-job-118983,djinni-cv-148439,QA,djinni-job-118983,PHP,random,0
+djinni-cv-148439__djinni-job-120989,djinni-cv-148439,QA,djinni-job-120989,Node.js,random,1
+djinni-cv-148439__djinni-job-6531,djinni-cv-148439,QA,djinni-job-6531,QA Automation,related,2
+djinni-cv-148439__djinni-job-80416,djinni-cv-148439,QA,djinni-job-80416,QA,same,3
+djinni-cv-148439__djinni-job-5218,djinni-cv-148439,QA,djinni-job-5218,QA,same,4
+djinni-cv-148439__djinni-job-72510,djinni-cv-148439,QA,djinni-job-72510,QA,same,5
+djinni-cv-148439__djinni-job-98073,djinni-cv-148439,QA,djinni-job-98073,QA Automation,related,6
+djinni-cv-148439__djinni-job-29975,djinni-cv-148439,QA,djinni-job-29975,Other,related,7
+djinni-cv-148439__djinni-job-25448,djinni-cv-148439,QA,djinni-job-25448,DevOps,random,8
+djinni-cv-148439__djinni-job-64248,djinni-cv-148439,QA,djinni-job-64248,QA,same,9
+djinni-cv-151583__djinni-job-80416,djinni-cv-151583,QA,djinni-job-80416,QA,same,0
+djinni-cv-151583__djinni-job-69708,djinni-cv-151583,QA,djinni-job-69708,JavaScript,random,1
+djinni-cv-151583__djinni-job-73583,djinni-cv-151583,QA,djinni-job-73583,Node.js,random,2
+djinni-cv-151583__djinni-job-4525,djinni-cv-151583,QA,djinni-job-4525,QA Automation,related,3
+djinni-cv-151583__djinni-job-39419,djinni-cv-151583,QA,djinni-job-39419,PHP,random,4
+djinni-cv-151583__djinni-job-86584,djinni-cv-151583,QA,djinni-job-86584,Other,related,5
+djinni-cv-151583__djinni-job-77226,djinni-cv-151583,QA,djinni-job-77226,Other,related,6
+djinni-cv-151583__djinni-job-97785,djinni-cv-151583,QA,djinni-job-97785,QA,same,7
+djinni-cv-151583__djinni-job-119215,djinni-cv-151583,QA,djinni-job-119215,QA,same,8
+djinni-cv-151583__djinni-job-57257,djinni-cv-151583,QA,djinni-job-57257,QA,same,9
+djinni-cv-95826__djinni-job-65091,djinni-cv-95826,QA,djinni-job-65091,Marketing,random,0
+djinni-cv-95826__djinni-job-119778,djinni-cv-95826,QA,djinni-job-119778,Marketing,random,1
+djinni-cv-95826__djinni-job-96124,djinni-cv-95826,QA,djinni-job-96124,QA Automation,related,2
+djinni-cv-95826__djinni-job-54794,djinni-cv-95826,QA,djinni-job-54794,QA,same,3
+djinni-cv-95826__djinni-job-77226,djinni-cv-95826,QA,djinni-job-77226,Other,related,4
+djinni-cv-95826__djinni-job-104568,djinni-cv-95826,QA,djinni-job-104568,QA Automation,related,5
+djinni-cv-95826__djinni-job-55329,djinni-cv-95826,QA,djinni-job-55329,Java,random,6
+djinni-cv-95826__djinni-job-137103,djinni-cv-95826,QA,djinni-job-137103,QA,same,7
+djinni-cv-95826__djinni-job-54876,djinni-cv-95826,QA,djinni-job-54876,QA,same,8
+djinni-cv-95826__djinni-job-63645,djinni-cv-95826,QA,djinni-job-63645,QA,same,9
+djinni-cv-193181__djinni-job-28873,djinni-cv-193181,QA,djinni-job-28873,Marketing,random,0
+djinni-cv-193181__djinni-job-124217,djinni-cv-193181,QA,djinni-job-124217,QA,same,1
+djinni-cv-193181__djinni-job-75866,djinni-cv-193181,QA,djinni-job-75866,QA,same,2
+djinni-cv-193181__djinni-job-85115,djinni-cv-193181,QA,djinni-job-85115,QA,same,3
+djinni-cv-193181__djinni-job-39035,djinni-cv-193181,QA,djinni-job-39035,Other,related,4
+djinni-cv-193181__djinni-job-54794,djinni-cv-193181,QA,djinni-job-54794,QA,same,5
+djinni-cv-193181__djinni-job-17159,djinni-cv-193181,QA,djinni-job-17159,Other,related,6
+djinni-cv-193181__djinni-job-62388,djinni-cv-193181,QA,djinni-job-62388,QA Automation,related,7
+djinni-cv-193181__djinni-job-71066,djinni-cv-193181,QA,djinni-job-71066,Java,random,8
+djinni-cv-193181__djinni-job-16547,djinni-cv-193181,QA,djinni-job-16547,Marketing,random,9

@@ -18,10 +18,10 @@ from .tools import ToolBox
 
 
 class VerifiedSingleAgent:
-    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, task: str = "p3_single_verified"):
+    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, task: str = "p3_single_verified", *, client=None, capture_preverify=False, semantic_verify=False):
         self.tb = toolbox
-        self.inner = SingleAgent(toolbox, model=model, top_n=top_n, task="p3_single_agent")  # same cache namespace as the plain agent
-        self.host = MultiAgent(toolbox, model=model, top_n=top_n, task=task)  # only its verifier node is used
+        self.inner = SingleAgent(toolbox, model=model, top_n=top_n, task="p3_single_agent", client=client)
+        self.host = MultiAgent(toolbox, model=model, top_n=top_n, task=task, client=client, capture_preverify=capture_preverify, semantic_verify=semantic_verify)
 
     def run(self, resume: str, preferences: str = "", *, progress: ProgressCallback | None = None) -> AgentRun:
         t0 = time.perf_counter()

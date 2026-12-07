@@ -31,7 +31,7 @@ class MState(TypedDict):
 
 
 class MultiAgent:
-    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, candidate_k: int | None = None, matcher_max_candidates: int = 15, task: str = "p3_multi_agent", use_verifier: bool = True):
+    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, candidate_k: int | None = None, matcher_max_candidates: int = 15, task: str = "p3_multi_agent", use_verifier: bool = True, *, client=None, capture_preverify=False, semantic_verify=False):
         cfg = models_cfg()["p3_agent"]
         self.tb = toolbox
         self.model = model
@@ -40,7 +40,11 @@ class MultiAgent:
         self.candidate_k = candidate_k or cfg["candidate_k"]
         self.matcher_max = matcher_max_candidates
         self.use_verifier = use_verifier
-        self.client = LLMClient(task=task)
+        if semantic_verify and not use_verifier:
+            raise ValueError("Semantic verification requires the existing verifier")
+        self.semantic_verify = semantic_verify
+        self.client = client if client is not None else LLMClient(task=task)
+        self.capture_preverify = capture_preverify
         self.p_plan, self.p_match, self.p_verify = load_prompt("p3_planner_v1"), load_prompt("p3_matcher_v1"), load_prompt("p3_verifier_v1")
         self.graph = self._build()
 
@@ -114,6 +118,9 @@ class MultiAgent:
         return {"ranking": ranking}
 
     def verifier(self, s: MState, writer: StreamWriter = None) -> dict[str, Any]:
+        if getattr(self, "capture_preverify", False):
+            from copy import deepcopy
+            self._run.extra["preverify_ranking"] = deepcopy(s["ranking"])
         t0 = time.perf_counter()
         if not self.use_verifier:  # ablation: the Matcher's claims go out unchecked
             self._run.trace.append({"node": "verifier", "skipped": True})
@@ -154,6 +161,11 @@ class MultiAgent:
             notify(writer, ProgressEvent("verified", len(verified), total))
         self._run.trace.append({"node": "verifier", "flagged": n_flagged, "repaired": n_repaired, "dropped": n_dropped, "ms": round((time.perf_counter() - t0) * 1000, 1)})
         self._run.extra.update({"verifier_flagged": n_flagged, "verifier_repaired": n_repaired, "verifier_dropped": n_dropped})
+        if getattr(self, "semantic_verify", False):
+            from .semantic_verifier import filter_ranking
+            verified, usage = filter_ranking(verified, self.client)
+            if usage is not None:
+                self._run.add_usage(usage)
         return {"verified": verified}
 
     def _build(self):

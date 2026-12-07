@@ -1,0 +1,34 @@
+[
+  {
+    "variant": "OLD",
+    "column": "skill",
+    "sha256": "a02b2d3132e25143a51d7257db92c04b34a7096766352541ac87481ef893f9f5",
+    "sentences": 3174,
+    "differing_sentences": 0,
+    "differing_sids": []
+  },
+  {
+    "variant": "OLD",
+    "column": "knowledge",
+    "sha256": "472c782a7e0cf71301138ee258f18e9677fb300612f3d0ac10de6cf11b4b9307",
+    "sentences": 3174,
+    "differing_sentences": 0,
+    "differing_sids": []
+  },
+  {
+    "variant": "NEW",
+    "column": "skill",
+    "sha256": "babbed1e5489be9a33655e3d19da417c22b1e9ec19cd189d2e23920d175e6eb4",
+    "sentences": 3174,
+    "differing_sentences": 0,
+    "differing_sids": []
+  },
+  {
+    "variant": "NEW",
+    "column": "knowledge",
+    "sha256": "7795d54759c7b6d2710897ed4b0753af6f556b4549df1a1b0e95ef311b2c126e",
+    "sentences": 3174,
+    "differing_sentences": 0,
+    "differing_sids": []
+  }
+]

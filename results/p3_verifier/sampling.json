@@ -1,0 +1,2831 @@
+{
+  "frame": {
+    "seed": 20261203,
+    "occurrences": 2327,
+    "unique": 2174,
+    "conflicting_duplicate_strata": 0,
+    "original_population": 655,
+    "seen_distinct": 89,
+    "seen_in_population": 40,
+    "seen_moved_from_new": 27,
+    "dev_population": 682,
+    "test_population": 1492,
+    "dev_passed": 555,
+    "dev_auxiliary": 49,
+    "original_cv_ids": [
+      "djinni-cv-105449",
+      "djinni-cv-109824",
+      "djinni-cv-119381",
+      "djinni-cv-119860",
+      "djinni-cv-120581",
+      "djinni-cv-124531",
+      "djinni-cv-143738",
+      "djinni-cv-145696",
+      "djinni-cv-161393",
+      "djinni-cv-164185",
+      "djinni-cv-188695",
+      "djinni-cv-27425",
+      "djinni-cv-28678",
+      "djinni-cv-28988",
+      "djinni-cv-30477",
+      "djinni-cv-47119",
+      "djinni-cv-48345",
+      "djinni-cv-48346",
+      "djinni-cv-57041",
+      "djinni-cv-6976",
+      "djinni-cv-70150",
+      "djinni-cv-71744",
+      "djinni-cv-77004",
+      "djinni-cv-7960",
+      "djinni-cv-79928",
+      "djinni-cv-81405",
+      "djinni-cv-84559",
+      "djinni-cv-87548",
+      "djinni-cv-9058",
+      "djinni-cv-90969"
+    ],
+    "seen_claim_ids": [
+      "04e6a8efeeb46fc007035db1fb041c2b7ee68833e906d66925cfcf366062b8ed",
+      "066c65dec505b64ec9f715f26a577e672bd9f276dbc4643a80761aec80583119",
+      "06b44821365248178b8e4a15841ae8820023a3d9b386eca783627d992cfaf0a9",
+      "073d5f1ff8da8e960bfbea7a205a35eda99deae454cebde4b2cf0d08ff80d5d9",
+      "0e50af2dee8d516e669f34fa0f3624ae3fd6afd72f959d41e0167634c9755aa4",
+      "0ecdad2a93c7e55f27915f6993c77c84b2b467e1f51060289417fc15c84f2697",
+      "0fca8859dd613c46169e0e7c6d03fa68a921ebe1579ba042d050161d3d94c287",
+      "167dc92181304db7189ed6065ac9817daf18818271fe1db88a40cb7a9270b3b8",
+      "173ee7216fd912a81929830cb79cca9e50e35adea5077d113b15e4ed6c74b2f3",
+      "17c23eb2fe5117a887e6ad88f7292ece55289890ee0104a5e97e8b1afa5e8bc4",
+      "1bb6a171e745b13cadcaa910d8b8a42982c8bf194e63fcbf0f13e8f4101748c0",
+      "1c3d75365253d39c690d18336e9cbd45cbf40502209592c06a1bfcbbe8e75b5e",
+      "1d15c90db7241a7b8c488d02303dfb3046b77c0afdf11721d5c042d3efacc27b",
+      "1d1b7720405f1adb8ff910d150507e928845bcf6c57769c8eebbf525a8ffea19",
+      "1f9f7c279c95c600543fdd7beae69c784c10ebdc590d38c1c64417e7c4313f98",
+      "1ffb6702b6a8ee1bffcd3c5cd4bfc24fc16d7747fd1097fb449579418cdf6da6",
+      "2342e51d93330c61fa7e331ef5eb7755aa92ee7e8f12173ba7c60c3848cfe34f",
+      "248085f6f91ab6100e6735f25c07e55f3ac60ba4454d89da6b56fbbef7409d16",
+      "2b35b9636b73d93d7b035e8842f867a051b61d0e6837c9324dbc0e226765f16e",
+      "2e2ff52150c5ea5f03bdb7892ea28af3f6d35b9878734296bef79f11c6edb7ec",
+      "2f23c05a191f6169a81c189389e0a63b5ef6d399f68d86bc2745da3cc6332b3c",
+      "35e4642f24c959bd946529d622192463010dc2b2fb47d1fe93b6c68bcf3702ef",
+      "381d43eb692c4807e282dda169ab65c9bfb84e0b84e0ba52ed2ce2dc510e1ced",
+      "383c21f26552996920d485c42ae922834f389e938fbfe49b798c336fcb68382f",
+      "39492cf37b5d92e612547e7bec5eba4e5a02e75f4f5cbdf90aa27d09d8a646e9",
+      "39f5ee2254fe6c1fde28cee1420e41af3ee7f56522f7bcf884a7eecfa7dbc92f",
+      "425d1e68ef18c5969c80813495615d592945d2c9b9a239ad6398073385220556",
+      "4a81b2f0278ba2a899987afa9777cf2fdf96fb0526dc5a5206a4d9b32d777291",
+      "4b22790f18a48564334e070d8eb4ad72235f85e9779382c69ae8bd7f673ba225",
+      "4d252a6c68eada71902504a54c8898cb9063d91ccd403b3ddd311d8b90c38980",
+      "55e061e60de8373b9d23c7b3c6185a8da7fbe67466827c736d430f3ef5bf2584",
+      "596fafbba8f129f03a2470abee01a66c253d4f6557019db9d1551aa236754e02",
+      "5f4dfdd48aeb13400447b4e1885f044805d9cfef9fffd8a3bf392ed20e338bcc",
+      "65947568910cb4b6450641127cdb8100f355e76f359cd9202539e91030d9029c",
+      "67e2e82d7055c83c31b87e73cc2516460a777fcc0bf2777dba6c706718755d29",
+      "69fd3e50d0ef4ce3fef48ecb452fcd57e63dc5d2b45998dc1d96836e64f13103",
+      "6a13141aab76114b3884ff0082f7334a1550c1ace737a7074a59642ef1c98c99",
+      "6a3d6f48efd3a30ce626235206670b07f2b980e3474f004650c9820824a96404",
+      "7a6ab21c1ea23afd3a03f98f88dd80c5936bf184416c2fd5add42647ae8d488a",
+      "7ee51a6e0ab81bd12f0f062968786df1d90967d52447e89f88b7ed30455c948b",
+      "800e5bb3e43a1c53c4c209fa2b496f251cdb1f2b933cc1f66e462e8ff7531173",
+      "810197f9b37de7880067c1cfa87f95b08c4aabba170ecd9a6672f208ecb5386d",
+      "844471aa022eebccfee63cc0c0ba0018fdbd3f4c13809127da9046f934cca5ee",
+      "846f06e5b7f92421fc580d87e9ff28cd08a801b266dd4f1c57d58c6b741184c3",
+      "87de68d69c991820338be97684fc848d8d96cfaa4d63c11e7f1ff4fdf4a3c1d4",
+      "880bf862bfc46aa732e2e0913725e98acc1629a91785c5313835ca802f4d3b5a",
+      "8a320e9c5d59f4273b31af5704a86cfdbd3efcd161ebe3db744101c060647b11",
+      "8dca90af0a62b920cfdc02b74dd4328e3c09f941c6b90e5577c41f0f116ab4b8",
+      "8dd88230beaa1aff4dd7dbde9dd0db96f74e03c786ed9ead6abcac5977a4812c",
+      "8fa3b79882bc2575deb4822ccfdc6b087c7d6a87a631aee7b55b86f7ca66dd66",
+      "90acd374d9aac3c4033241733386c81c910946872f9b3556ae36b14728baa1fb",
+      "987f21c7c98a05aeff93fcd5a4735dfa263d27624e340d8e3cbfbe0545cb632b",
+      "99024622efc66ef57699f5ceccd2f85c3ef33061bbd63556259b95fd3ba4ee1e",
+      "999000e487dcb86c5010da5812f01f394a3311cbd00a9cd1b5e5967561bd84ea",
+      "9bae32e026934435914c8be82619dcee4ab521c95d96e0759c50c3ace27c5689",
+      "9f5eb064a1607e72087747f43572c190224930ca149edc98479e35b652c59bb6",
+      "a08b07edfabc628dbf664b238dd2f950ab06f1ebcd749abcf0b7f92088b6bd4a",
+      "a485ecad51d34b6a0d5da1b00211a732b649c6ab9c213638805635661180b194",
+      "accbbded978cd0cb2b266a8c7f908f992e7234520831414595177c4980011a2d",
+      "b3a06d659def2effdc01663e1ea061d32a22bfefb92f0cf7b5c15669bebbf1b8",
+      "b5b615c8389df796609d7acb4a0089eeb3ff7ee7edc6f39c59a6e4493385b4ad",
+      "b5edd85553798655c41638487ded5d2bd16cdaf8b339e03e57422d4c1dff6dab",
+      "bb01b785a87fb3f52abb58d8dd242a662d0e8fdec2ea109fb63efc81895c485e",
+      "bb0300fb0e3a10f7f74a03e4f815c642b7d72fead5c252044a5f2448235182b2",
+      "bb2a4d445f3ec83ecbf9fc2d12166c58bb1a98480d01eba109fde348cc4161cf",
+      "bc2e3f8b434b7f91d607490f3481a07967ab72495f384bbab75c3003f2059ccb",
+      "c498fefdeb544f2bb5124076ac25e58ef61aa0822f17697868f48af240fa611b",
+      "c6bc38738c24782f95d726ddaf89472e0a0a7786058d8938042ff1bb2b8f8aef",
+      "c745e89c2e1f75e7ef9676aa5fe555b580caa81c9733a3327f8088bd52859b83",
+      "c8374a667b5b654b25300ae53c94d5d9364d5188e9a432962d7bd70b9b5fbeb6",
+      "cb62a6884a351fe63d15cec7dcd885c3d3abed5e198ff114367cde819e9b24f0",
+      "cce5d7a662282763935d2c355529a04a9986d10730d8a32401f8c215434bf5ab",
+      "d22ef927b1c90a71d819778373c241b0694c95d79c94c934a76f78ff8725f097",
+      "d25c60c7c5b73c27ccf859a93352a601f9c49af346cc612bd592551725de62e1",
+      "d6b37f549e80db735ce12af5b34346879a6f8f9914087f372103a76ce1d877f1",
+      "d928b58aef8e2634fb9cf9f4ef2bbbd42a45d04e310fe64dffce46339ac8bfd2",
+      "daacb0d68cb7aba8c6e5376282dab0c49a5644c164e9bcd17c622f6fd2e898cb",
+      "dccd182ccaf7c3e22d8f12a30b6df4a4911f7288fbaa9ccbfad7635a3ec85618",
+      "dd02305d9ec06b5c855202f249cfb7da66effb5c2a44db9258fe265340ab0063",
+      "e281275179f05630da0cc9149b62d7545dd396ddbfe99327a469dbcd2e51edfa",
+      "e5e327d6f474bdf1a36d0926e86c59da279ea2293c2f2399b9fa2309079b5a70",
+      "e698217eaeedce435384b94b53f829ba86cdb7f014b8581cda53c54dab07fffa",
+      "ea05e545bde40c318368e4c3d354ab26cdf2c020eae2783a6fc1a22a2e3ecda9",
+      "ead60efdcdbd2f0c0bad819de54e44aa2f208d1d20e0437ec0edb271fff1fa45",
+      "f44242a17985ceb956945fe81235fd651d83de8ea352b7dd8b3364e7806ebf6e",
+      "f594f44013617a29beefe5d2a674a05975a27b9c72fcef404827ec765366a2fc",
+      "f9c42fb989473599230ef2e14964acd4c40f2be3ae511fe303ec0246f8616ee7",
+      "fcb2758eeff81a823663d2dd4825274914a05c4c9387295aca43876ea0d54efb",
+      "ff52894002f1e83e7d7dce08b69d38ceb4547337b335f534b4800d35f1f5643a"
+    ],
+    "strata": {
+      "a": 699,
+      "b1": 96,
+      "b2": 93,
+      "b3": 104,
+      "c": 116,
+      "d": 32,
+      "rejected": 352
+    },
+    "drawn": {
+      "b2": 20,
+      "a": 30,
+      "c": 25,
+      "rejected": 10,
+      "b3": 35,
+      "d": 10,
+      "b1": 20
+    },
+    "dev_sha256": "d02c2aed8a4bc466c1ddee3470bae581825f0debbc71bcb28f5d7447267402a1",
+    "workbook_sha256": "833593e1b27e41056759e4c496c35246ae64eefbae592e2731d1c918498b898d"
+  },
+  "rows": [
+    {
+      "number": "V001",
+      "claim_id": "cc03f7969999896bf26d697b3a10b73264a5ffabfa7e78392ae7da9163f04ca6",
+      "cv_id": "djinni-cv-151379",
+      "job_id": "djinni-job-96768",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          2
+        ],
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V002",
+      "claim_id": "ef78feb9c99fa4928d24540da3b9f9b3d434e38e25b070987b39d57cef64bae3",
+      "cv_id": "djinni-cv-40795",
+      "job_id": "djinni-job-76796",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V003",
+      "claim_id": "7b728c1aae68a996d5954d4c251008c2330e13590bd6f4cd7094867aaf1b4930",
+      "cv_id": "djinni-cv-94517",
+      "job_id": "djinni-job-64351",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V004",
+      "claim_id": "a79095582d054e71f1c5b29520bdb335cdc71de90c44e39801e030cf46165936",
+      "cv_id": "djinni-cv-189600",
+      "job_id": "djinni-job-106597",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          1
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V005",
+      "claim_id": "a8ae0f44dc7b85d427df657ddd982e418f0193f8fe6d1f150775a5bb8934c18e",
+      "cv_id": "djinni-cv-119653",
+      "job_id": "djinni-job-127787",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V006",
+      "claim_id": "ebacd3f041d45345427575332da587752da16c595c91e0a80bb5cc0314a0361a",
+      "cv_id": "djinni-cv-40795",
+      "job_id": "djinni-job-74455",
+      "sources": [
+        [
+          "single_verified",
+          8,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V007",
+      "claim_id": "3a728c3fc522ada904942a982d0b037d38b2f29dd0fa843f0ec1e5a6ab40aa9b",
+      "cv_id": "djinni-cv-91669",
+      "job_id": "djinni-job-6374",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V008",
+      "claim_id": "c0989a6094e7cd9ea630b2ab4c80d05b45fc393ba5badbd733bda01892f0371b",
+      "cv_id": "djinni-cv-27319",
+      "job_id": "djinni-job-78017",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V009",
+      "claim_id": "0f5817a6f2eb31057c76cff739a8f63b1e38b47bfaa90e434783c9544a9f3268",
+      "cv_id": "djinni-cv-119653",
+      "job_id": "djinni-job-113340",
+      "sources": [
+        [
+          "multi",
+          2,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V010",
+      "claim_id": "cde6ac795aca74349d9348fd228505a1f3dc7f5d60203a1df83991ff707865ed",
+      "cv_id": "djinni-cv-94517",
+      "job_id": "djinni-job-96681",
+      "sources": [
+        [
+          "multi",
+          0,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V011",
+      "claim_id": "3b5bdb6d8f97970fb17d43c1fc804a82aeeb571058823620e5e64c5157ae95d4",
+      "cv_id": "djinni-cv-27186",
+      "job_id": "djinni-job-25309",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V012",
+      "claim_id": "aa312128b4452d3f0f81a32a7a2335c4ddcb30016037c16a8e0dcf93ce342343",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-66525",
+      "sources": [
+        [
+          "single_verified",
+          6,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V013",
+      "claim_id": "6b79f8d26a265152445c05866ac6f19a802812e9b6ddce0320d01cd91431384a",
+      "cv_id": "djinni-cv-16449",
+      "job_id": "djinni-job-86570",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V014",
+      "claim_id": "49336987805f35bff01545a134671095e6e36d1343c9cab3b3f32ec31692089e",
+      "cv_id": "djinni-cv-8675",
+      "job_id": "djinni-job-37427",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V015",
+      "claim_id": "d33b17859e69bc4a438f630be33953b605578a32a220987b357a2357c07404f5",
+      "cv_id": "djinni-cv-172738",
+      "job_id": "djinni-job-59570",
+      "sources": [
+        [
+          "multi",
+          2,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V016",
+      "claim_id": "c787518012135fbb6cef0b318c0759ca2d419a061e80607bdc1a8fe3b79e4ea0",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-56931",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V017",
+      "claim_id": "96fda372c5e00a212d4af6eb593621468d1b0b0ca9e5ab9c973a87a35f194d2b",
+      "cv_id": "djinni-cv-7188",
+      "job_id": "djinni-job-137051",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V018",
+      "claim_id": "4a4c3624053add75f46cf2205e1c604ffbf4066d48ea482c134ecc52cc000fbc",
+      "cv_id": "djinni-cv-34976",
+      "job_id": "djinni-job-51213",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V019",
+      "claim_id": "755b51e975b0adb3930fec30776bdc043f2e57b257af303b9d4bbb6c82b6c821",
+      "cv_id": "djinni-cv-151583",
+      "job_id": "djinni-job-119215",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V020",
+      "claim_id": "549545140cd742d51ae2a2a77ea25ae8bb6df4c48ea73eb16e73e9ddbd633289",
+      "cv_id": "djinni-cv-57865",
+      "job_id": "djinni-job-130147",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V021",
+      "claim_id": "5f0ca705215f6b15d8979eaa449734bbbf449dcef63978475121763b475e29df",
+      "cv_id": "djinni-cv-123943",
+      "job_id": "djinni-job-38868",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V022",
+      "claim_id": "a16759c53b99598b1ed7758848f85138b018f4d2a49d78d769f7d31cf6d437b7",
+      "cv_id": "djinni-cv-40795",
+      "job_id": "djinni-job-28785",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V023",
+      "claim_id": "35493a27bcb3906eaca45f266bd84d2d6c8ddb3af881577d855ad900cb74f844",
+      "cv_id": "djinni-cv-151583",
+      "job_id": "djinni-job-119215",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V024",
+      "claim_id": "df441ba53ea80b06c26796a5bd7cee13e19bc77e3065a793e15c5b18008c0409",
+      "cv_id": "djinni-cv-6195",
+      "job_id": "djinni-job-16520",
+      "sources": [
+        [
+          "multi",
+          0,
+          1
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V025",
+      "claim_id": "841c8cc5367efd1f5cbe01de8e738a8f1d0ef6a0644d8eb985c66cb1d7a69f7a",
+      "cv_id": "djinni-cv-112757",
+      "job_id": "djinni-job-38482",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V026",
+      "claim_id": "94e48c5a83a80d6bb46a55f5499639da3bb418fe1f41d6ca35beddab58a9aa48",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-119756",
+      "sources": [
+        [
+          "multi",
+          6,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V027",
+      "claim_id": "170561089d1bf7f28095a8f33aa44cb32dec53b19acd4e2321d266e448a04bcb",
+      "cv_id": "djinni-cv-52955",
+      "job_id": "djinni-job-72565",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V028",
+      "claim_id": "170561089d1bf7f28095a8f33aa44cb32dec53b19acd4e2321d266e448a04bcb",
+      "cv_id": "djinni-cv-52955",
+      "job_id": "djinni-job-72565",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V029",
+      "claim_id": "67a18150f8f49090d3417cfd90cbbd9815c219f95baaab8ec9d702bb314251fc",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-95684",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V030",
+      "claim_id": "1418231a00ae8025db918efbeb805fe1dc1af955d8c90f5057e04e0f270c36b0",
+      "cv_id": "djinni-cv-109156",
+      "job_id": "djinni-job-65163",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V031",
+      "claim_id": "6253af126c97230ecb5ef470d0b5f7811f487ff9ecdd15beacdfab69a5f2af33",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-99114",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          0
+        ],
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V032",
+      "claim_id": "21ec3648cd5fa9b5a892c8596169bf666dbc49ddf633972630fe44749199fb93",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-54757",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V033",
+      "claim_id": "d09decdd4841da0e9b5fa7da4cacf9a1f4c468669e98b5249bb01fd9c3b7abf2",
+      "cv_id": "djinni-cv-189600",
+      "job_id": "djinni-job-48925",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V034",
+      "claim_id": "a6eb156541e75557ee8984499a5f421871d450cce7e1fa352fd0241f1eb731fe",
+      "cv_id": "djinni-cv-51108",
+      "job_id": "djinni-job-82841",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V035",
+      "claim_id": "39a0a8316fbae171d6c6206c733d70f4e624c272d73270e9b0d9574a085c9ae0",
+      "cv_id": "djinni-cv-85069",
+      "job_id": "djinni-job-24469",
+      "sources": [
+        [
+          "single_verified",
+          6,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V036",
+      "claim_id": "c87bd18f89ed9e89a61bd52126250354107811b1bb8ae5164a228d549177b10a",
+      "cv_id": "djinni-cv-151379",
+      "job_id": "djinni-job-28367",
+      "sources": [
+        [
+          "multi",
+          8,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V037",
+      "claim_id": "07b9337c42644a1e823f112deb72254ad653227dd67693fefa2a49860521b97d",
+      "cv_id": "djinni-cv-177462",
+      "job_id": "djinni-job-79836",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V038",
+      "claim_id": "3abf0087c15e2625360ffeb740f9a734fb8a78bdde618c116255b1581e13da62",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-123931",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V039",
+      "claim_id": "c8192426519b52ba5ffb563da47b4b04dbdf45523ab9d3317147031838fe73c1",
+      "cv_id": "djinni-cv-122100",
+      "job_id": "djinni-job-121181",
+      "sources": [
+        [
+          "single_verified",
+          4,
+          1
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V040",
+      "claim_id": "1418231a00ae8025db918efbeb805fe1dc1af955d8c90f5057e04e0f270c36b0",
+      "cv_id": "djinni-cv-109156",
+      "job_id": "djinni-job-65163",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V041",
+      "claim_id": "3355fa9a313ce762f225742a0f8d458b3d29e1a69b96ee9433192dac3654d1a4",
+      "cv_id": "djinni-cv-52955",
+      "job_id": "djinni-job-141227",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V042",
+      "claim_id": "629a24539309dbd70d0b1b6378f1824d363e83be0c84543d27e6c67d2488f94e",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-73306",
+      "sources": [
+        [
+          "multi",
+          8,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V043",
+      "claim_id": "c29e044a90483fab72f6facc46c22a5ec9dab9ebc11caf16b9c3871c772d248d",
+      "cv_id": "djinni-cv-192263",
+      "job_id": "djinni-job-133230",
+      "sources": [
+        [
+          "multi",
+          3,
+          1
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V044",
+      "claim_id": "b742c6f92087adcd24ba3c77e88439d46a876c152efb7e577d177067446f056d",
+      "cv_id": "djinni-cv-116943",
+      "job_id": "djinni-job-72136",
+      "sources": [
+        [
+          "single_verified",
+          7,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V045",
+      "claim_id": "6d975f0f813876f033bbaf09a50bd85220059afa171e199c77a233572cd06f19",
+      "cv_id": "djinni-cv-186829",
+      "job_id": "djinni-job-96826",
+      "sources": [
+        [
+          "single_verified",
+          6,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V046",
+      "claim_id": "569c4aef135c848a64863a39b246767c7b91e4a6de8653cf1359decc5ac69b80",
+      "cv_id": "djinni-cv-57865",
+      "job_id": "djinni-job-9192",
+      "sources": [
+        [
+          "multi",
+          7,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V047",
+      "claim_id": "8881b45214539051c4c4bdc7afb68c5a00e30cf760d4021a0e6936c6b701d0d9",
+      "cv_id": "djinni-cv-29380",
+      "job_id": "djinni-job-23579",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V048",
+      "claim_id": "8e82dc034cb3dc0bf8bb2018190972512f5c70e21b4ad6aa4c446541a333d8cd",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-55221",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V049",
+      "claim_id": "0f5817a6f2eb31057c76cff739a8f63b1e38b47bfaa90e434783c9544a9f3268",
+      "cv_id": "djinni-cv-119653",
+      "job_id": "djinni-job-113340",
+      "sources": [
+        [
+          "multi",
+          2,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V050",
+      "claim_id": "104c4415630c655e73bad35d787d84055ddbd0db09f6518d2698818641637172",
+      "cv_id": "djinni-cv-170462",
+      "job_id": "djinni-job-27385",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          3
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V051",
+      "claim_id": "d51cac642f15d497cc919c59fbbacaaf9aa7af901b35b21fbf45f7750d7ec2d5",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-131967",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V052",
+      "claim_id": "5a8a54471740958c98edfcdc39d90377383b024c2467ed7f380a6e49a6d69c50",
+      "cv_id": "djinni-cv-107746",
+      "job_id": "djinni-job-29201",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V053",
+      "claim_id": "10cf773bec6836a79b26f57e3168b74ddbeafb6f4905898818d1898335866242",
+      "cv_id": "djinni-cv-116943",
+      "job_id": "djinni-job-84652",
+      "sources": [
+        [
+          "multi",
+          0,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V054",
+      "claim_id": "50b72afd68ae49e86be81db739e1b03cdd4653b409380afbcdddbbe42a1c7bec",
+      "cv_id": "djinni-cv-50871",
+      "job_id": "djinni-job-38229",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V055",
+      "claim_id": "23b5a3794874608cb39e32484d251879f6dc6b3dd2c8525032c47acc431accba",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-4560",
+      "sources": [
+        [
+          "multi",
+          5,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V056",
+      "claim_id": "9338d7eead572d10a80c58ef586635fa1a447f928bff5fbf23a419e10f353037",
+      "cv_id": "djinni-cv-112150",
+      "job_id": "djinni-job-48758",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V057",
+      "claim_id": "e1dee165f3070759b7c121db59c7eb9588cb7de83a9f5266453cb9982a2a6fc3",
+      "cv_id": "djinni-cv-151583",
+      "job_id": "djinni-job-119215",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V058",
+      "claim_id": "96fda372c5e00a212d4af6eb593621468d1b0b0ca9e5ab9c973a87a35f194d2b",
+      "cv_id": "djinni-cv-7188",
+      "job_id": "djinni-job-137051",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V059",
+      "claim_id": "29602d46c8ad9cec415cf453e651fb61ea8ad651eacf3450bd375ce23c98bbea",
+      "cv_id": "djinni-cv-95086",
+      "job_id": "djinni-job-64300",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V060",
+      "claim_id": "ac84b65eaa0dd67cc9f09b257ab6bad66dffca86794d964743a6d8fbfe6ebdcf",
+      "cv_id": "djinni-cv-27186",
+      "job_id": "djinni-job-23539",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          6
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V061",
+      "claim_id": "003d752cc438a9029c851b7e3059f9e9bfc50b11a06c5c2b7a4bdf611976ef16",
+      "cv_id": "djinni-cv-8675",
+      "job_id": "djinni-job-37427",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V062",
+      "claim_id": "0bab1ad065c2537b035e53c0c8feaa9844a17ae62a73d026a33a9cd24ce3df35",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-64902",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V063",
+      "claim_id": "6eec67cf8348d55d8d108827a3b5d4475be1cc0ba1f88c47960687904b11af4c",
+      "cv_id": "djinni-cv-119653",
+      "job_id": "djinni-job-79716",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V064",
+      "claim_id": "1534d0b4d682faedae815d75ef1e35795a586e665a7167efa3e13a3bff8576bd",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-64902",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V065",
+      "claim_id": "c9913d9323cff49cfcb11134820817d64be4aeb065821d39b796910540e53037",
+      "cv_id": "djinni-cv-70718",
+      "job_id": "djinni-job-116976",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          0
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V066",
+      "claim_id": "9c5727755112fcfe5e353fcef39fe1dca35a6feb09763bdce9022daf636a25f4",
+      "cv_id": "djinni-cv-27018",
+      "job_id": "djinni-job-129642",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V067",
+      "claim_id": "568c2729a27add31273042fdc07c9d50d745cd1f840502f2d33956d026e7c731",
+      "cv_id": "djinni-cv-87022",
+      "job_id": "djinni-job-84519",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V068",
+      "claim_id": "d1ae67e23a4bf997b92b1c5e19907cc57f9ac78dc8d9793b401225de7f48efcf",
+      "cv_id": "djinni-cv-50871",
+      "job_id": "djinni-job-36557",
+      "sources": [
+        [
+          "multi",
+          5,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V069",
+      "claim_id": "dcdf75af8ffb406ae10dee91b02650f3d3cc5d504208d0a4a06d130f78cf8cf2",
+      "cv_id": "djinni-cv-172738",
+      "job_id": "djinni-job-8093",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V070",
+      "claim_id": "3567396bc255962c36ac79c0c46cdc1c68941271409a3074012ca7433660b1e5",
+      "cv_id": "djinni-cv-94517",
+      "job_id": "djinni-job-72290",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V071",
+      "claim_id": "6475dc0fcdcca5c863b61deb2e0283b2c23ab425fec4286215178309e64abc65",
+      "cv_id": "djinni-cv-70718",
+      "job_id": "djinni-job-49889",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V072",
+      "claim_id": "d4f721051c5a6ca40acd7fb6e87f4e9058886cbc09c1ff59044e3dc9c1cea563",
+      "cv_id": "djinni-cv-170462",
+      "job_id": "djinni-job-27385",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V073",
+      "claim_id": "285ee7ec3bbfe7a21d729e6396f8ca6f381fb76ede6ebe6cc5d63fed6b6864b0",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-123931",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V074",
+      "claim_id": "eb8747cb6f57312ffac28cb1950923a4891f9cc3d59928f604d75136cb53c2c2",
+      "cv_id": "djinni-cv-108327",
+      "job_id": "djinni-job-126271",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V075",
+      "claim_id": "368d4111b8b2eead06e0c00f1358f4c180805777086da451bacb680c073f57fb",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-54757",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          1
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V076",
+      "claim_id": "05f5b7c08345a48a1878fca51ed418c7dacf1329bda0953fcdec90aa60a105e1",
+      "cv_id": "djinni-cv-84322",
+      "job_id": "djinni-job-110925",
+      "sources": [
+        [
+          "single_verified",
+          8,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V077",
+      "claim_id": "c276a3df229e8586f734187ec0181e17fdc3ed5f5225582473089ece58a8a751",
+      "cv_id": "djinni-cv-51108",
+      "job_id": "djinni-job-122176",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V078",
+      "claim_id": "d7fe0e401962c086241d23d8486752d8a89cf951d5bdccfb00eb19ca6da7fb19",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-4560",
+      "sources": [
+        [
+          "multi",
+          5,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V079",
+      "claim_id": "cd78e8e579e14f47fcada86b22025db40a656c2466cff37feb891991628ac0f6",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-36121",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V080",
+      "claim_id": "571d153c027ab80f9cbf0dd0f4c391a86164ed555cfae65ac125ef103e5beaed",
+      "cv_id": "djinni-cv-50871",
+      "job_id": "djinni-job-38229",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V081",
+      "claim_id": "b978de6e4c29928d44e9f200716d1ed647e9dc6bad748293df6cb3a48eee1fbb",
+      "cv_id": "djinni-cv-57865",
+      "job_id": "djinni-job-1695",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V082",
+      "claim_id": "120054657cb4af34a7b75fc1533e911cb3393e44800a2f326a2e3a02c7ed8138",
+      "cv_id": "djinni-cv-6195",
+      "job_id": "djinni-job-129860",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V083",
+      "claim_id": "fe9a8634bd99020a57a50f36780bd8e50cfd9748840ef4d60ff9dc9cb873de99",
+      "cv_id": "djinni-cv-38223",
+      "job_id": "djinni-job-112730",
+      "sources": [
+        [
+          "multi",
+          2,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V084",
+      "claim_id": "2459a2b639e2ae76fc7c1843c3fe3f89817fe1aed84513013f9b141aed601aa5",
+      "cv_id": "djinni-cv-151583",
+      "job_id": "djinni-job-86584",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V085",
+      "claim_id": "bbe4c3b46355ddcee0091a14e8c3c78a3e99537b2d1b619a037d57b9d862f9c5",
+      "cv_id": "djinni-cv-119717",
+      "job_id": "djinni-job-51399",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V086",
+      "claim_id": "548b0a5dfcc2b19fe717b5b7201e41ef5fca070ad5ebbbaf70401a088bc75f86",
+      "cv_id": "djinni-cv-112757",
+      "job_id": "djinni-job-6063",
+      "sources": [
+        [
+          "single_verified",
+          4,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V087",
+      "claim_id": "e6d854e418cd7ec274d946c300370823c0bcbda86a2f534b41a31af754709440",
+      "cv_id": "djinni-cv-123946",
+      "job_id": "djinni-job-38774",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          3
+        ],
+        [
+          "multi",
+          0,
+          4
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V088",
+      "claim_id": "19d2e228ddfcb3b1ca96504f4569fda6e28997a3ff19f7e84b9f5676b84a1e1b",
+      "cv_id": "djinni-cv-55390",
+      "job_id": "djinni-job-86533",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V089",
+      "claim_id": "947c9bb321ee9c7b13cb844b24b7064bd7c2b3f0430b22a1e2be5aa452793cd8",
+      "cv_id": "djinni-cv-29651",
+      "job_id": "djinni-job-79614",
+      "sources": [
+        [
+          "single_verified",
+          4,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V090",
+      "claim_id": "13ded3038b3b91b235062133c97d05f9a7e9c047e1805fbe3d489f22c29c9355",
+      "cv_id": "djinni-cv-166133",
+      "job_id": "djinni-job-67534",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V091",
+      "claim_id": "40426805be9ce5d9cd09d558a113eea5cf41473003baa1619f5ded4799b9e64d",
+      "cv_id": "djinni-cv-29651",
+      "job_id": "djinni-job-23342",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V092",
+      "claim_id": "50b72afd68ae49e86be81db739e1b03cdd4653b409380afbcdddbbe42a1c7bec",
+      "cv_id": "djinni-cv-50871",
+      "job_id": "djinni-job-38229",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V093",
+      "claim_id": "84299524997fb83a425a66bea27c82b7083d65ba928d866b137c6873b7cf3cf4",
+      "cv_id": "djinni-cv-40795",
+      "job_id": "djinni-job-643",
+      "sources": [
+        [
+          "multi",
+          5,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V094",
+      "claim_id": "ff11d4f2e10b5e02da639b60529dc9979f7001a150374e4f94aecb29050676e9",
+      "cv_id": "djinni-cv-188707",
+      "job_id": "djinni-job-25586",
+      "sources": [
+        [
+          "single_verified",
+          7,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V095",
+      "claim_id": "cf99047f7563171e80eead8e0e46b3d5f6ceb026466bcf8e65e738017214c883",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-87292",
+      "sources": [
+        [
+          "single_verified",
+          9,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V096",
+      "claim_id": "0bab1ad065c2537b035e53c0c8feaa9844a17ae62a73d026a33a9cd24ce3df35",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-64902",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V097",
+      "claim_id": "df441ba53ea80b06c26796a5bd7cee13e19bc77e3065a793e15c5b18008c0409",
+      "cv_id": "djinni-cv-6195",
+      "job_id": "djinni-job-16520",
+      "sources": [
+        [
+          "multi",
+          0,
+          1
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V098",
+      "claim_id": "1a0bb9fef44bdb8c1009faf9d9d16bb344bd1e6d92488ea7c51d271024f5d074",
+      "cv_id": "djinni-cv-112689",
+      "job_id": "djinni-job-126594",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          4
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V099",
+      "claim_id": "20f316f85dcbbaf07f129a65be44147650f68025cda0519b8360ab1e2df30f13",
+      "cv_id": "djinni-cv-52955",
+      "job_id": "djinni-job-53528",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V100",
+      "claim_id": "336b0108793c8ff4e2ef929204a8f3ef4ba0f4c96374506ef54013e05cf64e61",
+      "cv_id": "djinni-cv-27935",
+      "job_id": "djinni-job-25159",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V101",
+      "claim_id": "6a812490b13962d26a266c70df8c83b3babffa22b4fbfa23a7b0a61b333fc03b",
+      "cv_id": "djinni-cv-112689",
+      "job_id": "djinni-job-132827",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V102",
+      "claim_id": "ab78824bf6779b3acd0f8f74c80f1701d4224e70ec06127c77839741a39df041",
+      "cv_id": "djinni-cv-151379",
+      "job_id": "djinni-job-5844",
+      "sources": [
+        [
+          "single_verified",
+          4,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V103",
+      "claim_id": "9f02afeb5ebfd8ff296b1501dd300531a961e8b6d1146529c418bcea9a94d9a3",
+      "cv_id": "djinni-cv-87022",
+      "job_id": "djinni-job-84519",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V104",
+      "claim_id": "0f4161d44a78ab7962ba0ea9f2c95686da4e457080b15d0d1582267078ce3f50",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-123931",
+      "sources": [
+        [
+          "multi",
+          1,
+          2
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V105",
+      "claim_id": "a20c0bec0875ea867d8ed4474ccb48dbbb49b349088a347d7aa022638acee143",
+      "cv_id": "djinni-cv-7188",
+      "job_id": "djinni-job-106351",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V106",
+      "claim_id": "e4ab4812c6f3a28dc5c834c9e6074a0b8e5a0f6ad843597d68bb84eb076368bc",
+      "cv_id": "djinni-cv-83395",
+      "job_id": "djinni-job-113491",
+      "sources": [
+        [
+          "multi",
+          3,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V107",
+      "claim_id": "1d5041c3353efad0070ccab3929733cd95581ca25dade48e83eafa915d3e42d0",
+      "cv_id": "djinni-cv-8675",
+      "job_id": "djinni-job-135115",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V108",
+      "claim_id": "b1e764ec04e26bf0d7084759dbd35dd96ea858c10e770bcea92a09233c964988",
+      "cv_id": "djinni-cv-148439",
+      "job_id": "djinni-job-5218",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V109",
+      "claim_id": "51a650a4b11d1e6f7dfd8e1e1035e55d031884c8f8370e1205c2e9a54bba3723",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-73671",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V110",
+      "claim_id": "e5fc31a2f6cda5596fb198cfa2e574b2393e6c4dfd17ccf96fec68f75f191d19",
+      "cv_id": "djinni-cv-170462",
+      "job_id": "djinni-job-17686",
+      "sources": [
+        [
+          "multi",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V111",
+      "claim_id": "9a7747a8acb7f57122f1e7208d57f8aea135145b3ecaa5e17dd98213a4d19232",
+      "cv_id": "djinni-cv-38223",
+      "job_id": "djinni-job-69884",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V112",
+      "claim_id": "12e022a1540cd6202c1b9d14baf665c50baafc549e81d5e88278cabd54ab1c1c",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-128589",
+      "sources": [
+        [
+          "multi",
+          5,
+          1
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V113",
+      "claim_id": "07bd6eb300e38febce97f456660907b5f49da618f586699ef9569a8130c88508",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-88015",
+      "sources": [
+        [
+          "multi",
+          6,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V114",
+      "claim_id": "23cdc7bb8889d94f7cab24272503e21f17edc65defbf6f5716e91271d8b7042c",
+      "cv_id": "djinni-cv-7188",
+      "job_id": "djinni-job-67260",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V115",
+      "claim_id": "a384c35c0b0dd5fcbe62ed6275db3ad72e0652aef91096821586676081e98a2f",
+      "cv_id": "djinni-cv-85069",
+      "job_id": "djinni-job-111536",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          0
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V116",
+      "claim_id": "34510832b7b83e71818047172bf83b5b5b691192bc4e9b3c0aba2e0fc2cdf699",
+      "cv_id": "djinni-cv-112689",
+      "job_id": "djinni-job-132827",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V117",
+      "claim_id": "262d14454b0e0ca472dcbcfabf13755a1b75c77acf0ce6383449c05a68b81377",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-35704",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V118",
+      "claim_id": "2c303e71a9d82505478750c3132c9390361ac625ead74ef2aeb461b6227be804",
+      "cv_id": "djinni-cv-186829",
+      "job_id": "djinni-job-72565",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          0
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V119",
+      "claim_id": "2b1ea05463f441d9fe2723b4b56718e82b7f0519228eb4ff4d6b59ebe5570967",
+      "cv_id": "djinni-cv-109218",
+      "job_id": "djinni-job-22609",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V120",
+      "claim_id": "262d14454b0e0ca472dcbcfabf13755a1b75c77acf0ce6383449c05a68b81377",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-35704",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V121",
+      "claim_id": "fb98e3eec6e306549ff9a59098e58ee49df0230dc36612cffcde10b39ea54f31",
+      "cv_id": "djinni-cv-8675",
+      "job_id": "djinni-job-135115",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V122",
+      "claim_id": "bf0a554e11c7528aafa95f77aab8656ca6a027389e991aa087d92ce00da37aaf",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-64589",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          3
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V123",
+      "claim_id": "7f54c1609ec4d322d7808da218996f777b16d46f2e306460c2fe15dbfaabf536",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-127668",
+      "sources": [
+        [
+          "single_verified",
+          6,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V124",
+      "claim_id": "c5c67a73edb6d7487e8701e1fb5b17802a8ad487cc688b143111e9d4ff8fb210",
+      "cv_id": "djinni-cv-123946",
+      "job_id": "djinni-job-38774",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V125",
+      "claim_id": "56fd7c01da2bb9c07736cd8402d160cce467317067f4bf61614e3ab9350d2de9",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-55221",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V126",
+      "claim_id": "907f1d7ba047ccc892e587068ed025eed26b437ac02ac37ecf1ef80a1d816a3a",
+      "cv_id": "djinni-cv-192263",
+      "job_id": "djinni-job-76348",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          3
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V127",
+      "claim_id": "797e1d9d7c937271e80dfa78adef4d7f23a759c64fd38a40da7390d3e2dcdef2",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-98067",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V128",
+      "claim_id": "d51cac642f15d497cc919c59fbbacaaf9aa7af901b35b21fbf45f7750d7ec2d5",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-131967",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V129",
+      "claim_id": "dc4606587cd6323c1f5bc6cfe4b894eac50d6b890bfe37b212c22b32586e7cd0",
+      "cv_id": "djinni-cv-109218",
+      "job_id": "djinni-job-27090",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V130",
+      "claim_id": "6f7c2c523a76cedf6e0c5d621bc5a6e66979c4292d82a496f55a75aa538d84b9",
+      "cv_id": "djinni-cv-77045",
+      "job_id": "djinni-job-64589",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V131",
+      "claim_id": "9bd6c836c35f3b03bcdca7146da24f531f93fe01b5bbcc7c08fdbb91a1f7879f",
+      "cv_id": "djinni-cv-70718",
+      "job_id": "djinni-job-49843",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V132",
+      "claim_id": "f7eaebb75415e1db316eb02ec1e3ecfb7caf5cb444d883dc0194bc5af1a586d5",
+      "cv_id": "djinni-cv-119653",
+      "job_id": "djinni-job-78956",
+      "sources": [
+        [
+          "multi",
+          5,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V133",
+      "claim_id": "c5e88a2a149175943e42c19a778ca9a5af4a8588129f76458710012f00b9b5e5",
+      "cv_id": "djinni-cv-87022",
+      "job_id": "djinni-job-84519",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V134",
+      "claim_id": "dc4606587cd6323c1f5bc6cfe4b894eac50d6b890bfe37b212c22b32586e7cd0",
+      "cv_id": "djinni-cv-109218",
+      "job_id": "djinni-job-27090",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V135",
+      "claim_id": "24b2c90b1e1c605fe7277d84969acac67400b34100623b60f6dd896baf437e9d",
+      "cv_id": "djinni-cv-91669",
+      "job_id": "djinni-job-57228",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V136",
+      "claim_id": "1b05e8a6646bd87625420fbc82367f5ab0aee60ee5d23eb01a583d20c72300b7",
+      "cv_id": "djinni-cv-8675",
+      "job_id": "djinni-job-135115",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V137",
+      "claim_id": "90e7345336407a3797648751afda20b4602295b94f0f89f1b9e0911e1d8b29ee",
+      "cv_id": "djinni-cv-151379",
+      "job_id": "djinni-job-98139",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V138",
+      "claim_id": "9116dcc42ef77b4ccdb06c6f09226a1bbee5fb7165406dc159a2df842a32bb0c",
+      "cv_id": "djinni-cv-95086",
+      "job_id": "djinni-job-87041",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V139",
+      "claim_id": "ffb71e1a9e05bec5d6468929be48b9665a2e9a6ee443373e5f3a21cea4708367",
+      "cv_id": "djinni-cv-172738",
+      "job_id": "djinni-job-59570",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          1
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V140",
+      "claim_id": "6e2fe23b9a1a8d319e36cb672d992a5bcda2fdc04a2ebb8a87d1378feb7509f8",
+      "cv_id": "djinni-cv-94517",
+      "job_id": "djinni-job-64351",
+      "sources": [
+        [
+          "multi",
+          1,
+          1
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V141",
+      "claim_id": "7ca17ac356c4c0f78f8a283075836ec676da7b3cb5b390b3e2332c95f2655c10",
+      "cv_id": "djinni-cv-7188",
+      "job_id": "djinni-job-124517",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          1
+        ],
+        [
+          "multi",
+          5,
+          1
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V142",
+      "claim_id": "5d2eaeaa707c7a6e7c82ca6d8785a0950a2f1a02f13162867ba53316df3786c3",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-54757",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "b2",
+      "population": 93,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V143",
+      "claim_id": "8e4c91226957f45cb5eea7c504d2900e34517a52f5313e52149a3054ce817500",
+      "cv_id": "djinni-cv-36576",
+      "job_id": "djinni-job-56005",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          1
+        ],
+        [
+          "multi",
+          5,
+          1
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V144",
+      "claim_id": "5f0ca705215f6b15d8979eaa449734bbbf449dcef63978475121763b475e29df",
+      "cv_id": "djinni-cv-123943",
+      "job_id": "djinni-job-38868",
+      "sources": [
+        [
+          "single_verified",
+          2,
+          0
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V145",
+      "claim_id": "eb8747cb6f57312ffac28cb1950923a4891f9cc3d59928f604d75136cb53c2c2",
+      "cv_id": "djinni-cv-108327",
+      "job_id": "djinni-job-126271",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          2
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V146",
+      "claim_id": "04ea22bdeaee9f0b7db6494281664027d31f3443433dd8758da1ba72649d8aa5",
+      "cv_id": "djinni-cv-189600",
+      "job_id": "djinni-job-106597",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V147",
+      "claim_id": "ba2e64759749fa56b4318f94adae3b8a789d07c852abe8b05e556be07ed62c97",
+      "cv_id": "djinni-cv-27935",
+      "job_id": "djinni-job-110678",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V148",
+      "claim_id": "43fa7ec4be5aa6f10863a0fa3ecc0774db29259a275b0a99038edef765245309",
+      "cv_id": "djinni-cv-113085",
+      "job_id": "djinni-job-73671",
+      "sources": [
+        [
+          "multi",
+          0,
+          2
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V149",
+      "claim_id": "9cdeddbf91e4e2c42e43c3ee0710d33e0df016804fc2ae5223e42c72bf10f1e1",
+      "cv_id": "djinni-cv-154599",
+      "job_id": "djinni-job-84045",
+      "sources": [
+        [
+          "single_verified",
+          8,
+          0
+        ],
+        [
+          "multi",
+          8,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V150",
+      "claim_id": "4eeda5307c19230129e659ba739512e0382bc3f1164afaa5777ddefc4dbe0d54",
+      "cv_id": "djinni-cv-151583",
+      "job_id": "djinni-job-97785",
+      "sources": [
+        [
+          "single_verified",
+          3,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V151",
+      "claim_id": "6e92c73188cc80cfde1779e1fc4b1ea8f68e9ec9cbc4665970a7ffedca5378e5",
+      "cv_id": "djinni-cv-94940",
+      "job_id": "djinni-job-119718",
+      "sources": [
+        [
+          "multi",
+          0,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V152",
+      "claim_id": "de73e2d3f5e7504f51b99a86be0416e19c841e6168e3d1ce711dd2f436ce13c6",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-79684",
+      "sources": [
+        [
+          "single_verified",
+          6,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V153",
+      "claim_id": "9bd77a390e243c0dce05190b25f2a38940bc30ab05b3018775f2854d9e9ae295",
+      "cv_id": "djinni-cv-174103",
+      "job_id": "djinni-job-73897",
+      "sources": [
+        [
+          "multi",
+          6,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V154",
+      "claim_id": "90e7345336407a3797648751afda20b4602295b94f0f89f1b9e0911e1d8b29ee",
+      "cv_id": "djinni-cv-151379",
+      "job_id": "djinni-job-98139",
+      "sources": [
+        [
+          "multi",
+          2,
+          1
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V155",
+      "claim_id": "18966b4bf44821094f5fdd849523b5467722dd18bac2fc7bea4d4499ed6a6d67",
+      "cv_id": "djinni-cv-148251",
+      "job_id": "djinni-job-63994",
+      "sources": [
+        [
+          "multi",
+          4,
+          1
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V156",
+      "claim_id": "8ae7ff8d3cac62ee3d235488c27a24541598c62f6060406cbfe34fea1420e813",
+      "cv_id": "djinni-cv-27186",
+      "job_id": "djinni-job-110301",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          5
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V157",
+      "claim_id": "1b1b55fab76e5669e6867c590e66bca8b0f40c449baa48335a134fa96d181da9",
+      "cv_id": "djinni-cv-57687",
+      "job_id": "djinni-job-100825",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          0
+        ]
+      ],
+      "stratum": "rejected",
+      "population": 352,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V158",
+      "claim_id": "725be0ec4edbf631482fc762e34dde7bc015b39dfc54822674c88267bdb617b0",
+      "cv_id": "djinni-cv-148439",
+      "job_id": "djinni-job-6531",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V159",
+      "claim_id": "c0989a6094e7cd9ea630b2ab4c80d05b45fc393ba5badbd733bda01892f0371b",
+      "cv_id": "djinni-cv-27319",
+      "job_id": "djinni-job-78017",
+      "sources": [
+        [
+          "multi",
+          1,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": true
+    },
+    {
+      "number": "V160",
+      "claim_id": "3c03b0096c5c648c2b1d1a66e849617a96daf4eacb417c74e6d2e22561de7fec",
+      "cv_id": "djinni-cv-29380",
+      "job_id": "djinni-job-85353",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "a",
+      "population": 699,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V161",
+      "claim_id": "ba2e64759749fa56b4318f94adae3b8a789d07c852abe8b05e556be07ed62c97",
+      "cv_id": "djinni-cv-27935",
+      "job_id": "djinni-job-110678",
+      "sources": [
+        [
+          "single_verified",
+          1,
+          2
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V162",
+      "claim_id": "577546878f88f903b6addbbdd7a3bd6fa43a5ee949f83e937ebfe962403e0feb",
+      "cv_id": "djinni-cv-170462",
+      "job_id": "djinni-job-126251",
+      "sources": [
+        [
+          "multi",
+          4,
+          0
+        ]
+      ],
+      "stratum": "d",
+      "population": 32,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V163",
+      "claim_id": "d64683304167d5fd2bc4d10e69e59d4cb5a48a95c73738c78d52d6e495d897e9",
+      "cv_id": "djinni-cv-70286",
+      "job_id": "djinni-job-61762",
+      "sources": [
+        [
+          "multi",
+          8,
+          0
+        ]
+      ],
+      "stratum": "b3",
+      "population": 104,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V164",
+      "claim_id": "c6f9b3f22ca83d567aaa46f23b623c080359381e5d6095ac0d886f182e8b1044",
+      "cv_id": "djinni-cv-87022",
+      "job_id": "djinni-job-38027",
+      "sources": [
+        [
+          "single_verified",
+          5,
+          0
+        ]
+      ],
+      "stratum": "c",
+      "population": 116,
+      "reliability_repeat": false
+    },
+    {
+      "number": "V165",
+      "claim_id": "958c23e3441df6c644ab9735ef7d1de304ddeb2f5e46d8f272077493809bd7bb",
+      "cv_id": "djinni-cv-112689",
+      "job_id": "djinni-job-132209",
+      "sources": [
+        [
+          "single_verified",
+          0,
+          3
+        ]
+      ],
+      "stratum": "b1",
+      "population": 96,
+      "reliability_repeat": false
+    }
+  ]
+}

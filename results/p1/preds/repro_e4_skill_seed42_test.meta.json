@@ -1,0 +1,10 @@
+{
+  "approach": "repro_e4",
+  "column": "skill",
+  "seed": 42,
+  "split": "test",
+  "n": 3569,
+  "latency_ms_per_sentence": 4.38,
+  "model_dir": "/content/drive/MyDrive/smc_runs/repro_e4/skill_seed42",
+  "device": "cuda"
+}

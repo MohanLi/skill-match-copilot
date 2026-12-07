@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "cv": {
+      "n": 100,
+      "both_empty": 2,
+      "jaccard_mean": 0.7777646416796528,
+      "jaccard_median": 0.8,
+      "OLD_skill": {
+        "spans": 1243,
+        "single_word": 242,
+        "share": 0.19469026548672566
+      },
+      "OLD_knowledge": {
+        "spans": 3138,
+        "single_word": 1968,
+        "share": 0.627151051625239
+      },
+      "NEW_skill": {
+        "spans": 1245,
+        "single_word": 170,
+        "share": 0.13654618473895583
+      },
+      "NEW_knowledge": {
+        "spans": 2932,
+        "single_word": 1868,
+        "share": 0.6371077762619373
+      }
+    },
+    "job": {
+      "n": 925,
+      "both_empty": 2,
+      "jaccard_mean": 0.82078888150278,
+      "jaccard_median": 0.8333333333333334,
+      "OLD_skill": {
+        "spans": 11160,
+        "single_word": 2047,
+        "share": 0.18342293906810037
+      },
+      "OLD_knowledge": {
+        "spans": 17709,
+        "single_word": 9878,
+        "share": 0.5577954712293184
+      },
+      "NEW_skill": {
+        "spans": 10448,
+        "single_word": 1397,
+        "share": 0.13370980091883614
+      },
+      "NEW_knowledge": {
+        "spans": 16737,
+        "single_word": 9332,
+        "share": 0.5575670669773556
+      }
+    }
+  },
+  "invocation_seconds": 18.8,
+  "first_feature_to_completed_audit_seconds": 3295.6,
+  "verified_identical_job_vectors": 925
+}

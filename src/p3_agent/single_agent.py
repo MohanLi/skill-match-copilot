@@ -26,7 +26,7 @@ class AgentState(TypedDict):
 
 
 class SingleAgent:
-    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, candidate_k: int | None = None, max_steps: int | None = None, task: str = "p3_single_agent"):
+    def __init__(self, toolbox: ToolBox, model: str = "agent", top_n: int | None = None, candidate_k: int | None = None, max_steps: int | None = None, task: str = "p3_single_agent", *, client=None):
         cfg = models_cfg()["p3_agent"]
         self.tb = toolbox
         self.model = model
@@ -34,7 +34,7 @@ class SingleAgent:
         self.max_output_tokens = int(cfg.get("max_output_tokens", 8000))  # a 10-job ranking with quotes is ~4-6k tokens
         self.candidate_k = candidate_k or cfg["candidate_k"]
         self.max_steps = max_steps or cfg["max_agent_steps"]
-        self.client = LLMClient(task=task)
+        self.client = client if client is not None else LLMClient(task=task)
         self.prompt = load_prompt("p3_single_agent_v1")
         self.graph = self._build()
 
