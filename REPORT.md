@@ -1,7 +1,7 @@
 # Skill-Match Copilot — project report (draft)
 
 *ADSP 32018 NLP and Agentic AI · University of Chicago MS-ADS · Autumn 2026*
-*Mohan (Kevin) Li — draft written from the build logs; every number below is traceable to a file under `results/`.*
+*Mohan (Kevin) Li, Rachel (Yiran) Fu, Andy Jiang, William Niu — draft written from the build logs; every number below is traceable to a file under `results/`.*
 
 > **How to read this draft.** Sections follow the grading rubric: problem → data and EDA → the three NLP
 > problems (each with two competing approaches, a champion and a challenger) → model ops → conclusion.

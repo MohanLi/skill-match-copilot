@@ -1,6 +1,6 @@
 # Skill-Match Copilot
 
-*ADSP 32018 — NLP and Agentic AI (UChicago MS-ADS, Autumn 2026) · final project · Mohan (Kevin) Li*
+*ADSP 32018 — NLP and Agentic AI (UChicago MS-ADS, Autumn 2026) · team project · Mohan (Kevin) Li, Rachel (Yiran) Fu, Andy Jiang, William Niu*
 
 A career copilot that reads a resume and job postings, **extracts** the skills, **normalizes** them to the
 ESCO taxonomy (or says "not in ESCO"), then **ranks jobs and explains** what matches and what is missing —
@@ -132,9 +132,10 @@ the team's local bundle or rebuild them with the commands above; `scripts/downlo
 data but does **not** restore the trained taggers or the completed indexes. The UI lists the missing local files before a
 search instead of failing with a model-loading traceback, and shows the full error under "Error details" if a search fails.
 
-## Team hand-off
+## Team
 
-The build was done end to end by one person; the natural split for presenting is **data & EDA** (notebooks 01–05),
+Mohan (Kevin) Li, Rachel (Yiran) Fu, Andy Jiang and William Niu. The commit history and pull requests #1–#4 record
+who wrote which part of the code. For presenting, the natural split is **data & EDA** (notebooks 01–05),
 **Problem 1** (`src/p1_extract`, REPORT §3), **Problem 2** (`src/p2_normalize`, REPORT §4) and **Problem 3 + ops**
 (`src/p3_agent`, `src/api`, `src/monitoring`, REPORT §5–6). Each section's figures are listed in `SLIDES_OUTLINE.md`.
 
