@@ -2,12 +2,15 @@ from __future__ import annotations
 
 from copy import deepcopy
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 import streamlit as st
+from streamlit.runtime.scriptrunner import ScriptRunContext
 from streamlit.testing.v1 import AppTest
 
 from src.ui import service
+from src.p3_agent.progress import ProgressEvent
 
 APP = Path(__file__).resolve().parents[1] / 'src/ui/app.py'
 
@@ -35,6 +38,45 @@ def test_example_resume_loads_with_a_gbk_system_default(monkeypatch):
     assert app.session_state['resume_text'] == expected
 
 
+def progress_app(enabled, events):
+    from src.ui.progress import search_progress
+
+    with search_progress(enabled) as progress:
+        assert (progress is not None) == enabled
+        for event in events:
+            progress(event)
+
+
+@pytest.mark.parametrize("enabled,events,labels", [
+    pytest.param(False, [], [], id="baseline"),
+    pytest.param(True, [], [], id="no-events"),
+    pytest.param(True, [ProgressEvent("future_stage")], ["Working…"], id="unknown-stage"),
+    pytest.param(True, [ProgressEvent("ranking"), ProgressEvent("verifying", 0, 2), ProgressEvent("verified", 1, 2),
+                        ProgressEvent("verified", 2, 2), ProgressEvent("complete")],
+                 ["Ranking jobs…", "Verifying jobs · 0/2 verified", "Verifying jobs · 1/2 verified",
+                  "Verifying jobs · 2/2 verified", "Search complete"], id="success"),
+])
+def test_transient_progress(monkeypatch, enabled, events, labels):
+    # AppTest exposes the final tree. Observe real status labels before cleanup as well.
+    rendered = []
+    enqueue = ScriptRunContext.enqueue
+
+    def record(ctx, msg):
+        block = msg.delta.add_block
+        if block.HasField("expandable"):
+            rendered.append(block.expandable.label)
+        return enqueue(ctx, msg)
+
+    monkeypatch.setattr(ScriptRunContext, "enqueue", record)
+    spinner = Mock(wraps=st.spinner)
+    monkeypatch.setattr(st, "spinner", spinner)
+    app = AppTest.from_function(progress_app, args=(enabled, events)).run()
+    assert not app.exception
+    spinner.assert_called_once_with("Finding matching jobs…")
+    assert rendered == labels
+    assert not app.status
+
+
 @pytest.fixture
 def ui(monkeypatch):
     st.cache_data.clear()
@@ -43,7 +85,8 @@ def ui(monkeypatch):
     monkeypatch.setattr(service, 'requirement_options', lambda name: {'locations': ['Chicago', 'London'], 'location_data': True, 'jobs': 4})
     calls = []
 
-    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None):
+    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None, progress=None):
+        assert progress is None  # baseline keeps its spinner
         calls.append((resume, preferences, index, mode, top_n, model, requirements))
         return {'mode': mode, 'index': index, 'model': model, 'top_n': top_n,
                 'preferences': preferences, 'profile': None, 'faithfulness': None, 'elapsed': .1,
@@ -76,12 +119,15 @@ def test_failed_new_search_keeps_previous_results(ui, monkeypatch):
     app, calls = ui
     before = deepcopy(app.session_state['search_result'])
 
-    def unavailable(*args, **kwargs):
+    def unavailable(*args, progress, **kwargs):
+        progress(ProgressEvent("verifying", 0, 2))
         raise RuntimeError('provider unavailable')
 
     monkeypatch.setattr(service, 'run_search', unavailable)
+    app.radio[0].set_value('single_verified').run()
     button(app, 'Find matching jobs').click().run()
     assert not app.exception
+    assert not app.status
     assert app.error and 'previous results' in app.error[0].value
     assert any(item.label == 'Error details' for item in app.expander)
     assert any('provider unavailable' in item.value for item in app.code)
@@ -127,7 +173,9 @@ def test_cards_show_job_facts_requirement_checks_and_can_be_saved(monkeypatch):
     monkeypatch.setattr(service, 'similar_jobs', lambda index, job_id, requirements=None, exclude=(), k=5: [
         {'job_id': 'j9', 'title': 'Applied AI Engineer', 'company': 'Other', 'locations': 'Remote - US', 'score': 0.71}])
 
-    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None):
+    def search(resume, preferences, index, mode, top_n, model, model_loader=None, requirements=None, progress=None):
+        progress(ProgressEvent("ranking"))
+        progress(ProgressEvent("verified", 1, 2))
         claim = {'skill': 'Python', 'resume_quote': 'Python (expert)', 'job_quote': 'Strong Python'}
         return {'mode': mode, 'index': index, 'model': model, 'top_n': top_n, 'preferences': preferences, 'elapsed': .1,
                 'profile': {'skills': ['taken'], 'knowledge': ['SQL', 'PyTorch'], 'esco_skills': ['SQL'], 'not_in_esco': ['PyTorch', 'taken'],

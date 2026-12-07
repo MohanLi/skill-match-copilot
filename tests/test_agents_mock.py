@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import threading
+from copy import deepcopy
 
 import numpy as np
 import pytest
@@ -12,7 +14,11 @@ import pytest
 from src.p3_agent import common
 from src.p3_agent.baseline import EmbeddingBaseline
 from src.p3_agent.multi_agent import MultiAgent
+from src.p3_agent.match import match_jobs
+from src.p3_agent.progress import ProgressEvent
+from src.p3_agent.requirements import Requirements
 from src.p3_agent.single_agent import SingleAgent
+from src.p3_agent.verified import VerifiedSingleAgent
 from src.p3_agent.tools import ToolBox
 from src.utils.llm import LLMResult
 
@@ -196,3 +202,58 @@ def test_metrics():
     assert ndcg_at_k([0, 1, 2], [2, 1, 0]) < 1.0
     assert precision_at_k([2, 2, 0]) == pytest.approx(2 / 3)
     assert mrr([0, 1, 2]) == pytest.approx(1 / 3) and mrr([0, 1]) is None
+
+
+@pytest.mark.parametrize("agent_type", [SingleAgent, VerifiedSingleAgent, MultiAgent])
+@pytest.mark.parametrize("through_match", [False, True])
+def test_progress_does_not_change_results(toolbox, monkeypatch, agent_type, through_match):
+    for module in ("single_agent", "multi_agent"):
+        monkeypatch.setattr(f"src.p3_agent.{module}.LLMClient", lambda **kwargs: ScriptedLLM())
+
+    def replay(**options):
+        tb = deepcopy(toolbox)
+        agent = agent_type(tb, top_n=4)
+        run = (match_jobs(agent, tb, RESUME, Requirements(), 4, **options)[0]
+               if through_match else agent.run(RESUME, **options))
+        assert run.error is None and len(run.ranking) == 4
+        return json.dumps(run.ranking).encode(), run.llm_calls, run.tool_calls
+
+    events = []
+    def observe(event):
+        events.append((threading.get_ident(), event))
+
+    def broken_display(event):
+        raise RuntimeError("display unavailable")
+
+    expected = replay()
+    assert replay(progress=observe) == replay(progress=broken_display) == expected
+    assert all(t == threading.get_ident() and type(e) is ProgressEvent for t, e in events)
+    sequence = [e.stage for _, e in events]
+    assert sequence[-1] == "complete" and sequence.count("complete") == 1
+    assert set(sequence) <= {"assessing", "extracting", "retrieving", "normalizing", "comparing",
+                             "planning", "ranking", "verifying", "verified", "complete"}
+    assert all(set(vars(e)) == {"stage", "completed", "total"} for _, e in events)
+    if agent_type is MultiAgent:
+        assert sequence[:4] == ["planning", "extracting", "retrieving", "ranking"]
+    else:
+        assert sequence[0] == "assessing" and "retrieving" in sequence
+    if agent_type is SingleAgent:
+        assert "verifying" not in sequence and "verified" not in sequence
+    else:
+        assert sequence[-6:] == ["verifying", *(["verified"] * 4), "complete"]
+        assert [(e.completed, e.total) for _, e in events if e.stage in ("verifying", "verified")] == [(i, 4) for i in range(5)]
+        assert any(entry.get("dropped") for entry in json.loads(expected[0]))
+
+
+def test_progress_is_delivered_while_model_is_running(monkeypatch, toolbox):
+    displayed = threading.Event()
+    class WaitingLLM(ScriptedLLM):
+        def chat(self, *args, **kwargs):
+            if not displayed.wait(timeout=3):
+                raise RuntimeError("The first progress event was buffered until after the model call")
+            return super().chat(*args, **kwargs)
+
+    monkeypatch.setattr("src.p3_agent.single_agent.LLMClient", lambda **kwargs: WaitingLLM())
+    agent = SingleAgent(toolbox, top_n=4)
+    run = agent.run(RESUME, progress=lambda event: displayed.set() if event.stage == "assessing" else None)
+    assert run.error is None and len(run.ranking) == 4
