@@ -27,8 +27,8 @@ of postings, track emerging skills that the taxonomy does not know yet, and give
 can audit. The agent is the user-facing layer; the two upstream models are what make its answers
 verifiable and cheap.
 
-**Scope decisions** (full log: `docs/decisions.md`): one person built everything on a CPU-only cloud
-workspace with a $25 LLM budget; all LLM calls go through one cached, logged wrapper; no real resume is used
+**Scope decisions** (full log: `docs/decisions.md`): the pipeline was built on a CPU-only cloud
+workspace with a $25 LLM budget (the follow-up studies in Sections 3 and 5 ran on a Colab T4 GPU with their own metered budget); all LLM calls go through one cached, logged wrapper; no real resume is used
 (the demo resume is synthetic); raw job and CV text never enters git.
 
 ---
@@ -191,7 +191,7 @@ Intervals describe variation across five paired seeds on these sentences. Both t
 The SkillSpan paper reports single-task JobBERT test F1 of 0.5611 for skill and 0.6388 for knowledge. Its train/dev/test splits contain 5,866/3,992/4,680 sentences from BIG, HOUSE and TECH. The public data used here contain 4,800/3,174/3,569 from HOUSE and TECH, which limits direct score comparisons. [SkillSpan, Tables 2 and 5](https://aclanthology.org/2022.naacl-main.366.pdf)
 
 **Champion for the pipeline:** the two taggers (`models/p1_tagger/{skill,knowledge}_seed42`), wrapped as
-`SkillExtractor` with sliding windows and BIO repair. The original job index and P3 benchmark used these four-epoch taggers and decoder. Section 5 reports the later 100-CV downstream comparison. The default remains `argmax_repair` pending reviewer decision. The LLM extractor stays as the challenger and as a
+`SkillExtractor` with sliding windows and BIO repair. The original job index and P3 benchmark used these four-epoch taggers and decoder. Section 5 reports the later 100-CV downstream comparison. The deployed default remains `argmax_repair`. The LLM extractor stays as the challenger and as a
 reference for the hallucination metric.
 
 ---
@@ -383,7 +383,7 @@ three of them. The dropped claims are almost all of the "skill not named in the 
 skill "Unit testing" supported by quotes that talk about test automation in general — which is exactly the
 over-generalisation an auditor would reject.
 
-**Does the P1 improvement carry over to ranking?** OLD used the Colab reproduction of Mohan’s four-epoch, seed-42 JobBERT configuration with `argmax_repair`. NEW used one seed-42 checkpoint for each of the two taggers, selected within a ten-epoch budget and decoded with hard BIO Viterbi. Their strict test F1 scores were 0.5327 for skill and 0.6688 for knowledge. On 100 fixed ten-job CV pools, `single_verified` averaged 0.9477 nDCG@10 with OLD and 0.9455 with NEW. Across 90 eligible CVs,
+**Does the P1 improvement carry over to ranking?** OLD used the Colab reproduction of the original four-epoch, seed-42 JobBERT configuration with `argmax_repair`. NEW used one seed-42 checkpoint for each of the two taggers, selected within a ten-epoch budget and decoded with hard BIO Viterbi. Their strict test F1 scores were 0.5327 for skill and 0.6688 for knowledge. On 100 fixed ten-job CV pools, `single_verified` averaged 0.9477 nDCG@10 with OLD and 0.9455 with NEW. Across 90 eligible CVs,
 the paired difference was −0.00221 (95% bootstrap CI [−0.01679, +0.01227]). The frozen rule detected no ranking
 difference. NEW met both conditions for default consideration. The lower bound exceeded −0.02, and the verifier
 retained 2,663 claims with zero unsupported under the automatic check, at 97.0% coverage. [Full results](results/p3_ext/RESULT.md) · [Frozen protocol](results/p3_ext/PROTOCOL.md)
